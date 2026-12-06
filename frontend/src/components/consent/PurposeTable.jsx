@@ -1,4 +1,5 @@
 import React from 'react';
+import { getLegalBasisLabel, getStatusClass, getStatusLabel } from './purposeMeta';
 
 export default function PurposeTable({
   purposes = [],
@@ -11,35 +12,6 @@ export default function PurposeTable({
   canEdit = true,
   canArchive = true
 }) {
-  const getStatusLabel = (st) => {
-    switch (st) {
-      case 'ACTIVE': return 'Active';
-      case 'INACTIVE': return 'Inactive';
-      case 'ARCHIVED': return 'Archived';
-      default: return st;
-    }
-  };
-
-  const getStatusClass = (st) => {
-    switch (st) {
-      case 'ACTIVE': return 'status-closed';
-      case 'INACTIVE': return 'status-planned';
-      case 'ARCHIVED': return 'status-cancelled';
-      default: return 'status-planned';
-    }
-  };
-
-  const getLegalBasisLabel = (lb) => {
-    switch (lb) {
-      case 'CONSENT': return 'Consent (Art. 6(1)(a))';
-      case 'CONTRACT': return 'Contract (Art. 6(1)(b))';
-      case 'LEGAL_OBLIGATION': return 'Legal Obligation (Art. 6(1)(c))';
-      case 'VITAL_INTERESTS': return 'Vital Interests (Art. 6(1)(d))';
-      case 'PUBLIC_TASK': return 'Public Task (Art. 6(1)(e))';
-      case 'LEGITIMATE_INTERESTS': return 'Legitimate Interests (Art. 6(1)(f))';
-      default: return lb;
-    }
-  };
 
   if (loading) {
     return (
@@ -106,8 +78,10 @@ export default function PurposeTable({
               <td>
                 <div className="action-buttons">
                   <button
+                    type="button"
                     className="btn-icon"
                     title="View Purpose Details"
+                    aria-label="View Purpose Details"
                     onClick={() => onView && onView(purpose)}
                   >
                     👁️
@@ -115,8 +89,10 @@ export default function PurposeTable({
 
                   {canEdit && purpose.status !== 'ARCHIVED' && (
                     <button
+                      type="button"
                       className="btn-icon"
                       title="Edit Purpose"
+                      aria-label="Edit Purpose"
                       onClick={() => onEdit && onEdit(purpose)}
                       disabled={archivingId === purpose.id}
                     >
@@ -126,8 +102,10 @@ export default function PurposeTable({
 
                   {canArchive && purpose.status !== 'ARCHIVED' && (
                     <button
+                      type="button"
                       className="btn-icon"
                       title="Archive Purpose"
+                      aria-label="Archive Purpose"
                       onClick={() => onArchive && onArchive(purpose)}
                       disabled={archivingId === purpose.id}
                     >

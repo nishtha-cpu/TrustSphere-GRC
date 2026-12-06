@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Header from '../components/Header';
 import PurposeTable from '../components/consent/PurposeTable';
 import PurposeForm from '../components/consent/PurposeForm';
+import PurposeDetailsModal from '../components/consent/PurposeDetailsModal';
 import ConsentTable from '../components/consent/ConsentTable';
 import ConsentForm from '../components/consent/ConsentForm';
 import { useAuth } from '../context/AuthContext';
@@ -55,6 +56,7 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
   const [purposeStatusFilter, setPurposeStatusFilter] = useState('');
   const [showPurposeForm, setShowPurposeForm] = useState(false);
   const [selectedPurpose, setSelectedPurpose] = useState(null);
+  const [viewingPurpose, setViewingPurpose] = useState(null);
   const [archivingId, setArchivingId] = useState(null);
 
   // Consents State
@@ -159,11 +161,19 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
 
   // Purpose Handlers
   const handleOpenCreatePurpose = () => {
+    setViewingPurpose(null);
     setSelectedPurpose(null);
     setShowPurposeForm(true);
   };
 
+  const handleOpenViewPurpose = (purpose) => {
+    setShowPurposeForm(false);
+    setSelectedPurpose(null);
+    setViewingPurpose(purpose);
+  };
+
   const handleOpenEditPurpose = (purpose) => {
+    setViewingPurpose(null);
     setSelectedPurpose(purpose);
     setShowPurposeForm(true);
   };
@@ -312,10 +322,7 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
               purposes={purposes}
               loading={loadingPurposes}
               error={purposeError}
-              onView={(p) => {
-                setSelectedPurpose(p);
-                setShowPurposeForm(true);
-              }}
+              onView={handleOpenViewPurpose}
               onEdit={handleOpenEditPurpose}
               onArchive={handleArchivePurpose}
               archivingId={archivingId}
@@ -468,6 +475,14 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
               </div>
             ) : null}
           </div>
+        )}
+
+        {/* Purpose Details Read-Only Modal */}
+        {viewingPurpose && (
+          <PurposeDetailsModal
+            purpose={viewingPurpose}
+            onClose={() => setViewingPurpose(null)}
+          />
         )}
 
         {/* Purpose Form Modal */}
