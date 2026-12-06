@@ -25,7 +25,11 @@ export default function PurposeForm({
       setName(initialData.name || '');
       setDescription(initialData.description || '');
       setLegalBasis(initialData.legal_basis || 'CONSENT');
-      setVersion(initialData.version || '1.0');
+      setVersion(
+        initialData.version !== undefined && initialData.version !== null
+          ? String(initialData.version)
+          : '1.0'
+      );
       setStatus(initialData.status || 'ACTIVE');
     } else {
       setPurposeCode('');
@@ -56,7 +60,7 @@ export default function PurposeForm({
         name: name.trim(),
         description: description.trim(),
         legal_basis: legalBasis,
-        version: version.trim() || '1.0',
+        version: String(version ?? '').trim() || '1.0',
         status
       };
 

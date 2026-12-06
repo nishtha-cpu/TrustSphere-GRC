@@ -13,7 +13,7 @@ const SAMPLE_PURPOSE = {
   purpose_code: 'PURP-MARKETING',
   name: 'Email Marketing Communications',
   legal_basis: 'CONSENT',
-  version: '2.1',
+  version: 2,
   status: 'ACTIVE',
   description: 'Contact emails and preference flags used for product newsletters.',
 };
