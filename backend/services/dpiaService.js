@@ -98,6 +98,18 @@ async function createDPIA(actingUserId, tenantId, data, reqContext = {}) {
     throw err;
   }
 
+  if (purpose_id) {
+    const [purposeRows] = await pool.query(
+      `SELECT id FROM consent_purposes WHERE id = ? AND tenant_id = ? AND deleted_at IS NULL`,
+      [purpose_id, tenantId]
+    );
+    if (purposeRows.length === 0) {
+      const err = new Error('Consent purpose not found in tenant');
+      err.status = 404;
+      throw err;
+    }
+  }
+
   const assessmentNumber = `DPIA-${Date.now()}`;
   const overallRiskScore = Math.round(
     (Number(data_collection_score) +
