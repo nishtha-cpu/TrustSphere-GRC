@@ -2,6 +2,7 @@ const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const pool = require('./config/database');
+const { safeErrorHandler } = require('./middleware/errorMiddleware');
 const riskRoutes = require('./routes/riskRoutes');
 const riskAssessmentRoutes = require('./routes/riskAssessmentRoutes');
 const auditRoutes = require('./routes/auditRoutes');
@@ -69,6 +70,9 @@ app.use('/api/data-inventory', dataInventoryRoutes);
 app.use('/api/tprm', tprmRoutes);
 app.use('/api/incidents', incidentRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+
+// Safe JSON error handler (prevents stack trace / filesystem path exposure)
+app.use(safeErrorHandler);
 
 app.listen(PORT, async () => {
   console.log(`Server is running on port ${PORT}`);
