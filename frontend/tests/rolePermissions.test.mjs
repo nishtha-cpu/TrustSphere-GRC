@@ -84,6 +84,13 @@ describe('roleUtils normalization helper', () => {
       ),
       false
     );
+    assert.equal(
+      hasAnyRole(
+        { roles: [{ id: 5, code: 'RISK_MGR', name: 'Risk Manager' }] },
+        ['RISK_MANAGER']
+      ),
+      true
+    );
   });
 });
 

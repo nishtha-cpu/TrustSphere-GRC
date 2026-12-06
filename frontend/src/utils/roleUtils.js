@@ -28,8 +28,14 @@ export function extractRoleCodes(userOrRoles) {
 
 /**
  * Check whether the user (or role collection) holds at least one allowed role code.
+ * Mirrors backend roleMiddleware alias parity between RISK_MGR and RISK_MANAGER.
  */
 export function hasAnyRole(userOrRoles, allowedRoles = []) {
   const roleCodes = extractRoleCodes(userOrRoles);
-  return roleCodes.some((code) => allowedRoles.includes(code));
+  return roleCodes.some((code) => {
+    if (allowedRoles.includes(code)) return true;
+    if (code === 'RISK_MGR' && allowedRoles.includes('RISK_MANAGER')) return true;
+    if (code === 'RISK_MANAGER' && allowedRoles.includes('RISK_MGR')) return true;
+    return false;
+  });
 }
