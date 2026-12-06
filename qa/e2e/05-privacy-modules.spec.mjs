@@ -60,11 +60,18 @@ test.describe('E2E 05: Privacy Modules (DPRM, DPIA, Cookie, RoPA, Data Mapping, 
     await modalForm.locator('button[type="submit"]').click();
     await expect(page.locator('tbody tr', { hasText: '_e2e_cookie' })).toBeVisible();
 
-    // Test Cookie Banner Accept All -> verify API succeeds (BUG-005 check!)
+    // Test Cookie Banner Accept All -> verify API succeeds AND persists across refresh (BUG-005!)
     const respPromise = page.waitForResponse((r) => r.url().includes('/api/cookies/consent'));
     await page.locator('button', { hasText: 'Accept All' }).click();
     const consentResp = await respPromise;
     expect(consentResp.status()).toBe(201);
+    await expect(page.getByTestId('cookie-consent-saved')).toBeVisible();
+
+    await page.reload();
+    await page.locator('header nav button', { hasText: 'Cookie' }).click();
+    await expect(page.getByTestId('cookie-consent-saved')).toBeVisible();
+    await page.locator('button', { hasText: 'Customize Preferences' }).click();
+    await expect(page.locator('label', { hasText: 'Analytics' }).locator('input')).toBeChecked();
   });
 
   test('RoPA create activity and verify persistence', async ({ page }) => {

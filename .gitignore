@@ -22,6 +22,7 @@ frontend/dist/
 frontend/build/
 qa/playwright-report/
 qa/test-results/
+qa/results/
 playwright-report/
 test-results/
 

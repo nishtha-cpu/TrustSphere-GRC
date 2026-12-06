@@ -18,6 +18,7 @@ export async function startQaApiServer() {
   app.use(express.json());
 
   app.use('/api/auth', require(path.join(backendDir, 'routes/authRoutes')));
+  app.use('/api/cookies', require(path.join(backendDir, 'routes/cookieRoutes')));
   app.use('/api', require(path.join(backendDir, 'routes/userRoutes')));
   app.use('/api', require(path.join(backendDir, 'routes/consentRoutes')));
   app.use('/api', require(path.join(backendDir, 'routes/dsrRoutes')));
@@ -31,12 +32,14 @@ export async function startQaApiServer() {
   app.use('/api/policies', require(path.join(backendDir, 'routes/policyRoutes')));
   app.use('/api/policy-versions', require(path.join(backendDir, 'routes/policyVersionRoutes')));
   app.use('/api/dpia', require(path.join(backendDir, 'routes/dpiaRoutes')));
-  app.use('/api/cookies', require(path.join(backendDir, 'routes/cookieRoutes')));
   app.use('/api/ropa', require(path.join(backendDir, 'routes/ropaRoutes')));
   app.use('/api/data-inventory', require(path.join(backendDir, 'routes/dataInventoryRoutes')));
   app.use('/api/tprm', require(path.join(backendDir, 'routes/tprmRoutes')));
   app.use('/api/incidents', require(path.join(backendDir, 'routes/incidentRoutes')));
   app.use('/api/dashboard', require(path.join(backendDir, 'routes/dashboardRoutes')));
+
+  const { safeErrorHandler } = require(path.join(backendDir, 'middleware/errorMiddleware'));
+  app.use(safeErrorHandler);
 
   const server = http.createServer(app);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));

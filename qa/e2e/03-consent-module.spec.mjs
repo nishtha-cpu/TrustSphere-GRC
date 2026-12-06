@@ -82,9 +82,10 @@ test.describe('E2E 03: Consent Management & Preference Center Full Lifecycle', (
     await expect(page.locator('tbody tr')).toHaveCount(1);
     await page.fill('input[placeholder*="purpose code"]', '');
 
-    // Archive purpose -> hides Edit & Archive actions
+    // Archive purpose -> switch status filter to ARCHIVED -> verify View only (Edit & Archive hidden)
     page.once('dialog', (d) => d.accept());
     await page.locator('tbody tr', { hasText: 'PURP-E2E-MKT' }).locator('[title="Archive Purpose"]').click();
+    await page.locator('select.search-input').first().selectOption('ARCHIVED');
     const archivedRow = page.locator('tbody tr', { hasText: 'PURP-E2E-MKT' });
     await expect(archivedRow).toContainText('Archived');
     await expect(archivedRow.locator('[title="View Purpose Details"]')).toBeVisible();
@@ -164,5 +165,59 @@ test.describe('E2E 03: Consent Management & Preference Center Full Lifecycle', (
     await page.locator('button', { hasText: 'Analytics & Trends' }).click();
     await expect(page.locator('body')).toContainText('Total Consent Records');
     await expect(page.locator('body')).toContainText('Monthly Consent Trends');
+  });
+
+  test('POLICY_MGR sees Create/Edit (not Archive) & standardUser operates self-service Preference Center', async ({ page }) => {
+    // 1. POLICY_MGR can create & see View/Edit (Archive is restricted to TENANT_ADMIN/SYSTEM_ADMIN)
+    await loginViaUI(page, fx.usersA.policyMgr.email, fx.password, fx.tenantAId);
+    await page.locator('header nav button', { hasText: 'Consent' }).click();
+    await expect(page.locator('button', { hasText: 'Create Purpose' })).toBeVisible();
+    await page.locator('button', { hasText: 'Create Purpose' }).click();
+    await page.locator('.modal-backdrop input').nth(0).fill('PURP-PM-E2E');
+    await page.locator('.modal-backdrop input').nth(1).fill('Policy Manager E2E Purpose');
+    await page.locator('.modal-backdrop button[type="submit"]').click();
+
+    const pmRow = page.locator('tbody tr', { hasText: 'PURP-PM-E2E' });
+    await expect(pmRow).toBeVisible();
+    await expect(pmRow.locator('[title="View Purpose Details"]')).toBeVisible();
+    await expect(pmRow.locator('[title="Edit Purpose"]')).toBeVisible();
+    await expect(pmRow.locator('[title="Archive Purpose"]')).toHaveCount(0);
+    await logoutViaUI(page);
+
+    // 2. Standard User opens Preference Center, grants/revokes preference, verifies history, exports JSON & CSV
+    await loginViaUI(page, fx.usersA.standardUser.email, fx.password, fx.tenantAId);
+    await page.locator('header nav button', { hasText: 'Preference Center' }).click();
+    await expect(page.locator('h1.page-title')).toHaveText('Privacy Preference Center');
+    await expect(page.locator('body')).toContainText('PURP-PM-E2E');
+
+    // Grant consent for PURP-PM-E2E and save
+    const card = page.locator('div', { hasText: 'PURP-PM-E2E' }).filter({ has: page.locator('button', { hasText: /Grant Consent|Revoke \/ Withdraw/ }) }).last();
+    await card.locator('button', { hasText: 'Grant Consent' }).click();
+    await page.locator('button', { hasText: 'Save Preferences' }).click();
+    await expect(page.locator('body')).toContainText('Your privacy preferences have been updated successfully!');
+
+    // Toggle back to Withdrawn and save
+    await card.locator('button', { hasText: 'Revoke / Withdraw' }).click();
+    await page.locator('button', { hasText: 'Save Preferences' }).click();
+    await expect(page.locator('body')).toContainText('Your privacy preferences have been updated successfully!');
+    await expect(card).toContainText('Withdrawn');
+
+    // View personal Consent History tab
+    await page.locator('button', { hasText: /My Consent History/ }).click();
+    await expect(page.locator('h2', { hasText: 'Personal Consent Audit History' })).toBeVisible();
+    await expect(page.locator('body')).toContainText('CONSENT_WITHDRAWN');
+
+    // Download JSON and Export CSV
+    const [jsonDownload] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('button', { hasText: 'Download Records (JSON)' }).click()
+    ]);
+    expect(jsonDownload.suggestedFilename()).toContain('.json');
+
+    const [csvDownload] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('button', { hasText: 'Export CSV' }).click()
+    ]);
+    expect(csvDownload.suggestedFilename()).toContain('.csv');
   });
 });
