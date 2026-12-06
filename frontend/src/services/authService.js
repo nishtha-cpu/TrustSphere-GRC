@@ -19,11 +19,22 @@ export async function login(email, password, tenantId = 1) {
     body: JSON.stringify(payload)
   });
 
-  const resData = await response.json();
+  let resData = null;
+  try {
+    resData = await response.json();
+  } catch {
+    resData = null;
+  }
 
   if (!response.ok) {
-    const errorMsg = resData.error || 'Authentication failed';
+    clearStoredSession();
+    const errorMsg = (resData && resData.error) || 'Invalid email or password';
     throw new Error(errorMsg);
+  }
+
+  if (!resData || !resData.data || !resData.data.token || !resData.data.user) {
+    clearStoredSession();
+    throw new Error('Authentication failed');
   }
 
   const { user, token } = resData.data;

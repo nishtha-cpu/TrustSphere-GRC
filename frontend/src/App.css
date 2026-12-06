@@ -1042,6 +1042,19 @@
   margin-bottom: 1.25rem;
 }
 
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.alert-error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
 .login-footer {
   text-align: center;
   margin-top: 2rem;

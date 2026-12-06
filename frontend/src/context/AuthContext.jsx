@@ -48,16 +48,17 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (email, password, tenantId) => {
-    setIsLoading(true);
     try {
       const result = await authService.login(email, password, tenantId);
       setUser(result.user);
       setToken(result.token);
       setIsAuthenticated(true);
-      setIsLoading(false);
       return result;
     } catch (err) {
-      setIsLoading(false);
+      authService.logout();
+      setUser(null);
+      setToken(null);
+      setIsAuthenticated(false);
       throw err;
     }
   };
