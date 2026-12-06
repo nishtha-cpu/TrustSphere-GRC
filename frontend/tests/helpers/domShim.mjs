@@ -166,12 +166,33 @@ export function installMinimalDom() {
     return node.tagName.toLowerCase() === selector.toLowerCase();
   }
 
+  function matchesChain(node, parts) {
+    if (!matchSingle(node, parts[parts.length - 1])) return false;
+    if (parts.length === 1) return true;
+    let partIdx = parts.length - 2;
+    let cur = node.parentNode;
+    while (cur && cur.nodeType === 1 && partIdx >= 0) {
+      if (matchSingle(cur, parts[partIdx])) {
+        partIdx--;
+      }
+      cur = cur.parentNode;
+    }
+    return partIdx < 0;
+  }
+
+  function tokenizeChain(rawSelector) {
+    return rawSelector.match(/(?:\[[^\]]*\]|[^\s])+/g) || [];
+  }
+
   function queryAllIn(root, selector) {
-    const selectors = selector.split(',').map((s) => s.trim()).filter(Boolean);
+    const selectors = selector
+      .split(',')
+      .map((s) => tokenizeChain(s.trim()))
+      .filter((parts) => parts.length > 0);
     const results = [];
     const visit = (node) => {
       if (node.nodeType === 1) {
-        if (selectors.some((sel) => matchSingle(node, sel))) results.push(node);
+        if (selectors.some((parts) => matchesChain(node, parts))) results.push(node);
       }
       for (const child of node.childNodes) visit(child);
     };

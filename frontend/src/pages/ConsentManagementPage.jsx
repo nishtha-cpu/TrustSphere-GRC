@@ -6,6 +6,7 @@ import PurposeDetailsModal from '../components/consent/PurposeDetailsModal';
 import ConsentTable from '../components/consent/ConsentTable';
 import ConsentForm from '../components/consent/ConsentForm';
 import { useAuth } from '../context/AuthContext';
+import { hasAnyRole } from '../utils/roleUtils';
 import {
   listPurposes,
   createPurpose,
@@ -73,13 +74,9 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
   const [users, setUsers] = useState([]);
 
   // Permission UX Checks (Backend RBAC remains authoritative)
-  const userRoles = Array.isArray(user?.roles)
-    ? user.roles
-    : (user?.role ? [user.role] : []);
-
-  const canEditPurpose = userRoles.some(r => ['POLICY_MGR', 'TENANT_ADMIN', 'SYSTEM_ADMIN'].includes(r));
-  const canArchivePurpose = userRoles.some(r => ['TENANT_ADMIN', 'SYSTEM_ADMIN'].includes(r));
-  const canManageConsent = userRoles.some(r => ['POLICY_MGR', 'RISK_MANAGER', 'AUDITOR', 'SEC_OFFICER', 'TENANT_ADMIN', 'SYSTEM_ADMIN'].includes(r));
+  const canEditPurpose = hasAnyRole(user, ['POLICY_MGR', 'TENANT_ADMIN', 'SYSTEM_ADMIN']);
+  const canArchivePurpose = hasAnyRole(user, ['TENANT_ADMIN', 'SYSTEM_ADMIN']);
+  const canManageConsent = hasAnyRole(user, ['POLICY_MGR', 'RISK_MANAGER', 'AUDITOR', 'SEC_OFFICER', 'TENANT_ADMIN', 'SYSTEM_ADMIN']);
 
   // Load Purposes Data
   const loadPurposesData = async () => {

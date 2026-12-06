@@ -5,6 +5,7 @@ import DSRTable from '../components/dsr/DSRTable';
 import DSRForm from '../components/dsr/DSRForm';
 import DSRDetailsModal from '../components/dsr/DSRDetailsModal';
 import { useAuth } from '../context/AuthContext';
+import { hasAnyRole } from '../utils/roleUtils';
 import {
   listDSRs,
   createDSR,
@@ -33,11 +34,8 @@ export default function DSRManagementPage({ onNavigate }) {
   const [deletingId, setDeletingId] = useState(null);
 
   // Permission UX Check
-  const userRoles = Array.isArray(user?.roles)
-    ? user.roles
-    : (user?.role ? [user.role] : []);
-  const canManageDSR = userRoles.some(r => ['POLICY_MGR', 'RISK_MANAGER', 'AUDITOR', 'SEC_OFFICER', 'TENANT_ADMIN', 'SYSTEM_ADMIN'].includes(r));
-  const canDeleteDSR = userRoles.some(r => ['TENANT_ADMIN', 'SYSTEM_ADMIN'].includes(r));
+  const canManageDSR = hasAnyRole(user, ['POLICY_MGR', 'RISK_MANAGER', 'AUDITOR', 'SEC_OFFICER', 'TENANT_ADMIN', 'SYSTEM_ADMIN']);
+  const canDeleteDSR = hasAnyRole(user, ['TENANT_ADMIN', 'SYSTEM_ADMIN']);
 
   const loadData = async () => {
     try {
