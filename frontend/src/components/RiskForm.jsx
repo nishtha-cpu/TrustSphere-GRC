@@ -1,15 +1,17 @@
 import React, { useState, useEffect } from 'react';
+import { useAuth } from '../context/AuthContext';
 
 export default function RiskForm({ onClose, onSuccess, onSubmitForm, initialData }) {
+  const { user } = useAuth();
+  const currentUserId = user?.id ?? user?.userId ?? '';
   const isEditMode = Boolean(initialData && initialData.id);
 
   const [formData, setFormData] = useState({
-    tenant_id: 1,
     risk_code: '',
     title: '',
     description: '',
     category_id: 1,
-    owner_id: 1,
+    owner_id: currentUserId,
     status: 'IDENTIFIED'
   });
 
@@ -19,16 +21,17 @@ export default function RiskForm({ onClose, onSuccess, onSubmitForm, initialData
   useEffect(() => {
     if (initialData) {
       setFormData({
-        tenant_id: initialData.tenant_id || 1,
         risk_code: initialData.risk_code || '',
         title: initialData.title || '',
         description: initialData.description || '',
         category_id: initialData.category_id || 1,
-        owner_id: initialData.owner_id || 1,
+        owner_id: initialData.owner_id || currentUserId,
         status: initialData.status || 'IDENTIFIED'
       });
+    } else if (currentUserId) {
+      setFormData((prev) => (prev.owner_id ? prev : { ...prev, owner_id: currentUserId }));
     }
-  }, [initialData]);
+  }, [initialData, currentUserId]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

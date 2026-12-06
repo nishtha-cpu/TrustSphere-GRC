@@ -9,7 +9,7 @@ export default function AuditForm({ initialData, onClose, onSuccess, onSubmitFor
     title: initialData?.title || '',
     description: initialData?.description || '',
     audit_type: initialData?.audit_type || 'INTERNAL',
-    lead_auditor_id: initialData?.lead_auditor_id || 1,
+    lead_auditor_id: initialData?.lead_auditor_id || '',
     status: initialData?.status || 'PLANNED',
     planned_start_date: initialData?.planned_start_date ? initialData.planned_start_date.substring(0, 10) : '',
     planned_end_date: initialData?.planned_end_date ? initialData.planned_end_date.substring(0, 10) : '',
@@ -26,8 +26,11 @@ export default function AuditForm({ initialData, onClose, onSuccess, onSubmitFor
   useEffect(() => {
     async function loadUsers() {
       try {
-        const userList = await getUsers(1);
+        const userList = await getUsers();
         setUsers(userList);
+        if (!initialData && userList.length > 0 && !formData.lead_auditor_id) {
+          setFormData(prev => ({ ...prev, lead_auditor_id: userList[0].id }));
+        }
       } catch (err) {
         console.error('Failed to load user list:', err);
       }
