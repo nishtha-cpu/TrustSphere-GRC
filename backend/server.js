@@ -39,6 +39,9 @@ app.get('/', (req, res) => {
 // Authentication API Routes
 app.use('/api/auth', authRoutes);
 
+// Cookie Routes (includes public POST /api/cookies/consent banner endpoint before /api auth middleware)
+app.use('/api/cookies', cookieRoutes);
+
 // User & Role Management API Routes
 app.use('/api', userRoutes);
 
@@ -63,7 +66,6 @@ app.use('/api/policy-versions', policyVersionRoutes);
 
 // BRD Module Routes
 app.use('/api/dpia', dpiaRoutes);
-app.use('/api/cookies', cookieRoutes);
 app.use('/api/ropa', ropaRoutes);
 app.use('/api/data-inventory', dataInventoryRoutes);
 app.use('/api/tprm', tprmRoutes);
