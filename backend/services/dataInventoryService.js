@@ -101,6 +101,19 @@ async function listDataFlows(tenantId, filters = {}) {
   return rows;
 }
 
+async function ensureRecordInTenant(table, id, tenantId, label, hasDeletedAt = true) {
+  const deletedClause = hasDeletedAt ? ' AND deleted_at IS NULL' : '';
+  const [rows] = await pool.query(
+    `SELECT id FROM ${table} WHERE id = ? AND tenant_id = ?${deletedClause}`,
+    [id, tenantId]
+  );
+  if (rows.length === 0) {
+    const err = new Error(`${label} not found in tenant`);
+    err.status = 404;
+    throw err;
+  }
+}
+
 async function addDataFlow(actingUserId, tenantId, data, reqContext = {}) {
   const {
     flow_name,
@@ -116,6 +129,14 @@ async function addDataFlow(actingUserId, tenantId, data, reqContext = {}) {
     const err = new Error('flow_name, source_asset_id, recipient_name, and transfer_mechanism are required');
     err.status = 400;
     throw err;
+  }
+
+  await ensureRecordInTenant('data_assets', source_asset_id, tenantId, 'Source data asset');
+  if (target_asset_id) {
+    await ensureRecordInTenant('data_assets', target_asset_id, tenantId, 'Target data asset');
+  }
+  if (ropa_id) {
+    await ensureRecordInTenant('ropa_records', ropa_id, tenantId, 'RoPA record');
   }
 
   const [res] = await pool.query(

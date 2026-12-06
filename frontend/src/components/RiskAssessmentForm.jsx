@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 
 export default function RiskAssessmentForm({ riskId, onClose, onSuccess, createAssessmentFn }) {
+  const { user } = useAuth();
   const [formData, setFormData] = useState({
-    tenant_id: 1,
     risk_id: riskId,
-    assessor_id: 1,
+    assessor_id: user?.id ?? user?.userId ?? '',
     assessment_type: 'INHERENT',
     likelihood_score: 3,
     impact_score: 3,

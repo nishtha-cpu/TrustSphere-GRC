@@ -213,6 +213,7 @@ export function installMinimalDom() {
       this.disabled = false;
       this.required = false;
       this.type = '';
+      this.name = '';
       this.id = '';
       this.className = '';
       this.htmlFor = '';
@@ -233,6 +234,7 @@ export function installMinimalDom() {
       const lower = name.toLowerCase();
       this.attributes.set(lower, str);
       if (lower === 'id') this.id = str;
+      if (lower === 'name') this.name = str;
       if (lower === 'class') this.className = str;
       if (lower === 'type') this.type = str;
       if (lower === 'value') this.value = str;
