@@ -15,6 +15,126 @@ const VALID_AUDIT_STATUSES = [
   'CANCELLED'
 ];
 
+const OPTIONAL_DATE_FIELDS = [
+  'planned_start_date',
+  'planned_end_date',
+  'actual_start_date',
+  'actual_end_date'
+];
+
+function isValidCalendarDate(year, month, day) {
+  const d = new Date(Date.UTC(year, month - 1, day));
+  return (
+    d.getUTCFullYear() === year &&
+    d.getUTCMonth() === month - 1 &&
+    d.getUTCDate() === day
+  );
+}
+
+/**
+ * Normalize an optional DATE input value.
+ * - undefined stays undefined (so partial updates preserve existing DB values)
+ * - null, empty string, or whitespace-only string becomes null
+ * - valid YYYY-MM-DD / ISO date / Date object normalizes to 'YYYY-MM-DD'
+ * - invalid non-empty values throw a 400 validation error
+ */
+function normalizeOptionalDate(value, fieldName = 'date') {
+  if (value === undefined) return undefined;
+  if (value === null) return null;
+
+  if (value instanceof Date) {
+    if (Number.isNaN(value.getTime())) {
+      const err = new Error(`Invalid date value for ${fieldName}`);
+      err.status = 400;
+      throw err;
+    }
+    const y = value.getFullYear();
+    const m = String(value.getMonth() + 1).padStart(2, '0');
+    const d = String(value.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  if (typeof value !== 'string') {
+    const err = new Error(`Invalid date format for ${fieldName}`);
+    err.status = 400;
+    throw err;
+  }
+
+  const trimmed = value.trim();
+  if (trimmed === '') return null;
+
+  const ymdMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  if (ymdMatch) {
+    const year = Number(ymdMatch[1]);
+    const month = Number(ymdMatch[2]);
+    const day = Number(ymdMatch[3]);
+    if (!isValidCalendarDate(year, month, day)) {
+      const err = new Error(`Invalid calendar date for ${fieldName}: ${trimmed}`);
+      err.status = 400;
+      throw err;
+    }
+    return trimmed;
+  }
+
+  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})T/.exec(trimmed);
+  if (isoMatch) {
+    const parsed = new Date(trimmed);
+    if (!Number.isNaN(parsed.getTime())) {
+      const datePart = `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+      const year = Number(isoMatch[1]);
+      const month = Number(isoMatch[2]);
+      const day = Number(isoMatch[3]);
+      if (isValidCalendarDate(year, month, day)) {
+        return datePart;
+      }
+    }
+  }
+
+  const err = new Error(`Invalid date format for ${fieldName}. Expected YYYY-MM-DD`);
+  err.status = 400;
+  throw err;
+}
+
+/**
+ * Normalize an optional nullable text field (description, scope, objectives).
+ * - undefined stays undefined
+ * - null, empty string, or whitespace-only string becomes null
+ * - non-empty string is trimmed
+ */
+function normalizeOptionalText(value) {
+  if (value === undefined) return undefined;
+  if (value === null) return null;
+  const trimmed = String(value).trim();
+  return trimmed === '' ? null : trimmed;
+}
+
+/**
+ * Format DB DATE columns on read as 'YYYY-MM-DD' or null to prevent timezone shifts
+ * and handle legacy zero-dates safely.
+ */
+function formatDateColumn(value) {
+  if (value === null || value === undefined) return null;
+  if (value instanceof Date) {
+    if (Number.isNaN(value.getTime())) return null;
+    const y = value.getFullYear();
+    const m = String(value.getMonth() + 1).padStart(2, '0');
+    const d = String(value.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  const str = String(value).trim();
+  if (!str || str.startsWith('0000-00-00')) return null;
+  return str.slice(0, 10);
+}
+
+function formatAuditRow(row) {
+  if (!row) return null;
+  const formatted = { ...row };
+  for (const field of OPTIONAL_DATE_FIELDS) {
+    formatted[field] = formatDateColumn(row[field]);
+  }
+  return formatted;
+}
+
 /**
  * Check if a tenant exists and is active
  */
@@ -51,6 +171,31 @@ async function createAudit({
   scope = null,
   objectives = null
 }) {
+  const normalizedCode = String(audit_code || '').trim();
+  const normalizedTitle = String(title || '').trim();
+  if (!normalizedCode || !normalizedTitle) {
+    const err = new Error('audit_code and title cannot be empty');
+    err.status = 400;
+    throw err;
+  }
+
+  const normalizedDescription = description !== undefined ? normalizeOptionalText(description) : null;
+  const normalizedScope = scope !== undefined ? normalizeOptionalText(scope) : null;
+  const normalizedObjectives = objectives !== undefined ? normalizeOptionalText(objectives) : null;
+
+  const normalizedPlannedStartDate = planned_start_date !== undefined
+    ? normalizeOptionalDate(planned_start_date, 'planned_start_date')
+    : null;
+  const normalizedPlannedEndDate = planned_end_date !== undefined
+    ? normalizeOptionalDate(planned_end_date, 'planned_end_date')
+    : null;
+  const normalizedActualStartDate = actual_start_date !== undefined
+    ? normalizeOptionalDate(actual_start_date, 'actual_start_date')
+    : null;
+  const normalizedActualEndDate = actual_end_date !== undefined
+    ? normalizeOptionalDate(actual_end_date, 'actual_end_date')
+    : null;
+
   const query = `
     INSERT INTO audits (
       tenant_id,
@@ -72,18 +217,18 @@ async function createAudit({
 
   const [result] = await pool.query(query, [
     tenant_id,
-    audit_code,
-    title,
-    description,
+    normalizedCode,
+    normalizedTitle,
+    normalizedDescription,
     audit_type,
     lead_auditor_id,
     status,
-    planned_start_date,
-    planned_end_date,
-    actual_start_date,
-    actual_end_date,
-    scope,
-    objectives
+    normalizedPlannedStartDate,
+    normalizedPlannedEndDate,
+    normalizedActualStartDate,
+    normalizedActualEndDate,
+    normalizedScope,
+    normalizedObjectives
   ]);
 
   return getAuditById(result.insertId, tenant_id);
@@ -133,7 +278,7 @@ async function getAuditsByTenant(tenant_id, { status = null, audit_type = null }
   query += ` ORDER BY a.id DESC`;
 
   const [rows] = await pool.query(query, params);
-  return rows;
+  return rows.map(formatAuditRow);
 }
 
 /**
@@ -172,7 +317,7 @@ async function getAuditById(id, tenant_id = null) {
   }
 
   const [rows] = await pool.query(query, params);
-  return rows.length ? rows[0] : null;
+  return rows.length ? formatAuditRow(rows[0]) : null;
 }
 
 /**
@@ -184,17 +329,37 @@ async function updateAudit(id, updateData, tenant_id) {
     return null;
   }
 
-  const updatedTitle = updateData.title !== undefined ? updateData.title : existing.title;
-  const updatedDescription = updateData.description !== undefined ? updateData.description : existing.description;
+  let updatedTitle = existing.title;
+  if (updateData.title !== undefined) {
+    const trimmedTitle = String(updateData.title || '').trim();
+    if (!trimmedTitle) {
+      const err = new Error('Title cannot be empty');
+      err.status = 400;
+      throw err;
+    }
+    updatedTitle = trimmedTitle;
+  }
+
+  const resolveText = (field) =>
+    updateData[field] !== undefined
+      ? normalizeOptionalText(updateData[field])
+      : existing[field];
+
+  const resolveDate = (field) =>
+    updateData[field] !== undefined
+      ? normalizeOptionalDate(updateData[field], field)
+      : formatDateColumn(existing[field]);
+
+  const updatedDescription = resolveText('description');
   const updatedAuditType = updateData.audit_type !== undefined ? updateData.audit_type : existing.audit_type;
   const updatedLeadAuditorId = updateData.lead_auditor_id !== undefined ? updateData.lead_auditor_id : existing.lead_auditor_id;
   const updatedStatus = updateData.status !== undefined ? updateData.status : existing.status;
-  const updatedPlannedStartDate = updateData.planned_start_date !== undefined ? updateData.planned_start_date : existing.planned_start_date;
-  const updatedPlannedEndDate = updateData.planned_end_date !== undefined ? updateData.planned_end_date : existing.planned_end_date;
-  const updatedActualStartDate = updateData.actual_start_date !== undefined ? updateData.actual_start_date : existing.actual_start_date;
-  const updatedActualEndDate = updateData.actual_end_date !== undefined ? updateData.actual_end_date : existing.actual_end_date;
-  const updatedScope = updateData.scope !== undefined ? updateData.scope : existing.scope;
-  const updatedObjectives = updateData.objectives !== undefined ? updateData.objectives : existing.objectives;
+  const updatedPlannedStartDate = resolveDate('planned_start_date');
+  const updatedPlannedEndDate = resolveDate('planned_end_date');
+  const updatedActualStartDate = resolveDate('actual_start_date');
+  const updatedActualEndDate = resolveDate('actual_end_date');
+  const updatedScope = resolveText('scope');
+  const updatedObjectives = resolveText('objectives');
 
   const query = `
     UPDATE audits
@@ -248,6 +413,8 @@ async function deleteAudit(id, tenant_id) {
 module.exports = {
   VALID_AUDIT_TYPES,
   VALID_AUDIT_STATUSES,
+  normalizeOptionalDate,
+  normalizeOptionalText,
   checkTenantExists,
   checkUserInTenant,
   createAudit,

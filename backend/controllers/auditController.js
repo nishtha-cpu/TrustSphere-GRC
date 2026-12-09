@@ -84,6 +84,9 @@ async function createAudit(req, res) {
         error: 'Audit code already exists for this tenant'
       });
     }
+    if (error.status) {
+      return res.status(error.status).json({ error: error.message });
+    }
     console.error('Error creating audit:', error);
     return res.status(500).json({ error: 'Internal server error' });
   }
@@ -177,6 +180,9 @@ async function updateAudit(req, res) {
       data: updatedAudit
     });
   } catch (error) {
+    if (error.status) {
+      return res.status(error.status).json({ error: error.message });
+    }
     console.error('Error updating audit:', error);
     return res.status(500).json({ error: 'Internal server error' });
   }
