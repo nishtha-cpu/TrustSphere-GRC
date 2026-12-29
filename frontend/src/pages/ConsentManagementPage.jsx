@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import Header from '../components/Header';
 import PurposeTable from '../components/consent/PurposeTable';
 import PurposeForm from '../components/consent/PurposeForm';
+import PurposeDetailsModal from '../components/consent/PurposeDetailsModal';
 import ConsentTable from '../components/consent/ConsentTable';
 import ConsentForm from '../components/consent/ConsentForm';
 import { useAuth } from '../context/AuthContext';
+import { hasAnyRole } from '../utils/roleUtils';
 import {
   listPurposes,
   createPurpose,
@@ -55,6 +57,7 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
   const [purposeStatusFilter, setPurposeStatusFilter] = useState('');
   const [showPurposeForm, setShowPurposeForm] = useState(false);
   const [selectedPurpose, setSelectedPurpose] = useState(null);
+  const [viewingPurpose, setViewingPurpose] = useState(null);
   const [archivingId, setArchivingId] = useState(null);
 
   // Consents State
@@ -71,13 +74,9 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
   const [users, setUsers] = useState([]);
 
   // Permission UX Checks (Backend RBAC remains authoritative)
-  const userRoles = Array.isArray(user?.roles)
-    ? user.roles
-    : (user?.role ? [user.role] : []);
-
-  const canEditPurpose = userRoles.some(r => ['POLICY_MGR', 'TENANT_ADMIN', 'SYSTEM_ADMIN'].includes(r));
-  const canArchivePurpose = userRoles.some(r => ['TENANT_ADMIN', 'SYSTEM_ADMIN'].includes(r));
-  const canManageConsent = userRoles.some(r => ['POLICY_MGR', 'RISK_MANAGER', 'AUDITOR', 'SEC_OFFICER', 'TENANT_ADMIN', 'SYSTEM_ADMIN'].includes(r));
+  const canEditPurpose = hasAnyRole(user, ['POLICY_MGR', 'TENANT_ADMIN', 'SYSTEM_ADMIN']);
+  const canArchivePurpose = hasAnyRole(user, ['TENANT_ADMIN', 'SYSTEM_ADMIN']);
+  const canManageConsent = hasAnyRole(user, ['POLICY_MGR', 'RISK_MANAGER', 'AUDITOR', 'SEC_OFFICER', 'TENANT_ADMIN', 'SYSTEM_ADMIN']);
 
   // Load Purposes Data
   const loadPurposesData = async () => {
@@ -159,11 +158,19 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
 
   // Purpose Handlers
   const handleOpenCreatePurpose = () => {
+    setViewingPurpose(null);
     setSelectedPurpose(null);
     setShowPurposeForm(true);
   };
 
+  const handleOpenViewPurpose = (purpose) => {
+    setShowPurposeForm(false);
+    setSelectedPurpose(null);
+    setViewingPurpose(purpose);
+  };
+
   const handleOpenEditPurpose = (purpose) => {
+    setViewingPurpose(null);
     setSelectedPurpose(purpose);
     setShowPurposeForm(true);
   };
@@ -254,27 +261,24 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
         </div>
 
         {/* Tab Navigation */}
-        <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', marginBottom: '1.5rem' }}>
+        <div className="tab-bar">
           <button
-            className={`nav-link ${activeTab === 'purposes' ? 'active' : ''}`}
+            className={`tab-btn ${activeTab === 'purposes' ? 'active' : ''}`}
             onClick={() => setActiveTab('purposes')}
-            style={{ padding: '0.75rem 1.25rem', borderBottom: activeTab === 'purposes' ? '2px solid #3b82f6' : '2px solid transparent', background: 'none', color: activeTab === 'purposes' ? '#60a5fa' : 'var(--text-muted)', fontWeight: 600, cursor: 'pointer' }}
           >
             Processing Purposes ({purposes.length})
           </button>
           <button
-            className={`nav-link ${activeTab === 'consents' ? 'active' : ''}`}
+            className={`tab-btn ${activeTab === 'consents' ? 'active' : ''}`}
             onClick={() => setActiveTab('consents')}
-            style={{ padding: '0.75rem 1.25rem', borderBottom: activeTab === 'consents' ? '2px solid #3b82f6' : '2px solid transparent', background: 'none', color: activeTab === 'consents' ? '#60a5fa' : 'var(--text-muted)', fontWeight: 600, cursor: 'pointer' }}
           >
             Consent Records ({consents.length})
           </button>
           <button
-            className={`nav-link ${activeTab === 'analytics' ? 'active' : ''}`}
+            className={`tab-btn ${activeTab === 'analytics' ? 'active' : ''}`}
             onClick={() => setActiveTab('analytics')}
-            style={{ padding: '0.75rem 1.25rem', borderBottom: activeTab === 'analytics' ? '2px solid #3b82f6' : '2px solid transparent', background: 'none', color: activeTab === 'analytics' ? '#60a5fa' : 'var(--text-muted)', fontWeight: 600, cursor: 'pointer' }}
           >
-            Analytics & Trends
+            Analytics &amp; Trends
           </button>
         </div>
 
@@ -312,10 +316,7 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
               purposes={purposes}
               loading={loadingPurposes}
               error={purposeError}
-              onView={(p) => {
-                setSelectedPurpose(p);
-                setShowPurposeForm(true);
-              }}
+              onView={handleOpenViewPurpose}
               onEdit={handleOpenEditPurpose}
               onArchive={handleArchivePurpose}
               archivingId={archivingId}
@@ -387,87 +388,105 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
         {activeTab === 'analytics' && (
           <div>
             {loadingAnalytics ? (
-              <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>Loading analytics data...</div>
+              <div className="table-card table-state-container">
+                <p className="state-message">Loading analytics data...</p>
+              </div>
             ) : analyticsError ? (
-              <div style={{ padding: '1rem', background: '#450a0a', color: '#f87171', borderRadius: '6px' }}>{analyticsError}</div>
+              <div className="alert-error">{analyticsError}</div>
             ) : analyticsData ? (
               <div>
                 {/* Metric Summary Cards */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
-                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '1.25rem' }}>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>Total Consent Records</div>
-                    <div style={{ fontSize: '2rem', fontWeight: 'bold', color: '#f8fafc' }}>{analyticsData.summary?.total_consents || 0}</div>
+                <div className="kpi-grid">
+                  <div className="kpi-card kpi-card-purple">
+                    <div>
+                      <div className="kpi-label">Total Consent Records</div>
+                      <div className="kpi-value kpi-value-purple">{analyticsData.summary?.total_consents || 0}</div>
+                    </div>
                   </div>
-                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '1.25rem' }}>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>Active / Granted</div>
-                    <div style={{ fontSize: '2rem', fontWeight: 'bold', color: '#34d399' }}>{analyticsData.summary?.active_consents || 0}</div>
+                  <div className="kpi-card kpi-card-green">
+                    <div>
+                      <div className="kpi-label">Active / Granted</div>
+                      <div className="kpi-value kpi-value-green">{analyticsData.summary?.active_consents || 0}</div>
+                    </div>
                   </div>
-                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '1.25rem' }}>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>Withdrawn</div>
-                    <div style={{ fontSize: '2rem', fontWeight: 'bold', color: '#f87171' }}>{analyticsData.summary?.withdrawn_consents || 0}</div>
+                  <div className="kpi-card kpi-card-rose">
+                    <div>
+                      <div className="kpi-label">Withdrawn</div>
+                      <div className="kpi-value kpi-value-rose">{analyticsData.summary?.withdrawn_consents || 0}</div>
+                    </div>
                   </div>
-                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '1.25rem' }}>
-                    <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>Expired</div>
-                    <div style={{ fontSize: '2rem', fontWeight: 'bold', color: '#fbbf24' }}>{analyticsData.summary?.expired_consents || 0}</div>
+                  <div className="kpi-card kpi-card-amber">
+                    <div>
+                      <div className="kpi-label">Expired</div>
+                      <div className="kpi-value kpi-value-amber">{analyticsData.summary?.expired_consents || 0}</div>
+                    </div>
                   </div>
                 </div>
 
                 {/* Channel / Source Breakdown */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
-                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '1.5rem' }}>
-                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: '#f8fafc' }}>Collection Channels</h3>
+                <div className="overview-grid">
+                  <div className="surface-card">
+                    <h3 className="card-title">Collection Channels</h3>
                     {analyticsData.channels && analyticsData.channels.length > 0 ? (
-                      <table style={{ width: '100%', borderCollapse: 'collapse', color: 'var(--text-main)' }}>
+                      <table className="risk-table">
                         <thead>
-                          <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', textAlign: 'left' }}>
-                            <th style={{ padding: '0.5rem 0', color: 'var(--text-muted)' }}>Source Channel</th>
-                            <th style={{ padding: '0.5rem 0', color: 'var(--text-muted)' }}>Count</th>
+                          <tr>
+                            <th>Source Channel</th>
+                            <th>Count</th>
                           </tr>
                         </thead>
                         <tbody>
                           {analyticsData.channels.map((ch, idx) => (
-                            <tr key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                              <td style={{ padding: '0.6rem 0' }}>{ch.source}</td>
-                              <td style={{ padding: '0.6rem 0', fontWeight: '600' }}>{ch.count}</td>
+                            <tr key={idx}>
+                              <td>{ch.source}</td>
+                              <td style={{ fontWeight: 700 }}>{ch.count}</td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
                     ) : (
-                      <div style={{ color: 'var(--text-muted)' }}>No channel breakdown available.</div>
+                      <div className="state-message">No channel breakdown available.</div>
                     )}
                   </div>
 
                   {/* Monthly Trends */}
-                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '1.5rem' }}>
-                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: '#f8fafc' }}>Monthly Consent Trends</h3>
+                  <div className="surface-card">
+                    <h3 className="card-title">Monthly Consent Trends</h3>
                     {analyticsData.trends && analyticsData.trends.length > 0 ? (
-                      <table style={{ width: '100%', borderCollapse: 'collapse', color: 'var(--text-main)' }}>
+                      <table className="risk-table">
                         <thead>
-                          <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', textAlign: 'left' }}>
-                            <th style={{ padding: '0.5rem 0', color: 'var(--text-muted)' }}>Month</th>
-                            <th style={{ padding: '0.5rem 0', color: 'var(--text-muted)' }}>Granted</th>
-                            <th style={{ padding: '0.5rem 0', color: 'var(--text-muted)' }}>Withdrawn</th>
+                          <tr>
+                            <th>Month</th>
+                            <th>Granted</th>
+                            <th>Withdrawn</th>
                           </tr>
                         </thead>
                         <tbody>
                           {analyticsData.trends.map((t, idx) => (
-                            <tr key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                              <td style={{ padding: '0.6rem 0' }}>{t.month}</td>
-                              <td style={{ padding: '0.6rem 0', color: '#34d399', fontWeight: '600' }}>{t.granted_count}</td>
-                              <td style={{ padding: '0.6rem 0', color: '#f87171', fontWeight: '600' }}>{t.withdrawn_count}</td>
+                            <tr key={idx}>
+                              <td>{t.month}</td>
+                              <td style={{ color: 'var(--kpi-green-text)', fontWeight: 700 }}>{t.granted_count}</td>
+                              <td style={{ color: 'var(--kpi-rose-text)', fontWeight: 700 }}>{t.withdrawn_count}</td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
                     ) : (
-                      <div style={{ color: 'var(--text-muted)' }}>No trend data available.</div>
+                      <div className="state-message">No trend data available.</div>
                     )}
                   </div>
                 </div>
               </div>
             ) : null}
           </div>
+        )}
+
+        {/* Purpose Details Read-Only Modal */}
+        {viewingPurpose && (
+          <PurposeDetailsModal
+            purpose={viewingPurpose}
+            onClose={() => setViewingPurpose(null)}
+          />
         )}
 
         {/* Purpose Form Modal */}

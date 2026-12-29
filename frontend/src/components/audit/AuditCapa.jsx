@@ -147,7 +147,7 @@ export default function AuditCapa({ auditId }) {
     <div className="capa-container">
       <div className="action-bar" style={{ marginBottom: '1.25rem' }}>
         <div>
-          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc' }}>
+          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)' }}>
             Corrective Actions (CAPA)
           </h3>
         </div>
@@ -186,7 +186,7 @@ export default function AuditCapa({ auditId }) {
                 <div className="capa-finding-header">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
                     <span className="risk-code">{finding.finding_code}</span>
-                    <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: '#f8fafc' }}>
+                    <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--text-main)' }}>
                       {finding.title}
                     </h4>
                   </div>
@@ -228,7 +228,7 @@ export default function AuditCapa({ auditId }) {
                               {capa.capa_code}
                             </td>
                             <td>
-                              <div style={{ fontWeight: 500, color: '#f8fafc', fontSize: '0.875rem' }}>
+                              <div style={{ fontWeight: 500, color: 'var(--text-main)', fontSize: '0.875rem' }}>
                                 {capa.action_plan}
                               </div>
                               {capa.verification_notes && (

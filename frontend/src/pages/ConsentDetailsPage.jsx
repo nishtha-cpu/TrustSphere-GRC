@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Header from '../components/Header';
 import ConsentHistory from '../components/consent/ConsentHistory';
 import { useAuth } from '../context/AuthContext';
+import { hasAnyRole } from '../utils/roleUtils';
 import { getConsent, withdrawConsent, renewConsent, getConsentHistory } from '../services/consentService';
 
 export default function ConsentDetailsPage({ consentId, onNavigate, onBack }) {
@@ -14,10 +15,7 @@ export default function ConsentDetailsPage({ consentId, onNavigate, onBack }) {
   const [renewing, setRenewing] = useState(false);
 
   // Permission UX Check
-  const userRoles = Array.isArray(user?.roles)
-    ? user.roles
-    : (user?.role ? [user.role] : []);
-  const canManageConsent = userRoles.some(r => ['POLICY_MGR', 'RISK_MANAGER', 'AUDITOR', 'SEC_OFFICER', 'TENANT_ADMIN', 'SYSTEM_ADMIN'].includes(r));
+  const canManageConsent = hasAnyRole(user, ['POLICY_MGR', 'RISK_MANAGER', 'AUDITOR', 'SEC_OFFICER', 'TENANT_ADMIN', 'SYSTEM_ADMIN']);
 
   const loadData = async () => {
     if (!consentId) {

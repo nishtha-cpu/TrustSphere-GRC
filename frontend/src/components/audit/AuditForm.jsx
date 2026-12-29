@@ -1,6 +1,41 @@
 import React, { useState, useEffect } from 'react';
 import { getUsers } from '../../services/auditService';
 
+export function formatDateInputValue(value) {
+  if (!value) return '';
+  if (value instanceof Date) {
+    if (Number.isNaN(value.getTime())) return '';
+    const y = value.getFullYear();
+    const m = String(value.getMonth() + 1).padStart(2, '0');
+    const d = String(value.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  const str = String(value).trim();
+  if (!str || str.startsWith('0000-00-00')) return '';
+  return str.slice(0, 10);
+}
+
+function normalizeOptionalString(value) {
+  if (value === null || value === undefined) return null;
+  const trimmed = String(value).trim();
+  return trimmed === '' ? null : trimmed;
+}
+
+export function buildAuditPayload(formData) {
+  return {
+    ...formData,
+    audit_code: String(formData.audit_code || '').trim(),
+    title: String(formData.title || '').trim(),
+    description: normalizeOptionalString(formData.description),
+    planned_start_date: normalizeOptionalString(formData.planned_start_date),
+    planned_end_date: normalizeOptionalString(formData.planned_end_date),
+    actual_start_date: normalizeOptionalString(formData.actual_start_date),
+    actual_end_date: normalizeOptionalString(formData.actual_end_date),
+    scope: normalizeOptionalString(formData.scope),
+    objectives: normalizeOptionalString(formData.objectives)
+  };
+}
+
 export default function AuditForm({ initialData, onClose, onSuccess, onSubmitForm }) {
   const isEdit = Boolean(initialData && initialData.id);
 
@@ -9,12 +44,12 @@ export default function AuditForm({ initialData, onClose, onSuccess, onSubmitFor
     title: initialData?.title || '',
     description: initialData?.description || '',
     audit_type: initialData?.audit_type || 'INTERNAL',
-    lead_auditor_id: initialData?.lead_auditor_id || 1,
+    lead_auditor_id: initialData?.lead_auditor_id || '',
     status: initialData?.status || 'PLANNED',
-    planned_start_date: initialData?.planned_start_date ? initialData.planned_start_date.substring(0, 10) : '',
-    planned_end_date: initialData?.planned_end_date ? initialData.planned_end_date.substring(0, 10) : '',
-    actual_start_date: initialData?.actual_start_date ? initialData.actual_start_date.substring(0, 10) : '',
-    actual_end_date: initialData?.actual_end_date ? initialData.actual_end_date.substring(0, 10) : '',
+    planned_start_date: formatDateInputValue(initialData?.planned_start_date),
+    planned_end_date: formatDateInputValue(initialData?.planned_end_date),
+    actual_start_date: formatDateInputValue(initialData?.actual_start_date),
+    actual_end_date: formatDateInputValue(initialData?.actual_end_date),
     scope: initialData?.scope || '',
     objectives: initialData?.objectives || ''
   });
@@ -26,8 +61,11 @@ export default function AuditForm({ initialData, onClose, onSuccess, onSubmitFor
   useEffect(() => {
     async function loadUsers() {
       try {
-        const userList = await getUsers(1);
+        const userList = await getUsers();
         setUsers(userList);
+        if (!initialData && userList.length > 0 && !formData.lead_auditor_id) {
+          setFormData(prev => ({ ...prev, lead_auditor_id: userList[0].id }));
+        }
       } catch (err) {
         console.error('Failed to load user list:', err);
       }
@@ -67,7 +105,7 @@ export default function AuditForm({ initialData, onClose, onSuccess, onSubmitFor
 
     try {
       setSubmitting(true);
-      await onSubmitForm(formData);
+      await onSubmitForm(buildAuditPayload(formData));
       onSuccess();
     } catch (err) {
       console.error('Audit form submission error:', err);

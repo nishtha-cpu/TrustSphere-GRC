@@ -15,7 +15,7 @@ export default function PolicyForm({
     title: initialData?.title || '',
     description: initialData?.description || '',
     policy_type: initialData?.policy_type || 'INFORMATION_SECURITY',
-    owner_id: initialData?.owner_id || 1,
+    owner_id: initialData?.owner_id || '',
     status: initialData?.status || 'DRAFT',
     review_date: initialData?.review_date ? initialData.review_date.substring(0, 10) : '',
     effective_date: initialData?.effective_date ? initialData.effective_date.substring(0, 10) : '',

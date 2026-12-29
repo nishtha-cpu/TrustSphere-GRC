@@ -1,13 +1,5 @@
 import React, { useState, useEffect } from 'react';
-
-const LEGAL_BASIS_OPTIONS = [
-  { value: 'CONSENT', label: 'Consent (Art. 6(1)(a))' },
-  { value: 'CONTRACT', label: 'Contract (Art. 6(1)(b))' },
-  { value: 'LEGAL_OBLIGATION', label: 'Legal Obligation (Art. 6(1)(c))' },
-  { value: 'VITAL_INTERESTS', label: 'Vital Interests (Art. 6(1)(d))' },
-  { value: 'PUBLIC_TASK', label: 'Public Task (Art. 6(1)(e))' },
-  { value: 'LEGITIMATE_INTERESTS', label: 'Legitimate Interests (Art. 6(1)(f))' }
-];
+import { LEGAL_BASIS_OPTIONS } from './purposeMeta';
 
 export default function PurposeForm({
   initialData = null,
@@ -33,7 +25,11 @@ export default function PurposeForm({
       setName(initialData.name || '');
       setDescription(initialData.description || '');
       setLegalBasis(initialData.legal_basis || 'CONSENT');
-      setVersion(initialData.version || '1.0');
+      setVersion(
+        initialData.version !== undefined && initialData.version !== null
+          ? String(initialData.version)
+          : '1.0'
+      );
       setStatus(initialData.status || 'ACTIVE');
     } else {
       setPurposeCode('');
@@ -64,7 +60,7 @@ export default function PurposeForm({
         name: name.trim(),
         description: description.trim(),
         legal_basis: legalBasis,
-        version: version.trim() || '1.0',
+        version: String(version ?? '').trim() || '1.0',
         status
       };
 

@@ -75,8 +75,40 @@ export async function deleteAudit(id) {
 }
 
 export async function getUsers() {
-  return [
-    { id: 1, name: 'John Doe', email: 'john.doe@acme.com' },
-    { id: 2, name: 'Jane Smith', email: 'jane.smith@acme.com' }
-  ];
+  try {
+    const response = await apiFetch('/api/users', { method: 'GET' });
+    if (response.ok) {
+      const result = await response.json();
+      if (Array.isArray(result.data)) {
+        return result.data.map((u) => ({
+          id: u.id,
+          name: [u.first_name, u.last_name].filter(Boolean).join(' ') || u.email,
+          email: u.email,
+        }));
+      }
+    }
+  } catch {
+    // Fall back to authenticated session user when /api/users is forbidden/unavailable
+  }
+
+  try {
+    const rawUser = sessionStorage.getItem('trustsphere_user');
+    if (rawUser) {
+      const u = JSON.parse(rawUser);
+      const id = u?.id ?? u?.userId;
+      if (id) {
+        return [
+          {
+            id,
+            name: [u.first_name, u.last_name].filter(Boolean).join(' ') || u.email,
+            email: u.email,
+          },
+        ];
+      }
+    }
+  } catch {
+    return [];
+  }
+
+  return [];
 }

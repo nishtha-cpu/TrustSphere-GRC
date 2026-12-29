@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
@@ -9,9 +9,14 @@ export default function LoginPage() {
   const [tenantId, setTenantId] = useState('1');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const isSubmittingRef = useRef(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting || isSubmittingRef.current) {
+      return;
+    }
+
     setErrorMessage('');
 
     if (!email.trim() || !password) {
@@ -19,6 +24,7 @@ export default function LoginPage() {
       return;
     }
 
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
 
     try {
@@ -26,6 +32,7 @@ export default function LoginPage() {
     } catch (err) {
       setErrorMessage(err.message || 'Invalid email or password.');
     } finally {
+      isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -45,7 +52,7 @@ export default function LoginPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="login-form">
+        <form onSubmit={handleSubmit} className="login-form" autoComplete="off">
           <div className="form-group">
             <label htmlFor="email">Email Address</label>
             <input
@@ -56,6 +63,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={isSubmitting}
+              autoComplete="off"
               required
               autoFocus
             />
@@ -71,6 +79,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={isSubmitting}
+              autoComplete="new-password"
               required
             />
           </div>
@@ -84,6 +93,7 @@ export default function LoginPage() {
               value={tenantId}
               onChange={(e) => setTenantId(e.target.value)}
               disabled={isSubmitting}
+              autoComplete="off"
               min="1"
             />
           </div>

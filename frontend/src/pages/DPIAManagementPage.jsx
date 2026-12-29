@@ -75,46 +75,48 @@ export default function DPIAManagementPage({ onNavigate }) {
         </div>
 
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>Loading DPIA assessments...</div>
+          <div className="table-card table-state-container">
+            <p className="state-message">Loading DPIA assessments...</p>
+          </div>
         ) : error ? (
-          <div style={{ padding: '1rem', background: '#450a0a', color: '#f87171', borderRadius: '6px' }}>{error}</div>
+          <div className="alert-error">{error}</div>
         ) : (
-          <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', overflow: 'hidden' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', color: '#f8fafc' }}>
+          <div className="table-card">
+            <table className="risk-table">
               <thead>
-                <tr style={{ background: 'rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <th style={{ padding: '0.75rem 1rem' }}>Assessment #</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Title</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Overall Score</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Risk Level</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Status</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Actions</th>
+                <tr>
+                  <th>Assessment #</th>
+                  <th>Title</th>
+                  <th>Overall Score</th>
+                  <th>Risk Level</th>
+                  <th>Status</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {dpias.map((d) => (
-                  <tr key={d.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: '600', color: '#60a5fa' }}>{d.assessment_number}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>{d.title}</td>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: 'bold' }}>{d.overall_risk_score} / 100</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
-                      <span className={`status-badge ${d.risk_level === 'CRITICAL' || d.risk_level === 'HIGH' ? 'status-withdrawn' : 'status-granted'}`}>
+                  <tr key={d.id}>
+                    <td className="risk-code">{d.assessment_number}</td>
+                    <td style={{ fontWeight: 600 }}>{d.title}</td>
+                    <td style={{ fontWeight: 700 }}>{d.overall_risk_score} / 100</td>
+                    <td>
+                      <span className={`status-badge ${d.risk_level === 'CRITICAL' || d.risk_level === 'HIGH' ? 'status-cancelled' : 'status-granted'}`}>
                         {d.risk_level}
                       </span>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>{d.status}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
+                    <td><span className="status-badge status-planned">{d.status}</span></td>
+                    <td>
                       {d.status === 'DRAFT' && (
-                        <button className="btn-secondary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem' }} onClick={() => handleStatusChange(d.id, 'IN_REVIEW')}>
+                        <button className="btn-secondary" style={{ padding: '0.3rem 0.65rem', fontSize: '0.8rem' }} onClick={() => handleStatusChange(d.id, 'IN_REVIEW')}>
                           Submit Review
                         </button>
                       )}
                       {d.status === 'IN_REVIEW' && (
-                        <div style={{ display: 'flex', gap: '0.5rem' }}>
-                          <button className="btn-primary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem', background: '#059669' }} onClick={() => handleStatusChange(d.id, 'APPROVED')}>
+                        <div className="action-buttons">
+                          <button className="btn-success" style={{ padding: '0.3rem 0.65rem', fontSize: '0.8rem' }} onClick={() => handleStatusChange(d.id, 'APPROVED')}>
                             Approve
                           </button>
-                          <button className="btn-secondary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem', background: '#dc2626' }} onClick={() => handleStatusChange(d.id, 'REJECTED')}>
+                          <button className="btn-danger" style={{ padding: '0.3rem 0.65rem', fontSize: '0.8rem' }} onClick={() => handleStatusChange(d.id, 'REJECTED')}>
                             Reject
                           </button>
                         </div>
@@ -129,29 +131,32 @@ export default function DPIAManagementPage({ onNavigate }) {
 
         {/* Modal */}
         {showCreateModal && (
-          <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-            <div style={{ background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', padding: '2rem', borderRadius: '10px', width: '500px', maxWidth: '90vw' }}>
-              <h2 style={{ fontSize: '1.25rem', marginBottom: '1rem', color: '#f8fafc' }}>Initiate Privacy Assessment (DPIA)</h2>
-              <form onSubmit={handleCreate}>
-                <div style={{ marginBottom: '1rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', color: '#94a3b8', marginBottom: '0.25rem' }}>Title</label>
-                  <input type="text" className="search-input" style={{ width: '100%' }} value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })} required />
+          <div className="modal-backdrop" onClick={() => setShowCreateModal(false)}>
+            <div className="modal-card" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <h2 className="modal-title">Initiate Privacy Assessment (DPIA)</h2>
+                <button type="button" className="btn-close" onClick={() => setShowCreateModal(false)}>&times;</button>
+              </div>
+              <form onSubmit={handleCreate} className="risk-form">
+                <div className="form-group">
+                  <label>Title</label>
+                  <input type="text" value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })} required />
                 </div>
-                <div style={{ marginBottom: '1rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', color: '#94a3b8', marginBottom: '0.25rem' }}>Executive Summary</label>
-                  <textarea className="search-input" style={{ width: '100%', height: '80px' }} value={formData.executive_summary} onChange={(e) => setFormData({ ...formData, executive_summary: e.target.value })} />
+                <div className="form-group">
+                  <label>Executive Summary</label>
+                  <textarea rows={3} value={formData.executive_summary} onChange={(e) => setFormData({ ...formData, executive_summary: e.target.value })} />
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
-                  <div>
-                    <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Collection Risk (0-100)</label>
-                    <input type="number" className="search-input" style={{ width: '100%' }} value={formData.data_collection_score} onChange={(e) => setFormData({ ...formData, data_collection_score: parseInt(e.target.value) })} />
+                <div className="form-grid">
+                  <div className="form-group">
+                    <label>Collection Risk (0-100)</label>
+                    <input type="number" value={formData.data_collection_score} onChange={(e) => setFormData({ ...formData, data_collection_score: parseInt(e.target.value) })} />
                   </div>
-                  <div>
-                    <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Sharing Risk (0-100)</label>
-                    <input type="number" className="search-input" style={{ width: '100%' }} value={formData.data_sharing_score} onChange={(e) => setFormData({ ...formData, data_sharing_score: parseInt(e.target.value) })} />
+                  <div className="form-group">
+                    <label>Sharing Risk (0-100)</label>
+                    <input type="number" value={formData.data_sharing_score} onChange={(e) => setFormData({ ...formData, data_sharing_score: parseInt(e.target.value) })} />
                   </div>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
+                <div className="modal-actions">
                   <button type="button" className="btn-secondary" onClick={() => setShowCreateModal(false)}>Cancel</button>
                   <button type="submit" className="btn-primary">Create Assessment</button>
                 </div>

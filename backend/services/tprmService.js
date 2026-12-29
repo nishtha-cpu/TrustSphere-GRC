@@ -175,11 +175,30 @@ async function createTPRMAssessment(actingUserId, tenantId, vendorId, data, reqC
 }
 
 async function addTPRMFinding(actingUserId, tenantId, vendorId, data) {
+  const vendor = await getVendorById(tenantId, vendorId);
+  if (!vendor) {
+    const err = new Error('Vendor not found');
+    err.status = 404;
+    throw err;
+  }
+
   const { assessment_id, finding_title, category, severity = 'MEDIUM', remediation_plan, owner_id } = data;
   if (!finding_title || !category || !remediation_plan) {
     const err = new Error('finding_title, category, and remediation_plan are required');
     err.status = 400;
     throw err;
+  }
+
+  if (assessment_id) {
+    const [assessRows] = await pool.query(
+      `SELECT id FROM tprm_assessments WHERE id = ? AND vendor_id = ? AND tenant_id = ?`,
+      [assessment_id, vendorId, tenantId]
+    );
+    if (assessRows.length === 0) {
+      const err = new Error('TPRM assessment not found for vendor');
+      err.status = 404;
+      throw err;
+    }
   }
 
   const [res] = await pool.query(

@@ -142,46 +142,32 @@ export default function PreferenceCenterPage({ onNavigate }) {
         </div>
 
         {/* Tab switcher */}
-        <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.5rem' }}>
+        <div className="tab-bar">
           <button
+            type="button"
+            className={`tab-btn ${activeTab === 'preferences' ? 'active' : ''}`}
             onClick={() => setActiveTab('preferences')}
-            style={{
-              padding: '0.5rem 1.25rem',
-              borderRadius: '4px',
-              border: 'none',
-              background: activeTab === 'preferences' ? '#3b82f6' : 'transparent',
-              color: '#fff',
-              fontWeight: 600,
-              cursor: 'pointer'
-            }}
           >
             My Processing Preferences ({preferences.length})
           </button>
           <button
+            type="button"
+            className={`tab-btn ${activeTab === 'history' ? 'active' : ''}`}
             onClick={() => setActiveTab('history')}
-            style={{
-              padding: '0.5rem 1.25rem',
-              borderRadius: '4px',
-              border: 'none',
-              background: activeTab === 'history' ? '#3b82f6' : 'transparent',
-              color: '#fff',
-              fontWeight: 600,
-              cursor: 'pointer'
-            }}
           >
             My Consent History ({history.length})
           </button>
         </div>
 
         {error && (
-          <div className="alert-error" style={{ marginBottom: '1.5rem', padding: '0.75rem 1rem', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#f87171' }}>
+          <div className="alert-error">
             {error}
           </div>
         )}
 
         {successMsg && (
-          <div style={{ marginBottom: '1.5rem', padding: '0.75rem 1rem', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', color: '#34d399' }}>
-            ✓ {successMsg}
+          <div className="alert-success">
+            &#10003; {successMsg}
           </div>
         )}
 
@@ -191,8 +177,8 @@ export default function PreferenceCenterPage({ onNavigate }) {
           </div>
         ) : activeTab === 'preferences' ? (
           <div className="table-card">
-            <div style={{ padding: '1rem 1.5rem', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h2 style={{ fontSize: '1.1rem', color: '#f8fafc', margin: 0 }}>Active Data Processing Purposes</h2>
+            <div style={{ padding: '1rem 1.5rem', borderBottom: '1px solid var(--card-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <h2 style={{ fontSize: '1.05rem', color: 'var(--text-main)', margin: 0, fontWeight: 700 }}>Active Data Processing Purposes</h2>
               <button
                 className="btn-primary"
                 onClick={handleSavePreferences}
@@ -207,16 +193,16 @@ export default function PreferenceCenterPage({ onNavigate }) {
                 No active processing purposes configured for this organization.
               </div>
             ) : (
-              <div style={{ padding: '1rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div style={{ padding: '1.15rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
                 {preferences.map((p) => (
-                  <div key={p.purpose_id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem', background: 'rgba(15, 23, 42, 0.6)', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                    <div style={{ flex: 1, paddingRight: '1rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '4px' }}>
+                  <div key={p.purpose_id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', padding: '1rem 1.15rem', background: 'var(--bg-subtle)', borderRadius: '10px', border: '1px solid var(--card-border)' }}>
+                    <div style={{ flex: 1, minWidth: '240px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '4px' }}>
                         <span className="risk-code">{p.purpose_code}</span>
-                        <h3 style={{ fontSize: '1rem', color: '#f8fafc', margin: 0 }}>{p.purpose_name}</h3>
+                        <h3 style={{ fontSize: '0.98rem', color: 'var(--text-main)', margin: 0, fontWeight: 700 }}>{p.purpose_name}</h3>
                         {getStatusBadge(p.status)}
                       </div>
-                      <p style={{ fontSize: '0.85rem', color: '#94a3b8', margin: '4px 0 8px 0' }}>
+                      <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: '4px 0 8px 0' }}>
                         {p.description || 'No detailed description.'}
                       </p>
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -226,8 +212,7 @@ export default function PreferenceCenterPage({ onNavigate }) {
 
                     <div>
                       <button
-                        className={p.status === 'GRANTED' ? 'btn-secondary' : 'btn-primary'}
-                        style={{ background: p.status === 'GRANTED' ? 'rgba(239, 68, 68, 0.2)' : '#3b82f6', color: p.status === 'GRANTED' ? '#f87171' : '#fff' }}
+                        className={p.status === 'GRANTED' ? 'btn-danger' : 'btn-primary'}
                         onClick={() => handleTogglePreference(p.purpose_id, p.status)}
                         disabled={saving}
                       >
@@ -241,24 +226,24 @@ export default function PreferenceCenterPage({ onNavigate }) {
           </div>
         ) : (
           /* My History Tab */
-          <div className="table-card" style={{ padding: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.1rem', color: '#f8fafc', marginBottom: '1rem' }}>Personal Consent Audit History</h2>
+          <div className="surface-card">
+            <h2 style={{ fontSize: '1.05rem', color: 'var(--text-main)', marginBottom: '1rem', fontWeight: 700 }}>Personal Consent Audit History</h2>
             {history.length === 0 ? (
               <p style={{ color: 'var(--text-muted)' }}>No consent history records found.</p>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                 {history.map((h) => (
-                  <div key={h.id} style={{ padding: '0.85rem', background: 'rgba(15, 23, 42, 0.6)', borderRadius: '6px', borderLeft: '4px solid #3b82f6' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                      <span style={{ fontWeight: 600, color: '#60a5fa' }}>{h.action} — {h.purpose_name} ({h.purpose_code})</span>
+                  <div key={h.id} style={{ padding: '0.9rem 1rem', background: 'var(--bg-subtle)', borderRadius: '8px', border: '1px solid var(--card-border)', borderLeft: '4px solid var(--primary-bright)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <span style={{ fontWeight: 700, color: 'var(--primary)' }}>{h.action} — {h.purpose_name} ({h.purpose_code})</span>
                       <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{h.performed_at}</span>
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: '#e2e8f0' }}>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
                       Status Transition: <code>{h.previous_status}</code> &rarr; <code>{h.new_status}</code> | Channel: <code>{h.source}</code>
                     </div>
                     {h.notes && (
-                      <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '4px', fontStyle: 'italic' }}>
-                        "{h.notes}"
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px', fontStyle: 'italic' }}>
+                        &ldquo;{h.notes}&rdquo;
                       </div>
                     )}
                   </div>

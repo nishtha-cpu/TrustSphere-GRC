@@ -1,0 +1,15 @@
+{
+  "name": "trustsphere-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:api": "node --test api/*.test.mjs",
+    "report": "node scripts/generate-qa-report.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "exceljs": "^4.4.0"
+  }
+}

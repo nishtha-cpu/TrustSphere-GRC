@@ -128,7 +128,7 @@ export default function DSRTable({
             <tr key={dsr.id}>
               <td className="risk-code">{dsr.request_reference}</td>
               <td>
-                <div style={{ fontWeight: 600, color: '#f8fafc' }}>{dsr.data_subject_identifier}</div>
+                <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>{dsr.data_subject_identifier}</div>
                 {dsr.user_name && (
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                     User: {dsr.user_name}

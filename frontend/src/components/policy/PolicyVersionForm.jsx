@@ -13,7 +13,7 @@ export default function PolicyVersionForm({
     version_label: `${nextVersionNumber}.0`,
     content: '',
     change_summary: '',
-    created_by: 1
+    created_by: ''
   });
 
   const [users, setUsers] = useState([]);

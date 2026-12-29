@@ -119,7 +119,7 @@ export default function AuditTeam({ auditId, onAuditUpdated }) {
     <div className="team-container">
       <div className="action-bar" style={{ marginBottom: '1rem' }}>
         <div>
-          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc' }}>
+          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)' }}>
             Assigned Audit Auditors & Specialists
           </h3>
         </div>
@@ -170,7 +170,7 @@ export default function AuditTeam({ auditId, onAuditUpdated }) {
                 return (
                   <tr key={member.user_id}>
                     <td>
-                      <div style={{ fontWeight: 600, color: '#f8fafc' }}>
+                      <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>
                         {member.first_name} {member.last_name}
                       </div>
                     </td>

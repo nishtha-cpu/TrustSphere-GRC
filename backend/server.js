@@ -2,6 +2,7 @@ const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const pool = require('./config/database');
+const { safeErrorHandler } = require('./middleware/errorMiddleware');
 const riskRoutes = require('./routes/riskRoutes');
 const riskAssessmentRoutes = require('./routes/riskAssessmentRoutes');
 const auditRoutes = require('./routes/auditRoutes');
@@ -39,6 +40,9 @@ app.get('/', (req, res) => {
 // Authentication API Routes
 app.use('/api/auth', authRoutes);
 
+// Cookie Routes (includes public POST /api/cookies/consent banner endpoint before /api auth middleware)
+app.use('/api/cookies', cookieRoutes);
+
 // User & Role Management API Routes
 app.use('/api', userRoutes);
 
@@ -63,12 +67,14 @@ app.use('/api/policy-versions', policyVersionRoutes);
 
 // BRD Module Routes
 app.use('/api/dpia', dpiaRoutes);
-app.use('/api/cookies', cookieRoutes);
 app.use('/api/ropa', ropaRoutes);
 app.use('/api/data-inventory', dataInventoryRoutes);
 app.use('/api/tprm', tprmRoutes);
 app.use('/api/incidents', incidentRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+
+// Safe JSON error handler (prevents stack trace / filesystem path exposure)
+app.use(safeErrorHandler);
 
 app.listen(PORT, async () => {
   console.log(`Server is running on port ${PORT}`);

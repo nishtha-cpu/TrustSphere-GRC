@@ -70,7 +70,7 @@ export default function PolicyVersions({
     <div className="versions-container" style={{ marginTop: '1.5rem' }}>
       <div className="action-bar" style={{ marginBottom: '1rem' }}>
         <div>
-          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc' }}>
+          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)' }}>
             Policy Revision History
           </h3>
         </div>
@@ -174,7 +174,7 @@ export default function PolicyVersions({
                 </div>
 
                 {/* Sign-off metadata footer */}
-                <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.05)', display: 'flex', gap: '1.5rem', fontSize: '0.75rem', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
+                <div style={{ marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid var(--card-border)', display: 'flex', gap: '1.5rem', fontSize: '0.75rem', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
                   <div>
                     <strong>Reviewed By:</strong> {ver.reviewed_by_name || (ver.reviewed_by ? `User #${ver.reviewed_by}` : 'Pending')}
                   </div>
