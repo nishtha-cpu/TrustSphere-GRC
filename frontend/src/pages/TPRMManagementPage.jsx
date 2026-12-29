@@ -79,36 +79,38 @@ export default function TPRMManagementPage({ onNavigate }) {
         </div>
 
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>Loading vendor directory...</div>
+          <div className="table-card table-state-container">
+            <p className="state-message">Loading vendor directory...</p>
+          </div>
         ) : error ? (
-          <div style={{ padding: '1rem', background: '#450a0a', color: '#f87171', borderRadius: '6px' }}>{error}</div>
+          <div className="alert-error">{error}</div>
         ) : (
-          <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', overflow: 'hidden' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', color: '#f8fafc' }}>
+          <div className="table-card">
+            <table className="risk-table">
               <thead>
-                <tr style={{ background: 'rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <th style={{ padding: '0.75rem 1rem' }}>Vendor Code</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Vendor Name</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Type</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Services Provided</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Risk Level</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Actions</th>
+                <tr>
+                  <th>Vendor Code</th>
+                  <th>Vendor Name</th>
+                  <th>Type</th>
+                  <th>Services Provided</th>
+                  <th>Risk Level</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {vendors.map((v) => (
-                  <tr key={v.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: '600', color: '#60a5fa' }}>{v.vendor_code}</td>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: 'bold' }}>{v.vendor_name}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>{v.vendor_type}</td>
-                    <td style={{ padding: '0.75rem 1rem', fontSize: '0.85rem' }}>{v.services_provided}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
-                      <span className={`status-badge ${v.risk_classification === 'CRITICAL' || v.risk_classification === 'HIGH' ? 'status-withdrawn' : 'status-granted'}`}>
+                  <tr key={v.id}>
+                    <td className="risk-code">{v.vendor_code}</td>
+                    <td style={{ fontWeight: 600 }}>{v.vendor_name}</td>
+                    <td><span className="type-badge">{v.vendor_type}</span></td>
+                    <td style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{v.services_provided}</td>
+                    <td>
+                      <span className={`status-badge ${v.risk_classification === 'CRITICAL' || v.risk_classification === 'HIGH' ? 'status-cancelled' : 'status-granted'}`}>
                         {v.risk_classification}
                       </span>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
-                      <button className="btn-secondary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem' }} onClick={() => setSelectedVendorForAssessment(v)}>
+                    <td>
+                      <button className="btn-secondary" style={{ padding: '0.32rem 0.65rem', fontSize: '0.78rem' }} onClick={() => setSelectedVendorForAssessment(v)}>
                         Run Assessment
                       </button>
                     </td>
@@ -121,19 +123,22 @@ export default function TPRMManagementPage({ onNavigate }) {
 
         {/* Create Vendor Modal */}
         {showVendorModal && (
-          <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-            <div style={{ background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', padding: '2rem', borderRadius: '10px', width: '450px' }}>
-              <h2 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: '#f8fafc' }}>Register Third-Party Vendor</h2>
-              <form onSubmit={handleCreateVendor}>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Vendor Name</label>
-                  <input type="text" className="search-input" style={{ width: '100%' }} value={vendorForm.vendor_name} onChange={(e) => setVendorForm({ ...vendorForm, vendor_name: e.target.value })} required />
+          <div className="modal-backdrop" onClick={() => setShowVendorModal(false)}>
+            <div className="modal-card" style={{ maxWidth: '480px' }} onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <h2 className="modal-title">Register Third-Party Vendor</h2>
+                <button type="button" className="btn-close" onClick={() => setShowVendorModal(false)}>&times;</button>
+              </div>
+              <form onSubmit={handleCreateVendor} className="risk-form">
+                <div className="form-group">
+                  <label>Vendor Name</label>
+                  <input type="text" value={vendorForm.vendor_name} onChange={(e) => setVendorForm({ ...vendorForm, vendor_name: e.target.value })} required />
                 </div>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Contact Email</label>
-                  <input type="email" className="search-input" style={{ width: '100%' }} value={vendorForm.contact_email} onChange={(e) => setVendorForm({ ...vendorForm, contact_email: e.target.value })} required />
+                <div className="form-group">
+                  <label>Contact Email</label>
+                  <input type="email" value={vendorForm.contact_email} onChange={(e) => setVendorForm({ ...vendorForm, contact_email: e.target.value })} required />
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginTop: '1rem' }}>
+                <div className="modal-actions">
                   <button type="button" className="btn-secondary" onClick={() => setShowVendorModal(false)}>Cancel</button>
                   <button type="submit" className="btn-primary">Register</button>
                 </div>
@@ -144,32 +149,37 @@ export default function TPRMManagementPage({ onNavigate }) {
 
         {/* Assessment Modal */}
         {selectedVendorForAssessment && (
-          <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-            <div style={{ background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', padding: '2rem', borderRadius: '10px', width: '500px' }}>
-              <h2 style={{ fontSize: '1.2rem', marginBottom: '0.5rem', color: '#f8fafc' }}>Assess Vendor: {selectedVendorForAssessment.vendor_name}</h2>
-              <p style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: '1rem' }}>Input domain scores (0-100) to calculate weighted BRD risk rating.</p>
-              <form onSubmit={handleCreateAssessment}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div>
-                    <label style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Data Sensitivity (25%)</label>
-                    <input type="number" className="search-input" style={{ width: '100%' }} value={assessmentForm.sensitivity_score} onChange={(e) => setAssessmentForm({ ...assessmentForm, sensitivity_score: parseInt(e.target.value) })} />
+          <div className="modal-backdrop" onClick={() => setSelectedVendorForAssessment(null)}>
+            <div className="modal-card" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <h2 className="modal-title">Assess Vendor: {selectedVendorForAssessment.vendor_name}</h2>
+                <button type="button" className="btn-close" onClick={() => setSelectedVendorForAssessment(null)}>&times;</button>
+              </div>
+              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
+                Input domain scores (0-100) to calculate weighted BRD risk rating.
+              </p>
+              <form onSubmit={handleCreateAssessment} className="risk-form">
+                <div className="form-grid">
+                  <div className="form-group">
+                    <label>Data Sensitivity (25%)</label>
+                    <input type="number" value={assessmentForm.sensitivity_score} onChange={(e) => setAssessmentForm({ ...assessmentForm, sensitivity_score: parseInt(e.target.value) })} />
                   </div>
-                  <div>
-                    <label style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Compliance Exposure (20%)</label>
-                    <input type="number" className="search-input" style={{ width: '100%' }} value={assessmentForm.compliance_exposure_score} onChange={(e) => setAssessmentForm({ ...assessmentForm, compliance_exposure_score: parseInt(e.target.value) })} />
+                  <div className="form-group">
+                    <label>Compliance Exposure (20%)</label>
+                    <input type="number" value={assessmentForm.compliance_exposure_score} onChange={(e) => setAssessmentForm({ ...assessmentForm, compliance_exposure_score: parseInt(e.target.value) })} />
                   </div>
-                  <div>
-                    <label style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Security Controls (25%)</label>
-                    <input type="number" className="search-input" style={{ width: '100%' }} value={assessmentForm.security_controls_score} onChange={(e) => setAssessmentForm({ ...assessmentForm, security_controls_score: parseInt(e.target.value) })} />
+                  <div className="form-group">
+                    <label>Security Controls (25%)</label>
+                    <input type="number" value={assessmentForm.security_controls_score} onChange={(e) => setAssessmentForm({ ...assessmentForm, security_controls_score: parseInt(e.target.value) })} />
                   </div>
-                  <div>
-                    <label style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Vendor Maturity (15%)</label>
-                    <input type="number" className="search-input" style={{ width: '100%' }} value={assessmentForm.vendor_maturity_score} onChange={(e) => setAssessmentForm({ ...assessmentForm, vendor_maturity_score: parseInt(e.target.value) })} />
+                  <div className="form-group">
+                    <label>Vendor Maturity (15%)</label>
+                    <input type="number" value={assessmentForm.vendor_maturity_score} onChange={(e) => setAssessmentForm({ ...assessmentForm, vendor_maturity_score: parseInt(e.target.value) })} />
                   </div>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginTop: '1rem' }}>
+                <div className="modal-actions">
                   <button type="button" className="btn-secondary" onClick={() => setSelectedVendorForAssessment(null)}>Cancel</button>
-                  <button type="submit" className="btn-primary">Calculate & Submit Assessment</button>
+                  <button type="submit" className="btn-primary">Calculate &amp; Submit Assessment</button>
                 </div>
               </form>
             </div>

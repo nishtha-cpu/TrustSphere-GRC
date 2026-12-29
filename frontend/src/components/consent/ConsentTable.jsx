@@ -81,7 +81,7 @@ export default function ConsentTable({
           {consents.map((consent) => (
             <tr key={consent.id}>
               <td>
-                <div style={{ fontWeight: 600, color: '#f8fafc' }}>
+                <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>
                   {consent.data_subject_identifier}
                 </div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -91,7 +91,7 @@ export default function ConsentTable({
                 </div>
               </td>
               <td>
-                <div style={{ fontWeight: 500, color: '#e2e8f0' }}>
+                <div style={{ fontWeight: 500, color: 'var(--text-secondary)' }}>
                   {consent.purpose_name || `Purpose #${consent.purpose_id}`}
                 </div>
                 <div className="risk-code" style={{ fontSize: '0.75rem' }}>

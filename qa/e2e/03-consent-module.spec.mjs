@@ -15,7 +15,7 @@ test.describe('E2E 03: Consent Management & Preference Center Full Lifecycle', (
 
   test('SYSTEM_ADMIN purpose CRUD, validation, duplicate rejection, View read-only (BUG-002), Edit (BUG-003), Archive & persistence', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Consent' }).click();
+    await page.locator('aside nav button', { hasText: 'Consent' }).click();
     await expect(page.locator('h1.page-title')).toContainText('Consent & Privacy Management');
 
     // Create button must be visible for SYSTEM_ADMIN
@@ -74,7 +74,7 @@ test.describe('E2E 03: Consent Management & Preference Center Full Lifecycle', (
 
     // Persistence across refresh
     await page.reload();
-    await page.locator('header nav button', { hasText: 'Consent' }).click();
+    await page.locator('aside nav button', { hasText: 'Consent' }).click();
     await expect(page.locator('tbody tr', { hasText: 'E2E Marketing Consent Updated' })).toBeVisible();
 
     // Search filter
@@ -96,7 +96,7 @@ test.describe('E2E 03: Consent Management & Preference Center Full Lifecycle', (
   test('AUDITOR cannot see Create, Edit, or Archive on Processing Purposes', async ({ page }) => {
     // Create one active purpose first as admin
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Consent' }).click();
+    await page.locator('aside nav button', { hasText: 'Consent' }).click();
     await page.locator('button', { hasText: 'Create Purpose' }).click();
     await page.locator('.modal-backdrop input').nth(0).fill('PURP-AUD-VIEW');
     await page.locator('.modal-backdrop input').nth(1).fill('Auditor Viewable Purpose');
@@ -106,7 +106,7 @@ test.describe('E2E 03: Consent Management & Preference Center Full Lifecycle', (
 
     // Login as AUDITOR
     await loginViaUI(page, fx.usersA.auditor.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Consent' }).click();
+    await page.locator('aside nav button', { hasText: 'Consent' }).click();
     await expect(page.locator('button', { hasText: 'Create Purpose' })).toHaveCount(0);
     const row = page.locator('tbody tr', { hasText: 'PURP-AUD-VIEW' });
     await expect(row.locator('[title="View Purpose Details"]')).toBeVisible();
@@ -116,7 +116,7 @@ test.describe('E2E 03: Consent Management & Preference Center Full Lifecycle', (
 
   test('Consent Record lifecycle (Create, Withdraw, History Immutability, Renew, Analytics, Preference Center)', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Consent' }).click();
+    await page.locator('aside nav button', { hasText: 'Consent' }).click();
 
     // Ensure active purpose exists
     await page.locator('button', { hasText: 'Create Purpose' }).click();
@@ -170,7 +170,7 @@ test.describe('E2E 03: Consent Management & Preference Center Full Lifecycle', (
   test('POLICY_MGR sees Create/Edit (not Archive) & standardUser operates self-service Preference Center', async ({ page }) => {
     // 1. POLICY_MGR can create & see View/Edit (Archive is restricted to TENANT_ADMIN/SYSTEM_ADMIN)
     await loginViaUI(page, fx.usersA.policyMgr.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Consent' }).click();
+    await page.locator('aside nav button', { hasText: 'Consent' }).click();
     await expect(page.locator('button', { hasText: 'Create Purpose' })).toBeVisible();
     await page.locator('button', { hasText: 'Create Purpose' }).click();
     await page.locator('.modal-backdrop input').nth(0).fill('PURP-PM-E2E');
@@ -186,7 +186,7 @@ test.describe('E2E 03: Consent Management & Preference Center Full Lifecycle', (
 
     // 2. Standard User opens Preference Center, grants/revokes preference, verifies history, exports JSON & CSV
     await loginViaUI(page, fx.usersA.standardUser.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Preference Center' }).click();
+    await page.locator('aside nav button', { hasText: 'Preference Center' }).click();
     await expect(page.locator('h1.page-title')).toHaveText('Privacy Preference Center');
     await expect(page.locator('body')).toContainText('PURP-PM-E2E');
 

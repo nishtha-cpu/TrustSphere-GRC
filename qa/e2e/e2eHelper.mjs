@@ -7,7 +7,7 @@ export async function loginViaUI(page, email, password, tenantId) {
   await page.fill('#password', password);
   await page.fill('#tenantId', String(tenantId));
   await page.click('button[type="submit"]');
-  await expect(page.locator('header .brand-title')).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('.logout-btn')).toBeVisible({ timeout: 10_000 });
 }
 
 export async function logoutViaUI(page) {

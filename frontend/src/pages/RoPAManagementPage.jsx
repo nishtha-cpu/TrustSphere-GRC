@@ -71,37 +71,39 @@ export default function RoPAManagementPage({ onNavigate }) {
         </div>
 
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>Loading RoPA register...</div>
+          <div className="table-card table-state-container">
+            <p className="state-message">Loading RoPA register...</p>
+          </div>
         ) : error ? (
-          <div style={{ padding: '1rem', background: '#450a0a', color: '#f87171', borderRadius: '6px' }}>{error}</div>
+          <div className="alert-error">{error}</div>
         ) : (
-          <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', overflow: 'hidden' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', color: '#f8fafc' }}>
+          <div className="table-card">
+            <table className="risk-table">
               <thead>
-                <tr style={{ background: 'rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <th style={{ padding: '0.75rem 1rem' }}>RoPA Code</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Activity Name</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Legal Basis</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Personal Data Categories</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Retention Period</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Status</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Actions</th>
+                <tr>
+                  <th>RoPA Code</th>
+                  <th>Activity Name</th>
+                  <th>Legal Basis</th>
+                  <th>Personal Data Categories</th>
+                  <th>Retention Period</th>
+                  <th>Status</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {ropas.map((r) => (
-                  <tr key={r.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: '600', color: '#60a5fa' }}>{r.ropa_code}</td>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: 'bold' }}>{r.activity_name}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>{r.legal_basis}</td>
-                    <td style={{ padding: '0.75rem 1rem', fontSize: '0.85rem', color: '#cbd5e1' }}>{r.personal_data_categories}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>{r.retention_period}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
-                      <span className={`status-badge ${r.status === 'ACTIVE' ? 'status-granted' : 'status-withdrawn'}`}>{r.status}</span>
+                  <tr key={r.id}>
+                    <td className="risk-code">{r.ropa_code}</td>
+                    <td style={{ fontWeight: 600 }}>{r.activity_name}</td>
+                    <td><span className="type-badge">{r.legal_basis}</span></td>
+                    <td style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{r.personal_data_categories}</td>
+                    <td>{r.retention_period}</td>
+                    <td>
+                      <span className={`status-badge ${r.status === 'ACTIVE' ? 'status-granted' : 'status-cancelled'}`}>{r.status}</span>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
+                    <td>
                       {r.status === 'ACTIVE' && (
-                        <button className="btn-secondary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem', background: '#991b1b' }} onClick={() => handleArchive(r.id)}>
+                        <button className="btn-danger" style={{ padding: '0.3rem 0.65rem', fontSize: '0.78rem' }} onClick={() => handleArchive(r.id)}>
                           Archive
                         </button>
                       )}
@@ -115,34 +117,37 @@ export default function RoPAManagementPage({ onNavigate }) {
 
         {/* Modal */}
         {showModal && (
-          <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-            <div style={{ background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', padding: '2rem', borderRadius: '10px', width: '500px', maxWidth: '90vw' }}>
-              <h2 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: '#f8fafc' }}>Add Processing Activity (RoPA)</h2>
-              <form onSubmit={handleCreate}>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Activity Name</label>
-                  <input type="text" className="search-input" style={{ width: '100%' }} value={formData.activity_name} onChange={(e) => setFormData({ ...formData, activity_name: e.target.value })} required />
+          <div className="modal-backdrop" onClick={() => setShowModal(false)}>
+            <div className="modal-card" style={{ maxWidth: '520px' }} onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <h2 className="modal-title">Add Processing Activity (RoPA)</h2>
+                <button type="button" className="btn-close" onClick={() => setShowModal(false)}>&times;</button>
+              </div>
+              <form onSubmit={handleCreate} className="risk-form">
+                <div className="form-group">
+                  <label>Activity Name</label>
+                  <input type="text" value={formData.activity_name} onChange={(e) => setFormData({ ...formData, activity_name: e.target.value })} required />
                 </div>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Purpose Description</label>
-                  <textarea className="search-input" style={{ width: '100%', height: '60px' }} value={formData.purpose_description} onChange={(e) => setFormData({ ...formData, purpose_description: e.target.value })} required />
+                <div className="form-group">
+                  <label>Purpose Description</label>
+                  <textarea rows={3} value={formData.purpose_description} onChange={(e) => setFormData({ ...formData, purpose_description: e.target.value })} required />
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div>
-                    <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Legal Basis</label>
-                    <select className="search-input" style={{ width: '100%' }} value={formData.legal_basis} onChange={(e) => setFormData({ ...formData, legal_basis: e.target.value })}>
+                <div className="form-grid">
+                  <div className="form-group">
+                    <label>Legal Basis</label>
+                    <select value={formData.legal_basis} onChange={(e) => setFormData({ ...formData, legal_basis: e.target.value })}>
                       <option value="CONSENT">Consent</option>
                       <option value="CONTRACT">Contractual Necessity</option>
                       <option value="LEGAL_OBLIGATION">Legal Obligation</option>
                       <option value="LEGITIMATE_INTEREST">Legitimate Interest</option>
                     </select>
                   </div>
-                  <div>
-                    <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Retention Period</label>
-                    <input type="text" className="search-input" style={{ width: '100%' }} value={formData.retention_period} onChange={(e) => setFormData({ ...formData, retention_period: e.target.value })} required />
+                  <div className="form-group">
+                    <label>Retention Period</label>
+                    <input type="text" value={formData.retention_period} onChange={(e) => setFormData({ ...formData, retention_period: e.target.value })} required />
                   </div>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
+                <div className="modal-actions">
                   <button type="button" className="btn-secondary" onClick={() => setShowModal(false)}>Cancel</button>
                   <button type="submit" className="btn-primary">Create RoPA Record</button>
                 </div>

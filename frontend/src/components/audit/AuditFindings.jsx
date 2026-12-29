@@ -135,7 +135,7 @@ export default function AuditFindings({ auditId }) {
     <div className="findings-container">
       <div className="action-bar" style={{ marginBottom: '1rem' }}>
         <div>
-          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc' }}>
+          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)' }}>
             Audit Findings & Deficiencies
           </h3>
         </div>
@@ -182,7 +182,7 @@ export default function AuditFindings({ auditId }) {
                 <tr key={finding.id}>
                   <td className="risk-code">{finding.finding_code}</td>
                   <td>
-                    <div style={{ fontWeight: 600, color: '#f8fafc' }}>{finding.title}</div>
+                    <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>{finding.title}</div>
                     {finding.description && (
                       <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                         {finding.description.length > 70 ? `${finding.description.substring(0, 70)}...` : finding.description}

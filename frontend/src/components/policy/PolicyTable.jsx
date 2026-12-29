@@ -100,7 +100,7 @@ export default function PolicyTable({
             <tr key={policy.id}>
               <td className="risk-code">{policy.policy_code}</td>
               <td>
-                <div style={{ fontWeight: 600, color: '#f8fafc' }}>{policy.title}</div>
+                <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>{policy.title}</div>
                 {policy.description && (
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                     {policy.description.length > 60 ? `${policy.description.substring(0, 60)}...` : policy.description}

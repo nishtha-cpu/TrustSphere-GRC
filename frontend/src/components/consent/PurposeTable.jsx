@@ -55,7 +55,7 @@ export default function PurposeTable({
             <tr key={purpose.id}>
               <td className="risk-code">{purpose.purpose_code}</td>
               <td>
-                <div style={{ fontWeight: 600, color: '#f8fafc' }}>{purpose.name}</div>
+                <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>{purpose.name}</div>
                 {purpose.description && (
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                     {purpose.description.length > 70 ? `${purpose.description.substring(0, 70)}...` : purpose.description}
