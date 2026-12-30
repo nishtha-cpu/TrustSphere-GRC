@@ -25,6 +25,7 @@ const dataInventoryRoutes = require('./routes/dataInventoryRoutes');
 const tprmRoutes = require('./routes/tprmRoutes');
 const incidentRoutes = require('./routes/incidentRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
+const complianceRoutes = require('./routes/complianceRoutes');
 
 const app = express();
 const PORT = 5000;
@@ -72,6 +73,7 @@ app.use('/api/data-inventory', dataInventoryRoutes);
 app.use('/api/tprm', tprmRoutes);
 app.use('/api/incidents', incidentRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/compliance', complianceRoutes);
 
 // Safe JSON error handler (prevents stack trace / filesystem path exposure)
 app.use(safeErrorHandler);

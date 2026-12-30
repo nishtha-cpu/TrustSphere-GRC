@@ -1758,3 +1758,247 @@
     width: 100%;
   }
 }
+
+/* ---------------- Phase 4 & 5: Structured Forms, Chips, Steppers, Version Diff & Compliance UI ---------------- */
+.form-section-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.78rem 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-section-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #5b21b6;
+  margin-bottom: 0.6rem;
+}
+
+.required-star {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.field-helper-text {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.74rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.field-error-text {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.form-control.input-invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.category-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.category-chip {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.category-chip:hover {
+  border-color: #7c3aed;
+  color: #5b21b6;
+}
+
+.category-chip.active {
+  background: #f3e8ff;
+  border-color: #7c3aed;
+  color: #5b21b6;
+}
+
+/* Policy Approval Workflow Stepper */
+.workflow-stepper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.workflow-step {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.78rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.workflow-step.completed {
+  background: #ecfdf5;
+  border-color: #86efac;
+  color: #166534;
+  font-weight: 600;
+}
+
+.workflow-step.active {
+  background: #f5f3ff;
+  border-color: #7c3aed;
+  color: #5b21b6;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.12);
+}
+
+.workflow-step.rejected {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+  font-weight: 700;
+}
+
+.workflow-step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Status Pill Variants */
+.status-submitted {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-compliant,
+.status-valid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-at-risk,
+.status-expiring {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-non-compliant,
+.status-expired,
+.status-revoked {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-not-tested {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* Version Diff Viewer */
+.diff-viewer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.diff-pane {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.diff-line-added {
+  background: #dcfce7;
+  color: #166534;
+  padding: 0.1rem 0.35rem;
+  display: block;
+}
+
+.diff-line-removed {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 0.1rem 0.35rem;
+  display: block;
+}
+
+.diff-line-unchanged {
+  color: #475569;
+  padding: 0.1rem 0.35rem;
+  display: block;
+}
+
+/* Progress Bars & Document Cards */
+.progress-bar-track {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6d28d9, #7c3aed);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.doc-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.timeline-item {
+  border-left: 3px solid #7c3aed;
+  background: #f8fafc;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0 8px 8px 0;
+}
+
+@media (max-width: 768px) {
+  .workflow-stepper {
+    grid-template-columns: 1fr;
+  }
+}

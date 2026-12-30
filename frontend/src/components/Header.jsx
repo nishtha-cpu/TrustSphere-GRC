@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { extractRoleCodes } from '../utils/roleUtils';
+import { getNotifications, markAllNotificationsRead, markNotificationRead } from '../services/complianceService';
 
 const NAV_GROUPS = [
   {
@@ -10,6 +11,7 @@ const NAV_GROUPS = [
       { id: 'register', label: 'Risk Register', icon: 'shield' },
       { id: 'audits', label: 'Audits', icon: 'clipboard' },
       { id: 'policies', label: 'Policies', icon: 'file' },
+      { id: 'compliance', label: 'Compliance', icon: 'checkCircle' },
     ],
   },
   {
@@ -165,6 +167,50 @@ export default function Header({ activeTab = 'dashboard', onNavigate }) {
   const [environment, setEnvironment] = useState('Production');
   const [showEnvMenu, setShowEnvMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  const loadNotifications = async () => {
+    try {
+      const res = await getNotifications();
+      setNotifications(Array.isArray(res?.data) ? res.data : []);
+      setUnreadCount(Number(res?.unread_count || 0));
+    } catch {
+      // Keep graceful fallback for offline tests / unauthenticated renders
+    }
+  };
+
+  useEffect(() => {
+    if (user) {
+      loadNotifications();
+    }
+  }, [user]);
+
+  const handleToggleNotifications = () => {
+    const next = !showNotifications;
+    setShowNotifications(next);
+    if (next && user) {
+      loadNotifications();
+    }
+  };
+
+  const handleMarkRead = async (id) => {
+    try {
+      await markNotificationRead(id);
+      await loadNotifications();
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleMarkAllRead = async () => {
+    try {
+      await markAllNotificationsRead();
+      await loadNotifications();
+    } catch {
+      // ignore
+    }
+  };
 
   const getInitials = () => {
     if (!user) return 'U';
@@ -335,7 +381,7 @@ export default function Header({ activeTab = 'dashboard', onNavigate }) {
             <button
               type="button"
               className="icon-pill-btn"
-              onClick={() => setShowNotifications((prev) => !prev)}
+              onClick={handleToggleNotifications}
               aria-label="Workspace notifications"
               title="Workspace Status & Notifications"
             >
@@ -343,21 +389,49 @@ export default function Header({ activeTab = 'dashboard', onNavigate }) {
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
                 <path d="M13.73 21a2 2 0 0 1-3.46 0" />
               </svg>
-              <span className="notif-badge" aria-hidden="true" />
+              {unreadCount > 0 && <span className="notif-badge" aria-label={`${unreadCount} unread notifications`} />}
             </button>
 
             {showNotifications && (
               <div className="notif-popover" role="region" aria-label="Session Status Notifications">
-                <div className="notif-popover-title">Governance Session Status</div>
-                <div className="notif-item">
-                  <strong>Active Role:</strong> {primaryRole}
+                <div className="notif-popover-title" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span>Notifications ({unreadCount})</span>
+                  {notifications.length > 0 && unreadCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleMarkAllRead}
+                      style={{ background: 'none', border: 'none', color: '#7c3aed', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', padding: 0 }}
+                    >
+                      Mark all read
+                    </button>
+                  )}
                 </div>
                 <div className="notif-item">
-                  <strong>Tenant Isolation:</strong> Active (Tenant #{tenantId})
+                  <strong>Active Role:</strong> {primaryRole} &bull; <strong>Tenant #{tenantId}</strong> ({environment})
                 </div>
-                <div className="notif-item">
-                  <strong>Workspace Mode:</strong> {environment}
-                </div>
+                {notifications.length === 0 ? (
+                  <div className="notif-item" style={{ color: '#64748b' }}>
+                    No recent workflow or compliance alerts.
+                  </div>
+                ) : (
+                  notifications.slice(0, 6).map((n) => (
+                    <div
+                      key={n.id}
+                      className="notif-item"
+                      onClick={() => !n.is_read && handleMarkRead(n.id)}
+                      style={{
+                        cursor: n.is_read ? 'default' : 'pointer',
+                        backgroundColor: n.is_read ? 'transparent' : '#f5f3ff',
+                        borderRadius: '6px',
+                        padding: '0.5rem',
+                        marginTop: '0.35rem'
+                      }}
+                    >
+                      <div style={{ fontWeight: n.is_read ? 500 : 700, fontSize: '0.8rem', color: '#0f172a' }}>{n.title}</div>
+                      <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '0.15rem' }}>{n.message}</div>
+                    </div>
+                  ))
+                )}
               </div>
             )}
           </div>

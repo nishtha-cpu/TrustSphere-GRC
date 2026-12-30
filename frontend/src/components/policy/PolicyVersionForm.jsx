@@ -1,197 +1,141 @@
-import React, { useState, useEffect } from 'react';
-import { getUsers } from '../../services/auditService';
+import React, { useEffect, useState } from 'react';
+import { useAuth } from '../../context/AuthContext';
 
-export default function PolicyVersionForm({
-  policyId,
-  nextVersionNumber = 1,
-  onClose,
-  onSuccess,
-  onSubmitForm
-}) {
+export default function PolicyVersionForm({ policyId, onClose, onSuccess, onSubmitForm }) {
+  const { user } = useAuth();
+  const defaultAuthorId = user?.userId || user?.id || '';
+
   const [formData, setFormData] = useState({
-    version_number: nextVersionNumber,
-    version_label: `${nextVersionNumber}.0`,
+    version_number: '1',
+    version_label: 'v1.0',
     content: '',
     change_summary: '',
-    created_by: ''
+    created_by: defaultAuthorId ? String(defaultAuthorId) : '',
   });
-
-  const [users, setUsers] = useState([]);
   const [submitting, setSubmitting] = useState(false);
-  const [formError, setFormError] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    async function loadUsers() {
-      try {
-        const userList = await getUsers(1);
-        setUsers(userList);
-        if (userList.length > 0 && !formData.created_by) {
-          setFormData(prev => ({ ...prev, created_by: userList[0].id }));
-        }
-      } catch (err) {
-        console.error('Failed to load users for version creator select:', err);
-      }
-    }
-    loadUsers();
-  }, []);
+    setFormData((prev) => ({
+      ...prev,
+      created_by: prev.created_by || (defaultAuthorId ? String(defaultAuthorId) : ''),
+    }));
+  }, [defaultAuthorId]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: name === 'version_number' || name === 'created_by'
-        ? (value === '' ? '' : Number(value))
-        : value
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (error) setError(null);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setFormError(null);
-
-    const numVer = Number(formData.version_number);
-    if (!formData.version_number || isNaN(numVer) || numVer <= 0 || !Number.isInteger(numVer)) {
-      setFormError('Version number must be a positive integer (e.g. 1, 2, 3).');
+    if (submitting) return;
+    if (!formData.version_number.trim() || !formData.content.trim()) {
+      setError('Version number and content are required.');
       return;
     }
-
-    if (!formData.version_label || !formData.version_label.trim()) {
-      setFormError('Version label is required (e.g. 1.0, 1.1).');
-      return;
-    }
-
-    if (!formData.content || !formData.content.trim()) {
-      setFormError('Policy content text is required.');
-      return;
-    }
-
-    if (!formData.created_by) {
-      setFormError('Author / Creator user is required.');
-      return;
-    }
-
-    const payload = {
-      version_number: numVer,
-      version_label: formData.version_label.trim(),
-      content: formData.content.trim(),
-      change_summary: formData.change_summary ? formData.change_summary.trim() : null,
-      created_by: Number(formData.created_by)
-    };
 
     try {
       setSubmitting(true);
-      await onSubmitForm(payload);
-      onSuccess();
+      setError(null);
+      const payload = {
+        version_number: Number(formData.version_number),
+        version_label: formData.version_label.trim() || `v${formData.version_number}.0`,
+        content: formData.content.trim(),
+        change_summary: formData.change_summary.trim() || 'Initial draft version',
+        ...(formData.created_by ? { created_by: Number(formData.created_by) } : {}),
+      };
+      await onSubmitForm(policyId, payload);
+      if (onSuccess) onSuccess();
     } catch (err) {
-      console.error('Policy version creation error:', err);
-      setFormError(err.message || 'Failed to create policy version');
+      setError(err.message || 'Failed to create policy version');
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-card modal-large" onClick={(e) => e.stopPropagation()}>
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="policy-version-form-title">
+      <div className="modal-card" style={{ maxWidth: '600px' }}>
         <div className="modal-header">
-          <h2 className="modal-title">Create New Policy Version</h2>
-          <button className="btn-close" onClick={onClose}>&times;</button>
+          <h2 id="policy-version-form-title" className="modal-title">Create New Policy Version</h2>
+          <button type="button" className="btn-secondary" onClick={onClose} style={{ padding: '0.35rem 0.65rem' }}>
+            &times;
+          </button>
         </div>
 
-        {formError && (
-          <div className="form-error-alert">
-            {formError}
-          </div>
-        )}
+        {error && <div className="alert-error" role="alert">{error}</div>}
 
-        <form onSubmit={handleSubmit} className="risk-form">
+        <form onSubmit={handleSubmit}>
           <div className="form-grid">
             <div className="form-group">
-              <label>Sequential Version Number *</label>
+              <label className="form-label" htmlFor="pv_version_number">
+                Version Number <span className="required-star">*</span>
+              </label>
               <input
+                id="pv_version_number"
                 type="number"
-                name="version_number"
-                value={formData.version_number}
-                onChange={handleChange}
-                placeholder="e.g. 1, 2, 3"
                 min="1"
                 step="1"
+                name="version_number"
+                className="form-control"
+                value={formData.version_number}
+                onChange={handleChange}
                 required
+                placeholder="e.g. 2"
               />
             </div>
 
             <div className="form-group">
-              <label>Display Version Label *</label>
+              <label className="form-label" htmlFor="pv_version_label">Version Title / Label</label>
               <input
+                id="pv_version_label"
                 type="text"
                 name="version_label"
+                className="form-control"
                 value={formData.version_label}
                 onChange={handleChange}
-                placeholder="e.g. 1.0, 1.1, 2.0"
-                required
+                placeholder="e.g. Annual DPDP Update"
               />
             </div>
           </div>
 
-          <div className="form-group">
-            <label>Author / Creator *</label>
-            <select
-              name="created_by"
-              value={formData.created_by}
-              onChange={handleChange}
-              required
-            >
-              {users.length > 0 ? (
-                users.map(u => (
-                  <option key={u.id} value={u.id}>{u.name} ({u.email})</option>
-                ))
-              ) : (
-                <>
-                  <option value={1}>John Doe (john.doe@acme.com)</option>
-                  <option value={2}>Jane Smith (jane.smith@acme.com)</option>
-                </>
-              )}
-            </select>
-          </div>
-
-          <div className="form-group">
-            <label>Policy Content Text / Markdown *</label>
-            <textarea
-              name="content"
-              rows={8}
-              value={formData.content}
-              onChange={handleChange}
-              placeholder="# Policy Title&#10;&#10;1. Purpose and Scope&#10;2. Policy Statements..."
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Revision / Change Summary</label>
-            <textarea
+          <div className="form-group" style={{ marginTop: '0.75rem' }}>
+            <label className="form-label" htmlFor="pv_change_summary">Change Summary</label>
+            <input
+              id="pv_change_summary"
+              type="text"
               name="change_summary"
-              rows={2}
+              className="form-control"
               value={formData.change_summary}
               onChange={handleChange}
-              placeholder="Summary of revisions, additions, or policy changes in this version..."
+              placeholder="Summary of policy revisions made in this version"
             />
           </div>
 
-          <div className="modal-actions">
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={onClose}
-              disabled={submitting}
-            >
+          <div className="form-group" style={{ marginTop: '0.75rem' }}>
+            <label className="form-label" htmlFor="pv_content">
+              Policy Text / Clauses <span className="required-star">*</span>
+            </label>
+            <textarea
+              id="pv_content"
+              name="content"
+              className="form-control"
+              rows="6"
+              value={formData.content}
+              onChange={handleChange}
+              required
+              placeholder="Enter policy clauses, obligations, and effective terms..."
+            />
+          </div>
+
+          <div className="modal-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1rem' }}>
+            <button type="button" className="btn-secondary" onClick={onClose} disabled={submitting}>
               Cancel
             </button>
-            <button
-              type="submit"
-              className="btn-primary"
-              disabled={submitting}
-            >
-              {submitting ? 'Saving...' : 'Create Version'}
+            <button type="submit" className="btn-primary" disabled={submitting}>
+              {submitting ? 'Creating...' : 'Create Version'}
             </button>
           </div>
         </form>

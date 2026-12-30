@@ -8,6 +8,7 @@ import AuditManagementPage from './pages/AuditManagementPage';
 import AuditDetailsPage from './pages/AuditDetailsPage';
 import PolicyManagementPage from './pages/PolicyManagementPage';
 import PolicyDetailsPage from './pages/PolicyDetailsPage';
+import ComplianceAutomationPage from './pages/ComplianceAutomationPage';
 import ConsentManagementPage from './pages/ConsentManagementPage';
 import ConsentDetailsPage from './pages/ConsentDetailsPage';
 import DSRManagementPage from './pages/DSRManagementPage';
@@ -98,6 +99,10 @@ export default function App() {
         onBack={() => setCurrentView('policies')}
       />
     );
+  }
+
+  if (currentView === 'compliance') {
+    return <ComplianceAutomationPage onNavigate={setCurrentView} />;
   }
 
   if (currentView === 'consent') {

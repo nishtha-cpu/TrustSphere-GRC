@@ -18,6 +18,7 @@ import {
   getConsentAnalyticsTrends
 } from '../services/consentService';
 import { getUsers } from '../services/auditService';
+import { exportComplianceReport } from '../services/complianceService';
 
 export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
   const { user } = useAuth();
@@ -387,6 +388,15 @@ export default function ConsentManagementPage({ onNavigate, onViewConsent }) {
         {/* TAB C: CONSENT ANALYTICS & TRENDS */}
         {activeTab === 'analytics' && (
           <div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1rem', gap: '0.5rem' }}>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => exportComplianceReport('csv').catch((err) => alert(err.message))}
+              >
+                Export DPDP Governance Report (CSV)
+              </button>
+            </div>
             {loadingAnalytics ? (
               <div className="table-card table-state-container">
                 <p className="state-message">Loading analytics data...</p>

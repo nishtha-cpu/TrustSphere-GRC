@@ -198,6 +198,39 @@ export default function ComplianceDashboardPage({ onNavigate }) {
                   </div>
                 </div>
               </div>
+
+              {/* Policy Approval & Automated Control Readiness */}
+              <div className="surface-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.65rem', borderBottom: '1px solid var(--card-border)' }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+                    Policy Governance &amp; Controls
+                  </h3>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    style={{ padding: '0.32rem 0.65rem', fontSize: '0.76rem' }}
+                    onClick={() => onNavigate && onNavigate('compliance')}
+                  >
+                    Compliance Hub
+                  </button>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.65rem', textAlign: 'center' }}>
+                  <div className="mini-stat-box mini-stat-box-green">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-green-text)' }}>{data.policies?.published || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Published Policies</div>
+                  </div>
+                  <div className="mini-stat-box mini-stat-box-amber">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-amber-text)' }}>{data.policies?.pending_approvals || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Pending Approvals</div>
+                  </div>
+                  <div className="mini-stat-box mini-stat-box-blue">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-blue-text)' }}>
+                      {data.compliance_automation?.compliant_controls || 0}/{data.compliance_automation?.total_controls || 0}
+                    </div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Compliant Controls</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         ) : null}
