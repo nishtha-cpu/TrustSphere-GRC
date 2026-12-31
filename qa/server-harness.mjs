@@ -1,4 +1,5 @@
 import { createRequire } from 'node:module';
+import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
@@ -57,6 +58,7 @@ console.log(`[QA Harness] Backend API listening on http://127.0.0.1:${API_PORT}`
 const viteServer = await createViteServer({
   root: frontendDir,
   configFile: path.join(frontendDir, 'vite.config.js'),
+  cacheDir: path.join(os.tmpdir(), 'trustsphere-qa-vite-cache'),
   server: {
     port: UI_PORT,
     strictPort: true,
