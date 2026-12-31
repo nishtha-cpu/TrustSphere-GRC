@@ -3,7 +3,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const multer = require('multer');
 
-const STORAGE_ROOT = path.resolve(__dirname, '../storage');
+const STORAGE_ROOT = path.resolve(__dirname, '..', 'storage');
 const DEFAULT_MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
 
 const POLICY_DOC_RULES = {
@@ -38,10 +38,12 @@ const EVIDENCE_DOC_RULES = {
   '.json': { mimes: ['application/json', 'text/plain'], magic: 'text' },
 };
 
+const TPRM_EVIDENCE_RULES = EVIDENCE_DOC_RULES;
+
 function sanitizeFilename(originalName) {
   const base = path.basename(String(originalName || 'document'));
   const cleaned = base.replace(/[^a-zA-Z0-9._-]/g, '_').replace(/_{2,}/g, '_');
-  return cleaned.slice(0, 120) || 'document';
+  return cleaned.slice(0, 150) || 'document';
 }
 
 function validateMagicSignature(buffer, ruleType) {
@@ -54,7 +56,7 @@ function validateMagicSignature(buffer, ruleType) {
   }
   if (ruleType === 'ole') {
     return (
-      buffer.length >= 8 &&
+      buffer.length >= 4 &&
       buffer[0] === 0xd0 &&
       buffer[1] === 0xcf &&
       buffer[2] === 0x11 &&
@@ -63,7 +65,7 @@ function validateMagicSignature(buffer, ruleType) {
   }
   if (ruleType === 'png') {
     return (
-      buffer.length >= 8 &&
+      buffer.length >= 4 &&
       buffer[0] === 0x89 &&
       buffer[1] === 0x50 &&
       buffer[2] === 0x4e &&
@@ -108,7 +110,7 @@ function validateUploadedFile(file, rules = POLICY_DOC_RULES, maxBytes = DEFAULT
   }
 
   const mime = String(file.mimetype || '').toLowerCase();
-  if (mime && !rule.mimes.includes(mime)) {
+  if (mime && mime !== 'application/octet-stream' && !rule.mimes.includes(mime)) {
     const err = new Error(`Invalid MIME type "${mime}" for extension "${ext}"`);
     err.status = 400;
     throw err;
@@ -123,7 +125,7 @@ function validateUploadedFile(file, rules = POLICY_DOC_RULES, maxBytes = DEFAULT
   return { ext, mime: mime || rule.mimes[0] };
 }
 
-function persistUploadedFile({ file, category, tenantId, rules = POLICY_DOC_RULES, maxBytes = DEFAULT_MAX_FILE_BYTES }) {
+function persistUploadedFile({ file, category = 'general', tenantId, rules = POLICY_DOC_RULES, maxBytes = DEFAULT_MAX_FILE_BYTES }) {
   const { ext, mime } = validateUploadedFile(file, rules, maxBytes);
   const safeTenant = String(Number(tenantId));
   if (!/^\d+$/.test(safeTenant)) {
@@ -171,13 +173,20 @@ function resolveSafeStoragePath(relativePath) {
   if (!resolved.startsWith(STORAGE_ROOT + path.sep)) {
     return null;
   }
+  if (!fs.existsSync(resolved)) {
+    return null;
+  }
   return resolved;
 }
 
 function removeStoredFile(relativePath) {
   const fullPath = resolveSafeStoragePath(relativePath);
-  if (fullPath && fs.existsSync(fullPath)) {
-    fs.unlinkSync(fullPath);
+  if (fullPath) {
+    try {
+      fs.unlinkSync(fullPath);
+    } catch {
+      // ignore missing cleanup error
+    }
   }
 }
 
@@ -189,15 +198,13 @@ function createUploadMiddleware(fieldName = 'file', maxBytes = DEFAULT_MAX_FILE_
 
   return (req, res, next) => {
     upload(req, res, (err) => {
-      if (err) {
-        if (err.code === 'LIMIT_FILE_SIZE') {
-          return res.status(413).json({
-            error: `File exceeds maximum allowed size of ${Math.round(maxBytes / (1024 * 1024))} MB`,
-          });
-        }
-        return res.status(400).json({ error: err.message || 'File upload failed' });
+      if (!err) return next();
+      if (err.code === 'LIMIT_FILE_SIZE') {
+        return res.status(413).json({
+          error: `File exceeds maximum allowed size of ${Math.round(maxBytes / (1024 * 1024))} MB`,
+        });
       }
-      next();
+      return res.status(400).json({ error: err.message || 'File upload failed' });
     });
   };
 }
@@ -207,6 +214,7 @@ module.exports = {
   DEFAULT_MAX_FILE_BYTES,
   POLICY_DOC_RULES,
   EVIDENCE_DOC_RULES,
+  TPRM_EVIDENCE_RULES,
   sanitizeFilename,
   validateUploadedFile,
   persistUploadedFile,
