@@ -15,7 +15,7 @@ test.describe('E2E 04: Core GRC Modules (Risk Register, Audits, Policies)', () =
 
   test('Risk Register create, edit, score assessment, and refresh persistence', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Risk Register' }).click();
+    await page.locator('aside nav button', { hasText: 'Risk Register' }).click();
     await expect(page.locator('h1.page-title')).toContainText('Risk Register');
 
     await page.locator('button.btn-primary', { hasText: 'Add Risk' }).click();
@@ -30,13 +30,13 @@ test.describe('E2E 04: Core GRC Modules (Risk Register, Audits, Policies)', () =
     await expect(page.locator('tbody tr', { hasText: `RSK-E2E-${fx.tag}` })).toBeVisible();
 
     await page.reload();
-    await page.locator('header nav button', { hasText: 'Risk Register' }).click();
+    await page.locator('aside nav button', { hasText: 'Risk Register' }).click();
     await expect(page.locator('tbody tr', { hasText: `RSK-E2E-${fx.tag}` })).toBeVisible();
   });
 
   test('Audit Management create audit and view details', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Audits' }).click();
+    await page.locator('aside nav button', { hasText: 'Audits' }).click();
     await expect(page.locator('h1.page-title')).toContainText('Audit');
 
     await page.locator('button.btn-primary', { hasText: 'Create Audit' }).click();
@@ -59,7 +59,7 @@ test.describe('E2E 04: Core GRC Modules (Risk Register, Audits, Policies)', () =
 
   test('Policy Management create policy, view details, and persist', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Policies' }).click();
+    await page.locator('aside nav button', { hasText: 'Policies' }).click();
     await expect(page.locator('h1.page-title')).toContainText('Policy');
 
     await page.locator('button.btn-primary', { hasText: 'Create Policy' }).click();

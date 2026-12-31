@@ -70,51 +70,59 @@ export default function CookieManagementPage({ onNavigate }) {
 
         {/* Analytics Summary */}
         {analytics && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', margin: '1.5rem 0' }}>
-            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '1rem' }}>
-              <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Total Discovered Cookies</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#f8fafc' }}>{analytics.total_cookies || 0}</div>
+          <div className="kpi-grid">
+            <div className="kpi-card kpi-card-purple">
+              <div>
+                <div className="kpi-label">Total Discovered Cookies</div>
+                <div className="kpi-value kpi-value-purple">{analytics.total_cookies || 0}</div>
+              </div>
             </div>
-            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '1rem' }}>
-              <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Banner Sessions Recorded</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#60a5fa' }}>{analytics.analytics?.total_sessions || 0}</div>
+            <div className="kpi-card kpi-card-blue">
+              <div>
+                <div className="kpi-label">Banner Sessions Recorded</div>
+                <div className="kpi-value kpi-value-blue">{analytics.analytics?.total_sessions || 0}</div>
+              </div>
             </div>
-            <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', padding: '1rem' }}>
-              <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Banner Acceptance Rate</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#34d399' }}>{analytics.analytics?.consent_rate_percentage || 0}%</div>
+            <div className="kpi-card kpi-card-green">
+              <div>
+                <div className="kpi-label">Banner Acceptance Rate</div>
+                <div className="kpi-value kpi-value-green">{analytics.analytics?.consent_rate_percentage || 0}%</div>
+              </div>
             </div>
           </div>
         )}
 
         {/* Inventory Table */}
         {loading ? (
-          <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>Loading cookie inventory...</div>
+          <div className="table-card table-state-container">
+            <p className="state-message">Loading cookie inventory...</p>
+          </div>
         ) : error ? (
-          <div style={{ padding: '1rem', background: '#450a0a', color: '#f87171', borderRadius: '6px' }}>{error}</div>
+          <div className="alert-error">{error}</div>
         ) : (
-          <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '8px', overflow: 'hidden' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', color: '#f8fafc' }}>
+          <div className="table-card">
+            <table className="risk-table">
               <thead>
-                <tr style={{ background: 'rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <th style={{ padding: '0.75rem 1rem' }}>Cookie Name</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Domain / Provider</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Party Type</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Category</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Duration</th>
-                  <th style={{ padding: '0.75rem 1rem' }}>Status</th>
+                <tr>
+                  <th>Cookie Name</th>
+                  <th>Domain / Provider</th>
+                  <th>Party Type</th>
+                  <th>Category</th>
+                  <th>Duration</th>
+                  <th>Status</th>
                 </tr>
               </thead>
               <tbody>
                 {cookies.map((c) => (
-                  <tr key={c.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: '600', color: '#60a5fa' }}>{c.name}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>{c.domain} ({c.provider})</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>{c.party_type}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
+                  <tr key={c.id}>
+                    <td className="risk-code">{c.name}</td>
+                    <td>{c.domain} ({c.provider})</td>
+                    <td>{c.party_type}</td>
+                    <td>
                       <span className="status-badge status-granted">{c.category}</span>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>{c.duration}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}>{c.status}</td>
+                    <td>{c.duration}</td>
+                    <td>{c.status}</td>
                   </tr>
                 ))}
               </tbody>
@@ -124,21 +132,24 @@ export default function CookieManagementPage({ onNavigate }) {
 
         {/* Add Modal */}
         {showAddModal && (
-          <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-            <div style={{ background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', padding: '2rem', borderRadius: '10px', width: '450px' }}>
-              <h2 style={{ fontSize: '1.2rem', marginBottom: '1rem', color: '#f8fafc' }}>Register Discovered Cookie</h2>
-              <form onSubmit={handleAdd}>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Cookie Name</label>
-                  <input type="text" className="search-input" style={{ width: '100%' }} value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
+          <div className="modal-backdrop" onClick={() => setShowAddModal(false)}>
+            <div className="modal-card" style={{ maxWidth: '460px' }} onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <h2 className="modal-title">Register Discovered Cookie</h2>
+                <button type="button" className="btn-close" onClick={() => setShowAddModal(false)}>&times;</button>
+              </div>
+              <form onSubmit={handleAdd} className="risk-form">
+                <div className="form-group">
+                  <label>Cookie Name</label>
+                  <input type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
                 </div>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Domain</label>
-                  <input type="text" className="search-input" style={{ width: '100%' }} value={formData.domain} onChange={(e) => setFormData({ ...formData, domain: e.target.value })} required />
+                <div className="form-group">
+                  <label>Domain</label>
+                  <input type="text" value={formData.domain} onChange={(e) => setFormData({ ...formData, domain: e.target.value })} required />
                 </div>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Category</label>
-                  <select className="search-input" style={{ width: '100%' }} value={formData.category} onChange={(e) => setFormData({ ...formData, category: e.target.value })}>
+                <div className="form-group">
+                  <label>Category</label>
+                  <select value={formData.category} onChange={(e) => setFormData({ ...formData, category: e.target.value })}>
                     <option value="ESSENTIAL">Essential</option>
                     <option value="FUNCTIONAL">Functional</option>
                     <option value="PERFORMANCE">Performance</option>
@@ -146,7 +157,7 @@ export default function CookieManagementPage({ onNavigate }) {
                     <option value="ADVERTISING">Advertising</option>
                   </select>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginTop: '1rem' }}>
+                <div className="modal-actions">
                   <button type="button" className="btn-secondary" onClick={() => setShowAddModal(false)}>Cancel</button>
                   <button type="submit" className="btn-primary">Register</button>
                 </div>

@@ -36,7 +36,7 @@ test.describe('E2E 02: Dashboard & Full Module Navigation', () => {
     ];
 
     for (const item of navChecks) {
-      await page.locator('header nav button', { hasText: item.label }).click();
+      await page.locator('aside nav button', { hasText: item.label }).click();
       await expect(page.locator('h1.page-title')).toContainText(item.expectedHeading);
     }
 

@@ -111,7 +111,7 @@ export default function ConsentHistory({ history = [], loading = false, error = 
                       {item.performed_by_name || (item.performed_by ? `User #${item.performed_by}` : 'System / Self')}
                     </span>
                   </td>
-                  <td style={{ fontSize: '0.85rem', color: '#cbd5e1' }}>
+                  <td style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                     {formatDateTime(item.performed_at || item.created_at)}
                   </td>
                   <td style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>

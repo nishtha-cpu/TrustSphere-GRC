@@ -1,275 +1,276 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { getUsers } from '../../services/auditService';
+import { useAuth } from '../../context/AuthContext';
 
-export default function PolicyForm({
-  initialData = null,
-  onClose,
-  onSuccess,
-  onSubmitForm
-}) {
-  const isEdit = Boolean(initialData && initialData.id);
-  const isArchived = initialData?.status === 'ARCHIVED';
+export default function PolicyForm({ initialData, onClose, onSuccess, onSubmitForm }) {
+  const { user } = useAuth();
+  const isEditing = Boolean(initialData);
+  const defaultOwnerId = user?.userId || user?.id || '';
 
   const [formData, setFormData] = useState({
-    policy_code: initialData?.policy_code || '',
-    title: initialData?.title || '',
-    description: initialData?.description || '',
-    policy_type: initialData?.policy_type || 'INFORMATION_SECURITY',
-    owner_id: initialData?.owner_id || '',
-    status: initialData?.status || 'DRAFT',
-    review_date: initialData?.review_date ? initialData.review_date.substring(0, 10) : '',
-    effective_date: initialData?.effective_date ? initialData.effective_date.substring(0, 10) : '',
-    expiry_date: initialData?.expiry_date ? initialData.expiry_date.substring(0, 10) : ''
+    policy_code: '',
+    title: '',
+    description: '',
+    policy_type: 'PRIVACY',
+    owner_id: defaultOwnerId ? String(defaultOwnerId) : '',
+    status: 'DRAFT',
+    review_date: '',
+    effective_date: '',
+    expiry_date: '',
   });
-
   const [users, setUsers] = useState([]);
   const [submitting, setSubmitting] = useState(false);
-  const [formError, setFormError] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     async function loadUsers() {
       try {
-        const userList = await getUsers(1);
-        setUsers(userList);
-        if (!initialData && userList.length > 0 && !formData.owner_id) {
-          setFormData(prev => ({ ...prev, owner_id: userList[0].id }));
+        const uList = await getUsers();
+        setUsers(uList || []);
+        if (!initialData && (!formData.owner_id || formData.owner_id === '') && uList && uList.length > 0) {
+          setFormData((prev) => ({ ...prev, owner_id: String(defaultOwnerId || uList[0].id) }));
         }
-      } catch (err) {
-        console.error('Failed to load users for policy owner select:', err);
+      } catch {
+        // Fallback handled in render
       }
     }
     loadUsers();
-  }, []);
+  }, [initialData, defaultOwnerId]);
+
+  useEffect(() => {
+    if (initialData) {
+      setFormData({
+        policy_code: initialData.policy_code || '',
+        title: initialData.title || '',
+        description: initialData.description || '',
+        policy_type: initialData.policy_type || 'PRIVACY',
+        owner_id: initialData.owner_id ? String(initialData.owner_id) : (defaultOwnerId ? String(defaultOwnerId) : ''),
+        status: initialData.status || 'DRAFT',
+        review_date: initialData.review_date ? String(initialData.review_date).split('T')[0] : '',
+        effective_date: initialData.effective_date ? String(initialData.effective_date).split('T')[0] : '',
+        expiry_date: initialData.expiry_date ? String(initialData.expiry_date).split('T')[0] : '',
+      });
+    }
+  }, [initialData, defaultOwnerId]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: name === 'owner_id' ? (value === '' ? '' : Number(value)) : value
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (error) setError(null);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setFormError(null);
-
-    if (isArchived) {
-      setFormError('Cannot update an archived policy.');
+    if (submitting) return;
+    if (!formData.policy_code.trim() || !formData.title.trim()) {
+      setError('Policy code and title are required.');
       return;
-    }
-
-    if (!isEdit && !formData.policy_code.trim()) {
-      setFormError('Policy Code is required.');
-      return;
-    }
-    if (!formData.title.trim()) {
-      setFormError('Title is required.');
-      return;
-    }
-    if (!formData.policy_type) {
-      setFormError('Policy Type is required.');
-      return;
-    }
-    if (!formData.owner_id) {
-      setFormError('Policy Owner is required.');
-      return;
-    }
-
-    // Validate dates
-    if (formData.effective_date && formData.expiry_date) {
-      if (new Date(formData.expiry_date) < new Date(formData.effective_date)) {
-        setFormError('Expiry date cannot be earlier than effective date.');
-        return;
-      }
     }
 
     try {
       setSubmitting(true);
-      await onSubmitForm(formData);
-      onSuccess();
+      setError(null);
+      const payload = {
+        ...formData,
+        policy_code: formData.policy_code.trim().toUpperCase(),
+        title: formData.title.trim(),
+        owner_id: Number(formData.owner_id || defaultOwnerId || 1),
+        review_date: formData.review_date || null,
+        effective_date: formData.effective_date || null,
+        expiry_date: formData.expiry_date || null,
+      };
+      await onSubmitForm(payload, isEditing ? initialData.id : null);
+      if (onSuccess) onSuccess();
     } catch (err) {
-      console.error('Policy form submission error:', err);
-      setFormError(err.message || 'Failed to save policy');
+      setError(err.message || 'Failed to save policy');
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-card modal-large" onClick={(e) => e.stopPropagation()}>
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="policy-form-title">
+      <div className="modal-card modal-card-lg" style={{ maxWidth: '680px' }}>
         <div className="modal-header">
-          <h2 className="modal-title">
-            {isEdit ? `Edit Policy: ${initialData.policy_code}` : 'Create Policy'}
+          <h2 id="policy-form-title" className="modal-title">
+            {isEditing ? 'Edit Governance Policy' : 'Create Governance Policy'}
           </h2>
-          <button className="btn-close" onClick={onClose}>&times;</button>
+          <button type="button" className="btn-secondary" onClick={onClose} style={{ padding: '0.35rem 0.65rem' }}>
+            &times;
+          </button>
         </div>
 
-        {isArchived && (
-          <div className="form-error-alert">
-            🔒 <strong>Archived Policy:</strong> This policy is archived and cannot be edited.
-          </div>
-        )}
+        {error && <div className="alert-error" role="alert">{error}</div>}
 
-        {formError && !isArchived && (
-          <div className="form-error-alert">
-            {formError}
-          </div>
-        )}
+        <form onSubmit={handleSubmit}>
+          <div className="form-section-box">
+            <div className="form-section-heading">Policy Identity &amp; Ownership</div>
+            <div className="form-grid">
+              <div className="form-group">
+                <label className="form-label" htmlFor="policy_code">
+                  Policy Code <span className="required-star">*</span>
+                </label>
+                <input
+                  id="policy_code"
+                  type="text"
+                  name="policy_code"
+                  className="form-control"
+                  value={formData.policy_code}
+                  onChange={handleChange}
+                  disabled={isEditing}
+                  required
+                  placeholder="e.g. POL-PRIV-001"
+                />
+              </div>
 
-        <form onSubmit={handleSubmit} className="risk-form">
-          <div className="form-grid">
-            <div className="form-group">
-              <label>Policy Code *</label>
+              <div className="form-group">
+                <label className="form-label" htmlFor="policy_type">Policy Domain</label>
+                <select
+                  id="policy_type"
+                  name="policy_type"
+                  className="form-control"
+                  value={formData.policy_type}
+                  onChange={handleChange}
+                >
+                  <option value="PRIVACY">Privacy</option>
+                  <option value="INFORMATION_SECURITY">Information Security</option>
+                  <option value="ACCESS_CONTROL">Access Control</option>
+                  <option value="DATA_RETENTION">Data Retention</option>
+                  <option value="INCIDENT_RESPONSE">Incident Response</option>
+                  <option value="BUSINESS_CONTINUITY">Business Continuity</option>
+                  <option value="ACCEPTABLE_USE">Acceptable Use</option>
+                  <option value="THIRD_PARTY">Third Party</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="form-group" style={{ marginTop: '0.75rem' }}>
+              <label className="form-label" htmlFor="policy_title">
+                Policy Title <span className="required-star">*</span>
+              </label>
               <input
+                id="policy_title"
                 type="text"
-                name="policy_code"
-                value={formData.policy_code}
+                name="title"
+                className="form-control"
+                value={formData.title}
                 onChange={handleChange}
-                placeholder="e.g. POL-SEC-001"
-                disabled={isEdit || isArchived}
                 required
+                placeholder="e.g. Enterprise Personal Data Protection & Consent Policy"
               />
             </div>
 
-            <div className="form-group">
-              <label>Policy Category / Type *</label>
-              <select
-                name="policy_type"
-                value={formData.policy_type}
-                onChange={handleChange}
-                disabled={isArchived}
-                required
-              >
-                <option value="INFORMATION_SECURITY">Information Security</option>
-                <option value="PRIVACY">Privacy</option>
-                <option value="ACCESS_CONTROL">Access Control</option>
-                <option value="INCIDENT_RESPONSE">Incident Response</option>
-                <option value="BUSINESS_CONTINUITY">Business Continuity</option>
-                <option value="DATA_RETENTION">Data Retention</option>
-                <option value="ACCEPTABLE_USE">Acceptable Use</option>
-                <option value="THIRD_PARTY">Third Party</option>
-                <option value="OTHER">Other</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="form-group">
-            <label>Title *</label>
-            <input
-              type="text"
-              name="title"
-              value={formData.title}
-              onChange={handleChange}
-              placeholder="e.g. Access Control and Authentication Policy"
-              disabled={isArchived}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Description</label>
-            <textarea
-              name="description"
-              rows={3}
-              value={formData.description}
-              onChange={handleChange}
-              placeholder="Overview, scope, and objectives of this policy document..."
-              disabled={isArchived}
-            />
-          </div>
-
-          <div className="form-grid">
-            <div className="form-group">
-              <label>Policy Owner *</label>
-              <select
-                name="owner_id"
-                value={formData.owner_id}
-                onChange={handleChange}
-                disabled={isArchived}
-                required
-              >
+            <div className="form-grid" style={{ marginTop: '0.75rem' }}>
+              <div className="form-group">
+                <label className="form-label" htmlFor="policy_owner">Policy Owner</label>
                 {users.length > 0 ? (
-                  users.map(u => (
-                    <option key={u.id} value={u.id}>{u.name} ({u.email})</option>
-                  ))
+                  <select
+                    id="policy_owner"
+                    name="owner_id"
+                    className="form-control"
+                    value={formData.owner_id}
+                    onChange={handleChange}
+                    required
+                  >
+                    {users.map((u) => (
+                      <option key={u.id} value={u.id}>
+                        {u.name} ({u.email})
+                      </option>
+                    ))}
+                  </select>
                 ) : (
-                  <>
-                    <option value={1}>John Doe (john.doe@acme.com)</option>
-                    <option value={2}>Jane Smith (jane.smith@acme.com)</option>
-                  </>
+                  <input
+                    id="policy_owner"
+                    type="number"
+                    name="owner_id"
+                    className="form-control"
+                    value={formData.owner_id}
+                    onChange={handleChange}
+                    required
+                  />
                 )}
-              </select>
-            </div>
+              </div>
 
-            <div className="form-group">
-              <label>Status *</label>
-              <select
-                name="status"
-                value={formData.status}
-                onChange={handleChange}
-                disabled={isArchived}
-                required
-              >
-                <option value="DRAFT">Draft</option>
-                <option value="UNDER_REVIEW">Under Review</option>
-                <option value="APPROVED">Approved</option>
-                <option value="PUBLISHED">Published</option>
-                <option value="ARCHIVED">Archived</option>
-              </select>
+              <div className="form-group">
+                <label className="form-label" htmlFor="policy_status">Status</label>
+                <select
+                  id="policy_status"
+                  name="status"
+                  className="form-control"
+                  value={formData.status}
+                  onChange={handleChange}
+                >
+                  <option value="DRAFT">Draft</option>
+                  <option value="SUBMITTED_FOR_REVIEW">Submitted for Review</option>
+                  <option value="UNDER_REVIEW">Under Review</option>
+                  <option value="APPROVED">Approved</option>
+                  <option value="REJECTED">Rejected</option>
+                  <option value="PUBLISHED">Published</option>
+                  <option value="ARCHIVED">Archived</option>
+                </select>
+              </div>
             </div>
           </div>
 
-          <div className="form-grid">
-            <div className="form-group">
-              <label>Next Review Date</label>
-              <input
-                type="date"
-                name="review_date"
-                value={formData.review_date}
+          <div className="form-section-box">
+            <div className="form-section-heading">Review Schedule &amp; Scope</div>
+            <div className="form-grid">
+              <div className="form-group">
+                <label className="form-label" htmlFor="review_date">Next Review Date</label>
+                <input
+                  id="review_date"
+                  type="date"
+                  name="review_date"
+                  className="form-control"
+                  value={formData.review_date}
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label" htmlFor="effective_date">Effective Date</label>
+                <input
+                  id="effective_date"
+                  type="date"
+                  name="effective_date"
+                  className="form-control"
+                  value={formData.effective_date}
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label" htmlFor="expiry_date">Expiry Date</label>
+                <input
+                  id="expiry_date"
+                  type="date"
+                  name="expiry_date"
+                  className="form-control"
+                  value={formData.expiry_date}
+                  onChange={handleChange}
+                />
+              </div>
+            </div>
+
+            <div className="form-group" style={{ marginTop: '0.75rem' }}>
+              <label className="form-label" htmlFor="policy_description">Executive Summary / Scope</label>
+              <textarea
+                id="policy_description"
+                name="description"
+                className="form-control"
+                rows="3"
+                value={formData.description}
                 onChange={handleChange}
-                disabled={isArchived}
+                placeholder="Describe policy scope, applicability, and regulatory alignment..."
               />
             </div>
-
-            <div className="form-group">
-              <label>Effective Date</label>
-              <input
-                type="date"
-                name="effective_date"
-                value={formData.effective_date}
-                onChange={handleChange}
-                disabled={isArchived}
-              />
-            </div>
           </div>
 
-          <div className="form-group">
-            <label>Expiry Date</label>
-            <input
-              type="date"
-              name="expiry_date"
-              value={formData.expiry_date}
-              onChange={handleChange}
-              disabled={isArchived}
-            />
-          </div>
-
-          <div className="modal-actions">
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={onClose}
-              disabled={submitting}
-            >
+          <div className="modal-actions" style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+            <button type="button" className="btn-secondary" onClick={onClose} disabled={submitting}>
               Cancel
             </button>
-            <button
-              type="submit"
-              className="btn-primary"
-              disabled={submitting || isArchived}
-            >
-              {submitting ? 'Saving...' : (isEdit ? 'Save Changes' : 'Create Policy')}
+            <button type="submit" className="btn-primary" disabled={submitting}>
+              {submitting ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Policy'}
             </button>
           </div>
         </form>

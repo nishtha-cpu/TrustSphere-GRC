@@ -15,7 +15,7 @@ test.describe('E2E 05: Privacy Modules (DPRM, DPIA, Cookie, RoPA, Data Mapping, 
 
   test('DPRM / DSR submit request and view workflow modal', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'DPRM' }).click();
+    await page.locator('aside nav button', { hasText: 'DPRM' }).click();
     await expect(page.locator('h1.page-title')).toContainText('Data Principal');
 
     await page.locator('button', { hasText: 'Log DPRM Request' }).click();
@@ -33,7 +33,7 @@ test.describe('E2E 05: Privacy Modules (DPRM, DPIA, Cookie, RoPA, Data Mapping, 
 
   test('DPIA / PIA create, submit for review, and approve', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'PIA/DPIA' }).click();
+    await page.locator('aside nav button', { hasText: 'PIA/DPIA' }).click();
     await page.locator('button', { hasText: 'Initiate DPIA' }).click();
     const modalForm = page.locator('form').last();
     await modalForm.locator('input[type="text"]').first().fill('E2E Analytics DPIA');
@@ -50,7 +50,7 @@ test.describe('E2E 05: Privacy Modules (DPRM, DPIA, Cookie, RoPA, Data Mapping, 
 
   test('Cookie Management register cookie and check CookieConsentBanner submission & persistence', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Cookie' }).click();
+    await page.locator('aside nav button', { hasText: 'Cookie' }).click();
 
     // Register cookie
     await page.locator('button', { hasText: 'Register Cookie' }).click();
@@ -68,7 +68,7 @@ test.describe('E2E 05: Privacy Modules (DPRM, DPIA, Cookie, RoPA, Data Mapping, 
     await expect(page.getByTestId('cookie-consent-saved')).toBeVisible();
 
     await page.reload();
-    await page.locator('header nav button', { hasText: 'Cookie' }).click();
+    await page.locator('aside nav button', { hasText: 'Cookie' }).click();
     await expect(page.getByTestId('cookie-consent-saved')).toBeVisible();
     await page.locator('button', { hasText: 'Customize Preferences' }).click();
     await expect(page.locator('label', { hasText: 'Analytics' }).locator('input')).toBeChecked();
@@ -76,7 +76,7 @@ test.describe('E2E 05: Privacy Modules (DPRM, DPIA, Cookie, RoPA, Data Mapping, 
 
   test('RoPA create activity and verify persistence', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'RoPA' }).click();
+    await page.locator('aside nav button', { hasText: 'RoPA' }).click();
 
     await page.locator('button', { hasText: 'New Processing Activity' }).click();
     const modalForm = page.locator('form').last();
@@ -92,7 +92,7 @@ test.describe('E2E 05: Privacy Modules (DPRM, DPIA, Cookie, RoPA, Data Mapping, 
 
   test('Data Mapping / Inventory register asset', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Data Mapping' }).click();
+    await page.locator('aside nav button', { hasText: 'Data Mapping' }).click();
 
     await page.locator('button', { hasText: 'Register Data Asset' }).click();
     const modalForm = page.locator('form').last();
@@ -107,7 +107,7 @@ test.describe('E2E 05: Privacy Modules (DPRM, DPIA, Cookie, RoPA, Data Mapping, 
 
   test('TPRM register vendor and run risk assessment', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'TPRM' }).click();
+    await page.locator('aside nav button', { hasText: 'TPRM' }).click();
 
     await page.locator('button', { hasText: 'Register Vendor' }).click();
     const modalForm = page.locator('form').last();
@@ -124,7 +124,7 @@ test.describe('E2E 05: Privacy Modules (DPRM, DPIA, Cookie, RoPA, Data Mapping, 
 
   test('Privacy Incidents create and advance lifecycle stage', async ({ page }) => {
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
-    await page.locator('header nav button', { hasText: 'Incidents' }).click();
+    await page.locator('aside nav button', { hasText: 'Incidents' }).click();
 
     await page.locator('button', { hasText: 'Report Incident' }).click();
     const modalForm = page.locator('form').last();

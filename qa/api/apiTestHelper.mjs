@@ -37,6 +37,7 @@ export async function startQaApiServer() {
   app.use('/api/tprm', require(path.join(backendDir, 'routes/tprmRoutes')));
   app.use('/api/incidents', require(path.join(backendDir, 'routes/incidentRoutes')));
   app.use('/api/dashboard', require(path.join(backendDir, 'routes/dashboardRoutes')));
+  app.use('/api/compliance', require(path.join(backendDir, 'routes/complianceRoutes')));
 
   const { safeErrorHandler } = require(path.join(backendDir, 'middleware/errorMiddleware'));
   app.use(safeErrorHandler);

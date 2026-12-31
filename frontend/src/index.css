@@ -1,27 +1,96 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg-color: #0f172a;
-  --card-bg: rgba(30, 41, 59, 0.7);
-  --card-border: rgba(255, 255, 255, 0.08);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dark: #64748b;
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --primary-light: rgba(99, 102, 241, 0.15);
-  
-  --status-identified-bg: rgba(245, 158, 11, 0.15);
-  --status-identified-text: #fbbf24;
-  --status-assessed-bg: rgba(99, 102, 241, 0.15);
-  --status-assessed-text: #818cf8;
-  --status-mitigated-bg: rgba(16, 185, 129, 0.15);
-  --status-mitigated-text: #34d399;
-  --status-closed-bg: rgba(100, 116, 139, 0.2);
-  --status-closed-text: #cbd5e1;
+  /* Typography */
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Sidebar Palette (Dark Navy + White Labels + Violet Active) */
+  --sidebar-width: 260px;
+  --sidebar-bg: #0f172a;
+  --sidebar-bg-deep: #0b1120;
+  --sidebar-border: rgba(148, 163, 184, 0.16);
+  --sidebar-hover: rgba(255, 255, 255, 0.08);
+  --sidebar-text: #f8fafc;
+  --sidebar-text-muted: #cbd5e1;
+  --sidebar-section-label: #94a3b8;
+  --sidebar-active-bg: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  --sidebar-active-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+
+  /* Workspace Surfaces (White & Light Grey) */
+  --bg-color: #f4f6fb;
+  --bg-subtle: #f8fafc;
+  --bg-muted: #f1f5f9;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --card-border-strong: #cbd5e1;
+
+  /* Workspace Typography Colors */
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-dark: #475569;
+
+  /* Primary Accent (Purple / Violet) */
+  --primary: #6d28d9;
+  --primary-bright: #7c3aed;
+  --primary-hover: #5b21b6;
+  --primary-light: #f3e8ff;
+  --primary-border: #ddd6fe;
+
+  /* KPI Accent Palettes (Blue, Purple, Green, Amber, Rose) */
+  --kpi-blue-bg: #eff6ff;
+  --kpi-blue-border: #bfdbfe;
+  --kpi-blue-icon-bg: #dbeafe;
+  --kpi-blue-text: #1d4ed8;
+
+  --kpi-purple-bg: #f5f3ff;
+  --kpi-purple-border: #ddd6fe;
+  --kpi-purple-icon-bg: #ede9fe;
+  --kpi-purple-text: #6d28d9;
+
+  --kpi-green-bg: #ecfdf5;
+  --kpi-green-border: #a7f3d0;
+  --kpi-green-icon-bg: #d1fae5;
+  --kpi-green-text: #047857;
+
+  --kpi-amber-bg: #fffbeb;
+  --kpi-amber-border: #fde68a;
+  --kpi-amber-icon-bg: #fef3c7;
+  --kpi-amber-text: #b45309;
+
+  --kpi-rose-bg: #fef2f2;
+  --kpi-rose-border: #fecaca;
+  --kpi-rose-icon-bg: #fee2e2;
+  --kpi-rose-text: #b91c1c;
+
+  /* Semantic Status Badge Tokens */
+  --status-identified-bg: #fef3c7;
+  --status-identified-text: #92400e;
+  --status-assessed-bg: #ede9fe;
+  --status-assessed-text: #5b21b6;
+  --status-mitigated-bg: #dcfce7;
+  --status-mitigated-text: #166534;
+  --status-closed-bg: #f1f5f9;
+  --status-closed-text: #334155;
+
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #b91c1c;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  --success-text: #047857;
+
+  /* Spacing, Radii, Shadows & Motion */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-modal: 0 24px 48px rgba(15, 23, 42, 0.22);
+  --transition-smooth: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {

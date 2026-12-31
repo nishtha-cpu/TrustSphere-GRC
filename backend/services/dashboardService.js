@@ -62,6 +62,39 @@ async function getComplianceDashboard(tenantId) {
   const [ropaRows] = await pool.query(`SELECT COUNT(*) AS count FROM ropa_records WHERE tenant_id = ? AND deleted_at IS NULL`, [tenantId]);
   const [assetRows] = await pool.query(`SELECT COUNT(*) AS count FROM data_assets WHERE tenant_id = ? AND deleted_at IS NULL`, [tenantId]);
 
+  // 7. Policy Workflow & Automated Controls
+  const [policyRows] = await pool.query(
+    `SELECT
+       COUNT(*) AS total_policies,
+       SUM(CASE WHEN status = 'DRAFT' THEN 1 ELSE 0 END) AS draft_policies,
+       SUM(CASE WHEN status IN ('SUBMITTED_FOR_REVIEW', 'UNDER_REVIEW') THEN 1 ELSE 0 END) AS pending_approvals,
+       SUM(CASE WHEN status = 'PUBLISHED' THEN 1 ELSE 0 END) AS published_policies,
+       SUM(CASE WHEN status = 'REJECTED' THEN 1 ELSE 0 END) AS rejected_policies
+     FROM policies WHERE tenant_id = ? AND deleted_at IS NULL`,
+    [tenantId]
+  );
+  const pStats = policyRows[0] || {};
+
+  const [ctrlRows] = await pool.query(
+    `SELECT
+       COUNT(*) AS total_controls,
+       SUM(CASE WHEN status = 'COMPLIANT' THEN 1 ELSE 0 END) AS compliant_controls,
+       SUM(CASE WHEN status = 'AT_RISK' THEN 1 ELSE 0 END) AS at_risk_controls,
+       SUM(CASE WHEN status = 'NON_COMPLIANT' THEN 1 ELSE 0 END) AS non_compliant_controls
+     FROM compliance_controls WHERE tenant_id = ? AND deleted_at IS NULL`,
+    [tenantId]
+  );
+  const ctrl = ctrlRows[0] || {};
+
+  const [evRows] = await pool.query(
+    `SELECT
+       COUNT(*) AS total_evidence,
+       SUM(CASE WHEN expires_at IS NOT NULL AND expires_at < CURDATE() AND status != 'REVOKED' THEN 1 ELSE 0 END) AS expired_evidence
+     FROM compliance_evidence WHERE tenant_id = ? AND deleted_at IS NULL`,
+    [tenantId]
+  );
+  const evStats = evRows[0] || {};
+
   // Calculate Real Dynamic Scores
   const privacyScore = Math.min(100, Math.max(0, Math.round(
     85 - (Number(inc.active_incidents || 0) * 10) - (Number(dp.high_risk_dpias || 0) * 5) + (Number(c.active_consents || 0) > 0 ? 5 : 0)
@@ -83,6 +116,21 @@ async function getComplianceDashboard(tenantId) {
       active_incidents: Number(inc.active_incidents || 0),
       active_consents: Number(c.active_consents || 0),
       high_risk_findings: Number(dp.high_risk_dpias || 0) + Number(v.high_risk_vendors || 0) + Number(inc.critical_incidents || 0)
+    },
+    policies: {
+      total: Number(pStats.total_policies || 0),
+      draft: Number(pStats.draft_policies || 0),
+      pending_approvals: Number(pStats.pending_approvals || 0),
+      published: Number(pStats.published_policies || 0),
+      rejected: Number(pStats.rejected_policies || 0)
+    },
+    compliance_automation: {
+      total_controls: Number(ctrl.total_controls || 0),
+      compliant_controls: Number(ctrl.compliant_controls || 0),
+      at_risk_controls: Number(ctrl.at_risk_controls || 0),
+      non_compliant_controls: Number(ctrl.non_compliant_controls || 0),
+      total_evidence: Number(evStats.total_evidence || 0),
+      expired_evidence: Number(evStats.expired_evidence || 0)
     },
     consents: {
       total: Number(c.total_consents || 0),

@@ -1,155 +1,144 @@
 import React from 'react';
 
+const STATUS_BADGE_MAP = {
+  DRAFT: { label: 'Draft', cls: 'status-draft' },
+  SUBMITTED_FOR_REVIEW: { label: 'Submitted for Review', cls: 'status-submitted' },
+  UNDER_REVIEW: { label: 'Under Review', cls: 'status-pending' },
+  APPROVED: { label: 'Approved', cls: 'status-approved' },
+  REJECTED: { label: 'Rejected', cls: 'status-rejected' },
+  PUBLISHED: { label: 'Published', cls: 'status-active' },
+  ARCHIVED: { label: 'Archived', cls: 'status-archived' },
+};
+
+const POLICY_TYPE_LABELS = {
+  INFORMATION_SECURITY: 'Information Security',
+  PRIVACY: 'Privacy',
+  ACCESS_CONTROL: 'Access Control',
+  INCIDENT_RESPONSE: 'Incident Response',
+  BUSINESS_CONTINUITY: 'Business Continuity',
+  DATA_RETENTION: 'Data Retention',
+  ACCEPTABLE_USE: 'Acceptable Use',
+  THIRD_PARTY: 'Third Party',
+  OTHER: 'Other',
+};
+
+function formatDate(dateString) {
+  if (!dateString) return '-';
+  const d = new Date(dateString);
+  if (Number.isNaN(d.getTime())) return '-';
+  return d.toLocaleDateString();
+}
+
 export default function PolicyTable({
-  policies = [],
-  loading = false,
-  error = null,
+  policies,
   onView,
   onEdit,
   onDelete,
-  deletingId = null
+  deletingId,
+  canEdit = true,
+  canDelete = true,
 }) {
-  const getStatusLabel = (st) => {
-    switch (st) {
-      case 'DRAFT': return 'Draft';
-      case 'UNDER_REVIEW': return 'Under Review';
-      case 'APPROVED': return 'Approved';
-      case 'PUBLISHED': return 'Published';
-      case 'ARCHIVED': return 'Archived';
-      default: return st;
-    }
-  };
-
-  const getStatusClass = (st) => {
-    switch (st) {
-      case 'DRAFT': return 'status-planned';
-      case 'UNDER_REVIEW': return 'status-in-progress';
-      case 'APPROVED': return 'status-reporting';
-      case 'PUBLISHED': return 'status-closed';
-      case 'ARCHIVED': return 'status-cancelled';
-      default: return 'status-planned';
-    }
-  };
-
-  const getTypeLabel = (type) => {
-    switch (type) {
-      case 'INFORMATION_SECURITY': return 'Information Security';
-      case 'PRIVACY': return 'Privacy';
-      case 'ACCESS_CONTROL': return 'Access Control';
-      case 'INCIDENT_RESPONSE': return 'Incident Response';
-      case 'BUSINESS_CONTINUITY': return 'Business Continuity';
-      case 'DATA_RETENTION': return 'Data Retention';
-      case 'ACCEPTABLE_USE': return 'Acceptable Use';
-      case 'THIRD_PARTY': return 'Third Party';
-      case 'OTHER': return 'Other';
-      default: return type;
-    }
-  };
-
-  const formatDate = (dateStr) => {
-    if (!dateStr) return 'N/A';
-    try {
-      const date = new Date(dateStr);
-      return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-    } catch (e) {
-      return dateStr;
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="table-card table-state-container">
-        <p className="state-message">Loading organizational policies...</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="table-card table-state-container error-state">
-        <p className="state-message">Error: {error}</p>
-      </div>
-    );
-  }
-
-  if (!policies || policies.length === 0) {
-    return (
-      <div className="table-card table-state-container">
-        <p className="state-message">No policies found matching the criteria.</p>
-      </div>
-    );
-  }
-
   return (
     <div className="table-card">
       <table className="risk-table">
         <thead>
           <tr>
-            <th>Policy Code</th>
+            <th>Code</th>
             <th>Title</th>
-            <th>Policy Type</th>
-            <th>Owner</th>
+            <th>Type</th>
+            <th>Version / Docs</th>
             <th>Status</th>
+            <th>Owner</th>
             <th>Review Date</th>
-            <th>Effective Date</th>
             <th>Actions</th>
           </tr>
         </thead>
         <tbody>
-          {policies.map((policy) => (
-            <tr key={policy.id}>
-              <td className="risk-code">{policy.policy_code}</td>
-              <td>
-                <div style={{ fontWeight: 600, color: '#f8fafc' }}>{policy.title}</div>
-                {policy.description && (
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-                    {policy.description.length > 60 ? `${policy.description.substring(0, 60)}...` : policy.description}
-                  </div>
-                )}
-              </td>
-              <td>
-                <span className="type-badge">
-                  {getTypeLabel(policy.policy_type)}
-                </span>
-              </td>
-              <td>{policy.owner_name || `User #${policy.owner_id}`}</td>
-              <td>
-                <span className={`status-badge ${getStatusClass(policy.status)}`}>
-                  {getStatusLabel(policy.status)}
-                </span>
-              </td>
-              <td>{formatDate(policy.review_date)}</td>
-              <td>{formatDate(policy.effective_date)}</td>
-              <td>
-                <div className="action-buttons">
-                  <button
-                    className="btn-icon"
-                    title="View Policy Details"
-                    onClick={() => onView(policy.id)}
-                    disabled={deletingId === policy.id}
-                  >
-                    👁️
-                  </button>
-                  <button
-                    className="btn-icon"
-                    title="Edit Policy"
-                    onClick={() => onEdit(policy)}
-                    disabled={deletingId === policy.id}
-                  >
-                    ✏️
-                  </button>
-                  <button
-                    className="btn-icon"
-                    title="Delete Policy"
-                    onClick={() => onDelete(policy.id, policy.policy_code)}
-                    disabled={deletingId === policy.id}
-                  >
-                    {deletingId === policy.id ? '⏳' : '🗑️'}
-                  </button>
-                </div>
+          {!policies || policies.length === 0 ? (
+            <tr>
+              <td colSpan="8" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-secondary)' }}>
+                No governance policies found for this filter.
               </td>
             </tr>
-          ))}
+          ) : (
+            policies.map((policy) => {
+              const badge = STATUS_BADGE_MAP[policy.status] || { label: policy.status, cls: 'status-draft' };
+              return (
+                <tr key={policy.id}>
+                  <td style={{ fontWeight: 700, color: '#0f172a', fontFamily: 'ui-monospace, Menlo, monospace', fontSize: '0.82rem' }}>
+                    {policy.policy_code}
+                  </td>
+                  <td>
+                    <div style={{ fontWeight: 600, color: '#0f172a' }}>{policy.title}</div>
+                    {policy.reviewer_name && (
+                      <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
+                        Reviewer: {policy.reviewer_name}
+                      </div>
+                    )}
+                  </td>
+                  <td>{POLICY_TYPE_LABELS[policy.policy_type] || policy.policy_type}</td>
+                  <td>
+                    <div style={{ fontSize: '0.82rem' }}>
+                      {policy.current_version_number ? (
+                        <span className="status-pill status-draft">
+                          {policy.current_version_number}
+                        </span>
+                      ) : (
+                        <span style={{ color: 'var(--text-muted)' }}>No version</span>
+                      )}
+                      {Number(policy.document_count || 0) > 0 && (
+                        <span className="status-pill status-submitted" style={{ marginLeft: '0.35rem' }}>
+                          {policy.document_count} {Number(policy.document_count) === 1 ? 'doc' : 'docs'}
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                  <td>
+                    <span className={`status-pill ${badge.cls}`}>{badge.label}</span>
+                  </td>
+                  <td>{policy.owner_name || policy.owner_email || `User #${policy.owner_id}`}</td>
+                  <td>{formatDate(policy.review_date)}</td>
+                  <td>
+                    <div className="action-buttons" style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                      {/* Keep View as first button for E2E & quick access */}
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        style={{ padding: '0.3rem 0.65rem', fontSize: '0.76rem' }}
+                        onClick={() => onView(policy.id)}
+                        title="Open Policy Details, Documents & Workflow"
+                      >
+                        View
+                      </button>
+                      {canEdit && policy.status !== 'ARCHIVED' && (
+                        <button
+                          type="button"
+                          className="btn-secondary"
+                          style={{ padding: '0.3rem 0.65rem', fontSize: '0.76rem' }}
+                          onClick={() => onEdit(policy)}
+                          title="Edit Policy Metadata"
+                        >
+                          Edit
+                        </button>
+                      )}
+                      {canDelete && (
+                        <button
+                          type="button"
+                          className="btn-danger"
+                          style={{ padding: '0.3rem 0.65rem', fontSize: '0.76rem' }}
+                          onClick={() => onDelete(policy.id)}
+                          disabled={deletingId === policy.id}
+                          title="Delete Policy"
+                        >
+                          {deletingId === policy.id ? 'Deleting...' : 'Delete'}
+                        </button>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })
+          )}
         </tbody>
       </table>
     </div>

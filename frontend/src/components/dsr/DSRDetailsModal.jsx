@@ -139,7 +139,7 @@ export default function DSRDetailsModal({
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '4px' }}>
               <span className="risk-code audit-code-badge">{currentDsr.request_reference}</span>
-              <span className="type-badge" style={{ background: 'rgba(59, 130, 246, 0.2)', color: '#60a5fa' }}>
+              <span className="type-badge" style={{ background: 'var(--kpi-purple-bg)', color: 'var(--primary)', borderColor: 'var(--primary-border)' }}>
                 {getTypeLabel(currentDsr.request_type)}
               </span>
             </div>
@@ -151,7 +151,7 @@ export default function DSRDetailsModal({
         </div>
 
         {/* BRD 7-Stage Stepper Navigation */}
-        <div style={{ padding: '0.75rem 1.5rem', background: 'rgba(15, 23, 42, 0.8)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <div style={{ padding: '0.9rem 1.5rem', background: 'var(--bg-subtle)', borderBottom: '1px solid var(--card-border)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative' }}>
             {WORKFLOW_STEPS.map((step) => {
               const isActive = currentStep === step.key;
@@ -159,11 +159,11 @@ export default function DSRDetailsModal({
               return (
                 <div key={step.id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 2, flex: 1 }}>
                   <div style={{
-                    width: '26px',
-                    height: '26px',
+                    width: '28px',
+                    height: '28px',
                     borderRadius: '50%',
-                    background: isActive ? '#3b82f6' : (isPast ? '#10b981' : '#334155'),
-                    color: '#fff',
+                    background: isActive ? 'var(--primary-bright)' : (isPast ? '#059669' : '#cbd5e1'),
+                    color: isActive || isPast ? '#ffffff' : 'var(--text-secondary)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -173,7 +173,7 @@ export default function DSRDetailsModal({
                   }}>
                     {isPast ? '✓' : step.key}
                   </div>
-                  <span style={{ fontSize: '0.65rem', color: isActive ? '#60a5fa' : (isPast ? '#34d399' : '#94a3b8'), textAlign: 'center' }}>
+                  <span style={{ fontSize: '0.68rem', fontWeight: isActive || isPast ? 600 : 500, color: isActive ? 'var(--primary)' : (isPast ? 'var(--kpi-green-text)' : 'var(--text-muted)'), textAlign: 'center' }}>
                     {step.label}
                   </span>
                 </div>
@@ -183,32 +183,30 @@ export default function DSRDetailsModal({
         </div>
 
         {/* Modal Tab Switcher */}
-        <div style={{ display: 'flex', gap: '1rem', padding: '0.75rem 1.5rem', background: 'rgba(30, 41, 59, 0.5)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <div className="tab-bar" style={{ padding: '0 1.5rem', marginBottom: '1rem', background: 'var(--card-bg)' }}>
           <button
             className={`tab-btn ${activeTab === 'workflow' ? 'active' : ''}`}
             onClick={() => setActiveTab('workflow')}
-            style={{ padding: '0.4rem 1rem', borderRadius: '4px', border: 'none', background: activeTab === 'workflow' ? '#3b82f6' : 'transparent', color: '#fff', cursor: 'pointer' }}
           >
             Workflow Processing
           </button>
           <button
             className={`tab-btn ${activeTab === 'history' ? 'active' : ''}`}
             onClick={() => setActiveTab('history')}
-            style={{ padding: '0.4rem 1rem', borderRadius: '4px', border: 'none', background: activeTab === 'history' ? '#3b82f6' : 'transparent', color: '#fff', cursor: 'pointer' }}
           >
             Immutable Audit Trail ({history.length})
           </button>
         </div>
 
-        <div className="modal-body" style={{ maxHeight: '60vh', overflowY: 'auto' }}>
+        <div className="modal-body" style={{ maxHeight: '58vh', overflowY: 'auto' }}>
           {error && (
-            <div className="alert-error" style={{ marginBottom: '1rem', padding: '0.75rem', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#f87171' }}>
+            <div className="alert-error">
               {error}
             </div>
           )}
 
           {successMsg && (
-            <div style={{ marginBottom: '1rem', padding: '0.75rem', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', color: '#34d399' }}>
+            <div className="alert-success">
               ✓ {successMsg}
             </div>
           )}
@@ -239,28 +237,26 @@ export default function DSRDetailsModal({
               </div>
 
               {/* 1. Identity Verification Section */}
-              <div className="overview-card" style={{ marginBottom: '1rem', background: 'rgba(15, 23, 42, 0.6)' }}>
-                <h3 className="card-title" style={{ color: '#60a5fa' }}>Stage 2: Identity Verification</h3>
-                <div style={{ display: 'flex', gap: '1rem', marginBottom: '0.75rem' }}>
-                  <div style={{ flex: 1 }}>
-                    <label className="form-label">Verification Status</label>
-                    <select
-                      className="form-input"
-                      value={verificationStatus}
-                      onChange={(e) => setVerificationStatus(e.target.value)}
-                      disabled={!canManage || updating}
-                    >
-                      <option value="PENDING">PENDING (Awaiting Confirmation)</option>
-                      <option value="VERIFIED">VERIFIED (Identity Confirmed)</option>
-                      <option value="FAILED">FAILED (Verification Rejected)</option>
-                    </select>
-                  </div>
+              <div className="overview-card" style={{ marginBottom: '1rem', background: 'var(--bg-subtle)' }}>
+                <h3 className="card-title" style={{ color: 'var(--primary)' }}>Stage 2: Identity Verification</h3>
+                <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                  <label>Verification Status</label>
+                  <select
+                    className="form-control"
+                    value={verificationStatus}
+                    onChange={(e) => setVerificationStatus(e.target.value)}
+                    disabled={!canManage || updating}
+                  >
+                    <option value="PENDING">PENDING (Awaiting Confirmation)</option>
+                    <option value="VERIFIED">VERIFIED (Identity Confirmed)</option>
+                    <option value="FAILED">FAILED (Verification Rejected)</option>
+                  </select>
                 </div>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label className="form-label">Verification Notes</label>
+                <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                  <label>Verification Notes</label>
                   <input
                     type="text"
-                    className="form-input"
+                    className="form-control"
                     value={verificationNotes}
                     onChange={(e) => setVerificationNotes(e.target.value)}
                     placeholder="e.g. Email ownership confirmed via OTP / Auth token matched"
@@ -280,25 +276,23 @@ export default function DSRDetailsModal({
               </div>
 
               {/* 2. Case Assignment Section */}
-              <div className="overview-card" style={{ marginBottom: '1rem', background: 'rgba(15, 23, 42, 0.6)' }}>
-                <h3 className="card-title" style={{ color: '#60a5fa' }}>Stage 3: Case Assignment</h3>
-                <div style={{ display: 'flex', gap: '1rem', marginBottom: '0.75rem' }}>
-                  <div style={{ flex: 1 }}>
-                    <label className="form-label">Assign Privacy Handler</label>
-                    <select
-                      className="form-input"
-                      value={assignedTo}
-                      onChange={(e) => setAssignedTo(e.target.value)}
-                      disabled={!canManage || updating}
-                    >
-                      <option value="">Select Handler User...</option>
-                      {users.map(u => (
-                        <option key={u.id} value={u.id}>
-                          {u.name || u.email}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+              <div className="overview-card" style={{ marginBottom: '1rem', background: 'var(--bg-subtle)' }}>
+                <h3 className="card-title" style={{ color: 'var(--primary)' }}>Stage 3: Case Assignment</h3>
+                <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                  <label>Assign Privacy Handler</label>
+                  <select
+                    className="form-control"
+                    value={assignedTo}
+                    onChange={(e) => setAssignedTo(e.target.value)}
+                    disabled={!canManage || updating}
+                  >
+                    <option value="">Select Handler User...</option>
+                    {users.map(u => (
+                      <option key={u.id} value={u.id}>
+                        {u.name || u.email}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 {canManage && (
                   <button
@@ -313,12 +307,12 @@ export default function DSRDetailsModal({
               </div>
 
               {/* 3. Data Collection Section */}
-              <div className="overview-card" style={{ marginBottom: '1rem', background: 'rgba(15, 23, 42, 0.6)' }}>
-                <h3 className="card-title" style={{ color: '#60a5fa' }}>Stage 4: Data Collection</h3>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label className="form-label">Data Collection Notes / PII Discovery Findings</label>
+              <div className="overview-card" style={{ marginBottom: '1rem', background: 'var(--bg-subtle)' }}>
+                <h3 className="card-title" style={{ color: 'var(--primary)' }}>Stage 4: Data Collection</h3>
+                <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                  <label>Data Collection Notes / PII Discovery Findings</label>
                   <textarea
-                    className="form-input"
+                    className="form-control"
                     rows={3}
                     value={dataCollectionNotes}
                     onChange={(e) => setDataCollectionNotes(e.target.value)}
@@ -339,28 +333,26 @@ export default function DSRDetailsModal({
               </div>
 
               {/* 4. Approval Gate Section */}
-              <div className="overview-card" style={{ marginBottom: '1rem', background: 'rgba(15, 23, 42, 0.6)' }}>
-                <h3 className="card-title" style={{ color: '#60a5fa' }}>Stage 5: Approval Gate</h3>
-                <div style={{ display: 'flex', gap: '1rem', marginBottom: '0.75rem' }}>
-                  <div style={{ flex: 1 }}>
-                    <label className="form-label">Approval Decision</label>
-                    <select
-                      className="form-input"
-                      value={approvalStatus}
-                      onChange={(e) => setApprovalStatus(e.target.value)}
-                      disabled={!canManage || updating}
-                    >
-                      <option value="PENDING">PENDING (Awaiting Approver Sign-Off)</option>
-                      <option value="APPROVED">APPROVED (Fulfillment Approved)</option>
-                      <option value="REJECTED">REJECTED (Lawful Exemption Applied)</option>
-                    </select>
-                  </div>
+              <div className="overview-card" style={{ marginBottom: '1rem', background: 'var(--bg-subtle)' }}>
+                <h3 className="card-title" style={{ color: 'var(--primary)' }}>Stage 5: Approval Gate</h3>
+                <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                  <label>Approval Decision</label>
+                  <select
+                    className="form-control"
+                    value={approvalStatus}
+                    onChange={(e) => setApprovalStatus(e.target.value)}
+                    disabled={!canManage || updating}
+                  >
+                    <option value="PENDING">PENDING (Awaiting Approver Sign-Off)</option>
+                    <option value="APPROVED">APPROVED (Fulfillment Approved)</option>
+                    <option value="REJECTED">REJECTED (Lawful Exemption Applied)</option>
+                  </select>
                 </div>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label className="form-label">Approval Justification Notes</label>
+                <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                  <label>Approval Justification Notes</label>
                   <input
                     type="text"
-                    className="form-input"
+                    className="form-control"
                     value={approvalNotes}
                     onChange={(e) => setApprovalNotes(e.target.value)}
                     placeholder="Approver notes or legal exemption rationale..."
@@ -380,12 +372,12 @@ export default function DSRDetailsModal({
               </div>
 
               {/* 5. Response Generation & Closure Section */}
-              <div className="overview-card" style={{ marginBottom: '1rem', background: 'rgba(15, 23, 42, 0.6)' }}>
-                <h3 className="card-title" style={{ color: '#60a5fa' }}>Stage 6 & 7: Response & Closure</h3>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label className="form-label">Response Summary / Resolution Package</label>
+              <div className="overview-card" style={{ marginBottom: '1rem', background: 'var(--bg-subtle)' }}>
+                <h3 className="card-title" style={{ color: 'var(--primary)' }}>Stage 6 &amp; 7: Response &amp; Closure</h3>
+                <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                  <label>Response Summary / Resolution Package</label>
                   <textarea
-                    className="form-input"
+                    className="form-control"
                     rows={3}
                     value={responseSummary}
                     onChange={(e) => setResponseSummary(e.target.value)}
@@ -393,11 +385,11 @@ export default function DSRDetailsModal({
                     disabled={!canManage || updating}
                   />
                 </div>
-                <div style={{ marginBottom: '0.75rem' }}>
-                  <label className="form-label">Response Export Document Name (Optional)</label>
+                <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                  <label>Response Export Document Name (Optional)</label>
                   <input
                     type="text"
-                    className="form-input"
+                    className="form-control"
                     value={responseFileName}
                     onChange={(e) => setResponseFileName(e.target.value)}
                     placeholder="e.g. data_export_subject_102.zip"
@@ -405,7 +397,7 @@ export default function DSRDetailsModal({
                   />
                 </div>
                 {canManage && (
-                  <div style={{ display: 'flex', gap: '0.75rem' }}>
+                  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                     <button
                       className="btn-secondary"
                       style={{ fontSize: '0.85rem' }}
@@ -415,8 +407,8 @@ export default function DSRDetailsModal({
                       Save Response Package
                     </button>
                     <button
-                      className="btn-primary"
-                      style={{ fontSize: '0.85rem', background: '#10b981' }}
+                      className="btn-success"
+                      style={{ fontSize: '0.85rem' }}
                       onClick={() => handleAction(closeDSR, { resolution_notes: resolutionNotes || responseSummary }, 'DSR case closed.')}
                       disabled={updating}
                     >
@@ -435,14 +427,14 @@ export default function DSRDetailsModal({
               ) : history.length === 0 ? (
                 <p style={{ color: 'var(--text-muted)' }}>No audit history records found.</p>
               ) : (
-                <div className="timeline-container" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <div className="timeline-container" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                   {history.map((log) => (
-                    <div key={log.id} style={{ padding: '0.75rem', background: 'rgba(15, 23, 42, 0.6)', borderRadius: '4px', borderLeft: '3px solid #3b82f6' }}>
+                    <div key={log.id} style={{ padding: '0.85rem 1rem', background: 'var(--bg-subtle)', border: '1px solid var(--card-border)', borderRadius: '8px', borderLeft: '4px solid var(--primary-bright)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                        <span style={{ fontWeight: 600, color: '#60a5fa', fontSize: '0.85rem' }}>{log.action}</span>
+                        <span style={{ fontWeight: 700, color: 'var(--primary)', fontSize: '0.85rem' }}>{log.action}</span>
                         <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{log.performed_at}</span>
                       </div>
-                      <div style={{ fontSize: '0.8rem', color: '#e2e8f0', marginBottom: '2px' }}>
+                      <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '2px' }}>
                         Transition: <code>{log.previous_status}</code> &rarr; <code>{log.new_status}</code>
                       </div>
                       {log.performer_name && (
@@ -451,8 +443,8 @@ export default function DSRDetailsModal({
                         </div>
                       )}
                       {log.notes && (
-                        <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '4px', fontStyle: 'italic' }}>
-                          "{log.notes}"
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px', fontStyle: 'italic' }}>
+                          &ldquo;{log.notes}&rdquo;
                         </div>
                       )}
                     </div>

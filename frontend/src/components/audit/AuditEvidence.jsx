@@ -218,7 +218,7 @@ export default function AuditEvidence({ auditId }) {
     <div className="evidence-container">
       <div className="action-bar" style={{ marginBottom: '1.25rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc' }}>
+          <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)' }}>
             Audit Evidence Catalog
           </h3>
           <div className="filter-group">
@@ -295,7 +295,7 @@ export default function AuditEvidence({ auditId }) {
               {filteredEvidence.map((item) => (
                 <tr key={`${item.parent_type}-${item.id}`}>
                   <td>
-                    <div style={{ fontWeight: 600, color: '#f8fafc', fontSize: '0.875rem' }}>
+                    <div style={{ fontWeight: 600, color: 'var(--text-main)', fontSize: '0.875rem' }}>
                       📄 {item.file_name}
                     </div>
                   </td>

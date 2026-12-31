@@ -29,7 +29,7 @@ export default function ComplianceDashboardPage({ onNavigate }) {
       <main className="main-content">
         <div className="page-header">
           <div>
-            <h1 className="page-title">Executive Privacy & Compliance Dashboard</h1>
+            <h1 className="page-title">Executive Privacy &amp; Compliance Dashboard</h1>
             <p className="page-subtitle">
               Real-time governance oversight, DPDP readiness, risk scoring, and privacy operational metrics.
             </p>
@@ -37,102 +37,197 @@ export default function ComplianceDashboardPage({ onNavigate }) {
         </div>
 
         {loading ? (
-          <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>Loading executive dashboard metrics...</div>
+          <div className="table-card table-state-container">
+            <p className="state-message">Loading executive dashboard metrics...</p>
+          </div>
         ) : error ? (
-          <div style={{ padding: '1rem', background: '#450a0a', color: '#f87171', borderRadius: '6px' }}>{error}</div>
+          <div className="alert-error">{error}</div>
         ) : data ? (
           <div>
-            {/* Top Score Cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
-              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(59,130,246,0.3)', borderRadius: '10px', padding: '1.5rem' }}>
-                <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '0.5rem' }}>Privacy Compliance Score</div>
-                <div style={{ fontSize: '2.5rem', fontWeight: 'bold', color: '#60a5fa' }}>{data.kpi?.privacy_compliance_score || 0}%</div>
-                <div style={{ fontSize: '0.75rem', color: '#34d399', marginTop: '0.25rem' }}>Real-time database audit status</div>
+            {/* Top Score KPI Cards (Blue, Green, Purple, Rose) */}
+            <div className="kpi-grid">
+              <div className="kpi-card kpi-card-blue">
+                <div>
+                  <div className="kpi-label">Privacy Compliance Score</div>
+                  <div className="kpi-value kpi-value-blue">{data.kpi?.privacy_compliance_score || 0}%</div>
+                  <div className="kpi-caption">Real-time database audit status</div>
+                </div>
+                <div className="kpi-icon-box kpi-icon-blue" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
               </div>
 
-              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: '10px', padding: '1.5rem' }}>
-                <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '0.5rem' }}>DPDP Compliance Readiness</div>
-                <div style={{ fontSize: '2.5rem', fontWeight: 'bold', color: '#34d399' }}>{data.kpi?.dpdp_compliance_score || 0}%</div>
-                <div style={{ fontSize: '0.75rem', color: '#34d399', marginTop: '0.25rem' }}>Rights & Lawful basis compliance</div>
+              <div className="kpi-card kpi-card-green">
+                <div>
+                  <div className="kpi-label">DPDP Compliance Readiness</div>
+                  <div className="kpi-value kpi-value-green">{data.kpi?.dpdp_compliance_score || 0}%</div>
+                  <div className="kpi-caption">Rights &amp; Lawful basis compliance</div>
+                </div>
+                <div className="kpi-icon-box kpi-icon-green" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                </div>
               </div>
 
-              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(245,158,11,0.3)', borderRadius: '10px', padding: '1.5rem' }}>
-                <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '0.5rem' }}>Vendor Risk Rating</div>
-                <div style={{ fontSize: '2.5rem', fontWeight: 'bold', color: '#fbbf24' }}>{data.kpi?.vendor_risk_score || 0} / 100</div>
-                <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.25rem' }}>Weighted TPRM assessment score</div>
+              <div className="kpi-card kpi-card-purple">
+                <div>
+                  <div className="kpi-label">Vendor Risk Rating</div>
+                  <div className="kpi-value kpi-value-purple">{data.kpi?.vendor_risk_score || 0} / 100</div>
+                  <div className="kpi-caption">Weighted TPRM assessment score</div>
+                </div>
+                <div className="kpi-icon-box kpi-icon-purple" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                  </svg>
+                </div>
               </div>
 
-              <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '10px', padding: '1.5rem' }}>
-                <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '0.5rem' }}>Active Privacy Incidents</div>
-                <div style={{ fontSize: '2.5rem', fontWeight: 'bold', color: '#f87171' }}>{data.kpi?.active_incidents || 0}</div>
-                <div style={{ fontSize: '0.75rem', color: '#f87171', marginTop: '0.25rem' }}>Under investigation / containment</div>
+              <div className="kpi-card kpi-card-rose">
+                <div>
+                  <div className="kpi-label">Active Privacy Incidents</div>
+                  <div className="kpi-value kpi-value-rose">{data.kpi?.active_incidents || 0}</div>
+                  <div className="kpi-caption">Under investigation / containment</div>
+                </div>
+                <div className="kpi-icon-box kpi-icon-rose" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </div>
               </div>
             </div>
 
             {/* Middle Grid: Operational Modules Summary */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem', marginBottom: '2rem' }}>
               {/* DPRM / Rights Card */}
-              <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '1.5rem' }}>
-                <h3 style={{ fontSize: '1.1rem', color: '#f8fafc', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between' }}>
-                  <span>Data Principal Rights (DPRM)</span>
-                  <button className="btn-secondary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem' }} onClick={() => onNavigate && onNavigate('dprm')}>View DPRM</button>
-                </h3>
-                <div style={{ display: 'flex', justifyContent: 'space-around', textAlign: 'center', padding: '1rem 0' }}>
-                  <div>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#f8fafc' }}>{data.dsrs?.total || 0}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Total Requests</div>
+              <div className="surface-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.65rem', borderBottom: '1px solid var(--card-border)' }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+                    Data Principal Rights (DPRM)
+                  </h3>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    style={{ padding: '0.32rem 0.65rem', fontSize: '0.76rem' }}
+                    onClick={() => onNavigate && onNavigate('dprm')}
+                  >
+                    View DPRM
+                  </button>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.65rem', textAlign: 'center' }}>
+                  <div className="mini-stat-box mini-stat-box-purple">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-purple-text)' }}>{data.dsrs?.total || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Total Requests</div>
                   </div>
-                  <div>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#fbbf24' }}>{data.dsrs?.pending || 0}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Pending Action</div>
+                  <div className="mini-stat-box mini-stat-box-amber">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-amber-text)' }}>{data.dsrs?.pending || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Pending Action</div>
                   </div>
-                  <div>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#34d399' }}>{data.dsrs?.completed || 0}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Resolved</div>
+                  <div className="mini-stat-box mini-stat-box-green">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-green-text)' }}>{data.dsrs?.completed || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Resolved</div>
                   </div>
                 </div>
               </div>
 
               {/* Consent Management Summary */}
-              <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '1.5rem' }}>
-                <h3 style={{ fontSize: '1.1rem', color: '#f8fafc', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between' }}>
-                  <span>Consent Statistics</span>
-                  <button className="btn-secondary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem' }} onClick={() => onNavigate && onNavigate('consent')}>View Consents</button>
-                </h3>
-                <div style={{ display: 'flex', justifyContent: 'space-around', textAlign: 'center', padding: '1rem 0' }}>
-                  <div>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#34d399' }}>{data.consents?.active || 0}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Active Granted</div>
+              <div className="surface-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.65rem', borderBottom: '1px solid var(--card-border)' }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+                    Consent Statistics
+                  </h3>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    style={{ padding: '0.32rem 0.65rem', fontSize: '0.76rem' }}
+                    onClick={() => onNavigate && onNavigate('consent')}
+                  >
+                    View Consents
+                  </button>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.65rem', textAlign: 'center' }}>
+                  <div className="mini-stat-box mini-stat-box-green">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-green-text)' }}>{data.consents?.active || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Active Granted</div>
                   </div>
-                  <div>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#f87171' }}>{data.consents?.withdrawn || 0}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Withdrawn</div>
+                  <div className="mini-stat-box mini-stat-box-rose">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-rose-text)' }}>{data.consents?.withdrawn || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Withdrawn</div>
                   </div>
-                  <div>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#fbbf24' }}>{data.consents?.expired || 0}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Expired</div>
+                  <div className="mini-stat-box mini-stat-box-amber">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-amber-text)' }}>{data.consents?.expired || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Expired</div>
                   </div>
                 </div>
               </div>
 
               {/* DPIA Privacy Assessments */}
-              <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '1.5rem' }}>
-                <h3 style={{ fontSize: '1.1rem', color: '#f8fafc', marginBottom: '1rem', display: 'flex', justifyContent: 'space-between' }}>
-                  <span>Privacy Impact Assessments (DPIA)</span>
-                  <button className="btn-secondary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem' }} onClick={() => onNavigate && onNavigate('dpia')}>View DPIA</button>
-                </h3>
-                <div style={{ display: 'flex', justifyContent: 'space-around', textAlign: 'center', padding: '1rem 0' }}>
-                  <div>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#f8fafc' }}>{data.dpias?.total || 0}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Total DPIAs</div>
+              <div className="surface-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.65rem', borderBottom: '1px solid var(--card-border)' }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+                    Privacy Impact Assessments (DPIA)
+                  </h3>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    style={{ padding: '0.32rem 0.65rem', fontSize: '0.76rem' }}
+                    onClick={() => onNavigate && onNavigate('dpia')}
+                  >
+                    View DPIA
+                  </button>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.65rem', textAlign: 'center' }}>
+                  <div className="mini-stat-box mini-stat-box-purple">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-purple-text)' }}>{data.dpias?.total || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Total DPIAs</div>
                   </div>
-                  <div>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#60a5fa' }}>{data.dpias?.open || 0}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Open / In Review</div>
+                  <div className="mini-stat-box mini-stat-box-blue">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-blue-text)' }}>{data.dpias?.open || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Open / In Review</div>
                   </div>
-                  <div>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#f87171' }}>{data.dpias?.high_risk || 0}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>High Risk</div>
+                  <div className="mini-stat-box mini-stat-box-rose">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-rose-text)' }}>{data.dpias?.high_risk || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>High Risk</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Policy Approval & Automated Control Readiness */}
+              <div className="surface-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.65rem', borderBottom: '1px solid var(--card-border)' }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>
+                    Policy Governance &amp; Controls
+                  </h3>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    style={{ padding: '0.32rem 0.65rem', fontSize: '0.76rem' }}
+                    onClick={() => onNavigate && onNavigate('compliance')}
+                  >
+                    Compliance Hub
+                  </button>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.65rem', textAlign: 'center' }}>
+                  <div className="mini-stat-box mini-stat-box-green">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-green-text)' }}>{data.policies?.published || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Published Policies</div>
+                  </div>
+                  <div className="mini-stat-box mini-stat-box-amber">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-amber-text)' }}>{data.policies?.pending_approvals || 0}</div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Pending Approvals</div>
+                  </div>
+                  <div className="mini-stat-box mini-stat-box-blue">
+                    <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--kpi-blue-text)' }}>
+                      {data.compliance_automation?.compliant_controls || 0}/{data.compliance_automation?.total_controls || 0}
+                    </div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 500 }}>Compliant Controls</div>
                   </div>
                 </div>
               </div>
