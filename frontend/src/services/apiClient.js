@@ -18,9 +18,10 @@ export function clearStoredSession() {
 
 export async function apiFetch(url, options = {}) {
   const token = getStoredToken();
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
 
   const headers = {
-    'Content-Type': 'application/json',
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
     ...(options.headers || {})
   };
 
@@ -47,4 +48,26 @@ export async function apiFetch(url, options = {}) {
     console.error(`API Fetch Error [${url}]:`, error);
     throw error;
   }
+}
+
+export async function downloadAuthorizedFile(url, fallbackFilename = 'download') {
+  const response = await apiFetch(url, { method: 'GET' });
+  if (!response.ok) {
+    const errBody = await response.json().catch(() => ({}));
+    throw new Error(errBody.error || errBody.message || `Download failed (HTTP ${response.status})`);
+  }
+  const blob = await response.blob();
+  const disposition = response.headers.get('content-disposition') || '';
+  const match = /filename="?([^";]+)"?/i.exec(disposition);
+  const filename = match ? match[1] : fallbackFilename;
+
+  const objectUrl = window.URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = objectUrl;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.URL.revokeObjectURL(objectUrl);
+  return { filename };
 }

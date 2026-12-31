@@ -1,0 +1,2404 @@
+{
+    "template_code":  "PRAYOGBHARTI_TPRA",
+    "version":  "2.0",
+    "title":  "Third Party Vendor Security \u0026 Privacy Assessment Questionnaire",
+    "organisation":  "PrayogBharti Foundation",
+    "document_control":  {
+                             "Document Name":  "Third Party Vendor Security \u0026 Privacy Assessment Questionnaire – (Vendor Name)",
+                             "Organisation":  "PrayogBharti Foundation",
+                             "Current Version":  "2.0",
+                             "Classification":  "Confidential",
+                             "Owner":  "GRC / Information Security Team – PrayogBharti Foundation",
+                             "Approved by":  "CISO / Head of Information Security",
+                             "Distribution":  "GRC, InfoSec, Procurement \u0026 Legal Teams"
+                         },
+    "document_history":  [
+                             {
+                                 "version":  "2.0",
+                                 "change_description":  "Issued for PrayogBharti Foundation"
+                             }
+                         ],
+    "sections":  [
+                     {
+                         "section_order":  1,
+                         "title":  "Organizational Information Security",
+                         "question_count":  6
+                     },
+                     {
+                         "section_order":  2,
+                         "title":  "Application \u0026 Data Overview",
+                         "question_count":  8
+                     },
+                     {
+                         "section_order":  3,
+                         "title":  "Compliance \u0026 Certifications",
+                         "question_count":  4
+                     },
+                     {
+                         "section_order":  4,
+                         "title":  "Asset Management",
+                         "question_count":  3
+                     },
+                     {
+                         "section_order":  5,
+                         "title":  "Data Security \u0026 Encryption Controls",
+                         "question_count":  13
+                     },
+                     {
+                         "section_order":  6,
+                         "title":  "Access Management \u0026 Authentication",
+                         "question_count":  10
+                     },
+                     {
+                         "section_order":  7,
+                         "title":  "Physical \u0026 Environmental Security",
+                         "question_count":  3
+                     },
+                     {
+                         "section_order":  8,
+                         "title":  "Network Security",
+                         "question_count":  7
+                     },
+                     {
+                         "section_order":  9,
+                         "title":  "Intrusion Detection \u0026 Prevention Systems (IDS/IPS)",
+                         "question_count":  3
+                     },
+                     {
+                         "section_order":  10,
+                         "title":  "Logging, Monitoring \u0026 Backup",
+                         "question_count":  10
+                     },
+                     {
+                         "section_order":  11,
+                         "title":  "Business Continuity \u0026 Disaster Recovery",
+                         "question_count":  4
+                     },
+                     {
+                         "section_order":  12,
+                         "title":  "Incident Response",
+                         "question_count":  5
+                     },
+                     {
+                         "section_order":  13,
+                         "title":  "Application Security \u0026 Secure Development",
+                         "question_count":  6
+                     },
+                     {
+                         "section_order":  14,
+                         "title":  "Data Privacy \u0026 DPDP Compliance",
+                         "question_count":  14
+                     },
+                     {
+                         "section_order":  15,
+                         "title":  "Human Resource Security",
+                         "question_count":  4
+                     },
+                     {
+                         "section_order":  16,
+                         "title":  "Change Management",
+                         "question_count":  2
+                     },
+                     {
+                         "section_order":  17,
+                         "title":  "Endpoint \u0026 Mobile Security",
+                         "question_count":  2
+                     },
+                     {
+                         "section_order":  18,
+                         "title":  "Third-Party / Sub-Processor Management",
+                         "question_count":  5
+                     }
+                 ],
+    "questions":  [
+                      {
+                          "question_number":  1,
+                          "section_order":  1,
+                          "section_title":  "Organizational Information Security",
+                          "question_text":  "Does the vendor hold industry-standard information security certifications and/or maintain a security program aligned to recognized frameworks (e.g., ISO 27001, SOC 2, PCI-DSS, NIST CSF, GDPR, DPDP Act 2023)? If not certified, describe compensating controls and the certification roadmap.",
+                          "evidence_expected":  "Copy of issued certificate(s) / roadmap",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  7
+                      },
+                      {
+                          "question_number":  2,
+                          "section_order":  1,
+                          "section_title":  "Organizational Information Security",
+                          "question_text":  "Is there a dedicated Information Security function/leader (CISO / Information Security Manager) and a supporting team?",
+                          "evidence_expected":  "InfoSec roles \u0026 responsibilities / Org chart",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  8
+                      },
+                      {
+                          "question_number":  3,
+                          "section_order":  1,
+                          "section_title":  "Organizational Information Security",
+                          "question_text":  "Does the vendor have a formal Information Security Policy addressing confidentiality, integrity, and availability of information, and what is the defined review frequency for this policy?",
+                          "evidence_expected":  "Information Security Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  9
+                      },
+                      {
+                          "question_number":  4,
+                          "section_order":  1,
+                          "section_title":  "Organizational Information Security",
+                          "question_text":  "Are periodic information security risk assessments conducted? Provide the date of the last assessment.",
+                          "evidence_expected":  "Copy of latest risk assessment report",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  10
+                      },
+                      {
+                          "question_number":  5,
+                          "section_order":  1,
+                          "section_title":  "Organizational Information Security",
+                          "question_text":  "Are information security roles, responsibilities, and policies clearly defined and communicated to all employees?",
+                          "evidence_expected":  "Communication evidence / Information Security Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  11
+                      },
+                      {
+                          "question_number":  6,
+                          "section_order":  1,
+                          "section_title":  "Organizational Information Security",
+                          "question_text":  "Does the vendor outsource any of its own security management, risk management, internal audit, or compliance functions to a third party? If yes, to whom and under what oversight?",
+                          "evidence_expected":  "Outsourcing policy / Agreement with outsourced provider",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  12
+                      },
+                      {
+                          "question_number":  7,
+                          "section_order":  2,
+                          "section_title":  "Application \u0026 Data Overview",
+                          "question_text":  "Provide a brief description of the application/service being evaluated.",
+                          "evidence_expected":  "Application overview document",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  14
+                      },
+                      {
+                          "question_number":  8,
+                          "section_order":  2,
+                          "section_title":  "Application \u0026 Data Overview",
+                          "question_text":  "Provide hosting details - cloud region, country, and exact data center location(s).",
+                          "evidence_expected":  "Hosting/architecture details",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  15
+                      },
+                      {
+                          "question_number":  9,
+                          "section_order":  2,
+                          "section_title":  "Application \u0026 Data Overview",
+                          "question_text":  "Does the application collect, store, or process PII, health data, cardholder data, or financial data? Describe in detail.",
+                          "evidence_expected":  "Data flow / data inventory description",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  16
+                      },
+                      {
+                          "question_number":  10,
+                          "section_order":  2,
+                          "section_title":  "Application \u0026 Data Overview",
+                          "question_text":  "For B2C use cases, is user consent obtained before processing PII/sensitive personal data? Please explain.",
+                          "evidence_expected":  "Consent capture screenshot/description",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  17
+                      },
+                      {
+                          "question_number":  11,
+                          "section_order":  2,
+                          "section_title":  "Application \u0026 Data Overview",
+                          "question_text":  "Can the application/data be hosted in India (or the EU, if required) to meet data localization needs? Please confirm.",
+                          "evidence_expected":  "Confirmation from respondent",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  18
+                      },
+                      {
+                          "question_number":  12,
+                          "section_order":  2,
+                          "section_title":  "Application \u0026 Data Overview",
+                          "question_text":  "Who is the Data Fiduciary and who is the Data Processor for this engagement under the DPDP Act, 2023?",
+                          "evidence_expected":  "Contractual clause / confirmation",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  19
+                      },
+                      {
+                          "question_number":  13,
+                          "section_order":  2,
+                          "section_title":  "Application \u0026 Data Overview",
+                          "question_text":  "Does the application process children\u0027s data (under 18 years)? If yes, how is verifiable parental consent obtained?",
+                          "evidence_expected":  "Parental consent mechanism description",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  20
+                      },
+                      {
+                          "question_number":  14,
+                          "section_order":  2,
+                          "section_title":  "Application \u0026 Data Overview",
+                          "question_text":  "Is any profiling, behavioural tracking, or automated decision-making performed on data subjects?",
+                          "evidence_expected":  "Brief description",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  21
+                      },
+                      {
+                          "question_number":  15,
+                          "section_order":  3,
+                          "section_title":  "Compliance \u0026 Certifications",
+                          "question_text":  "Does the vendor comply with DPDP Act 2023, GDPR, HIPAA, PCI-DSS, or other applicable data protection/privacy laws relevant to the services provided? Attach relevant compliance certificates.",
+                          "evidence_expected":  "Compliance certificates",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  23
+                      },
+                      {
+                          "question_number":  16,
+                          "section_order":  3,
+                          "section_title":  "Compliance \u0026 Certifications",
+                          "question_text":  "Has a Data Protection Impact Assessment (DPIA) been completed for high-risk processing activities (if applicable)?",
+                          "evidence_expected":  "DPIA report",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  24
+                      },
+                      {
+                          "question_number":  17,
+                          "section_order":  3,
+                          "section_title":  "Compliance \u0026 Certifications",
+                          "question_text":  "Is a Grievance Officer / Data Protection Officer (DPO) formally appointed, as required under the DPDP Act? Provide details.",
+                          "evidence_expected":  "DPO/Grievance Officer contact details",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  25
+                      },
+                      {
+                          "question_number":  18,
+                          "section_order":  3,
+                          "section_title":  "Compliance \u0026 Certifications",
+                          "question_text":  "Has the application/service been mapped against MeitY DPDP Rules and notifications?",
+                          "evidence_expected":  "Mapping document / confirmation",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  26
+                      },
+                      {
+                          "question_number":  19,
+                          "section_order":  4,
+                          "section_title":  "Asset Management",
+                          "question_text":  "Does the vendor have a management-approved Asset Management Policy for IT assets?",
+                          "evidence_expected":  "Asset Management Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  28
+                      },
+                      {
+                          "question_number":  20,
+                          "section_order":  4,
+                          "section_title":  "Asset Management",
+                          "question_text":  "Is an up-to-date inventory of hardware and software assets (and the business functions relying on them) maintained?",
+                          "evidence_expected":  "Asset inventory",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  29
+                      },
+                      {
+                          "question_number":  21,
+                          "section_order":  4,
+                          "section_title":  "Asset Management",
+                          "question_text":  "Is there a defined process for secure disposal or destruction of assets? Please provide details.",
+                          "evidence_expected":  "Asset disposal / data destruction policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  30
+                      },
+                      {
+                          "question_number":  22,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Is all personal/sensitive data encrypted at rest using AES-256 or equivalent? Specify the encryption algorithm and provide evidence.",
+                          "evidence_expected":  "Evidence of encryption at rest",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  32
+                      },
+                      {
+                          "question_number":  23,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Is all data encrypted in transit using TLS 1.2 or TLS 1.3? Provide certificates or screenshots.",
+                          "evidence_expected":  "Evidence of encryption in transit",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  33
+                      },
+                      {
+                          "question_number":  24,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Are encryption keys stored and managed using a Hardware Security Module (HSM) or Cloud KMS, with strict separation of duties?",
+                          "evidence_expected":  "Key management description / evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  34
+                      },
+                      {
+                          "question_number":  25,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Is field-level encryption applied to high-risk identifiers such as Aadhaar, PAN, phone number, email ID, and financial identifiers?",
+                          "evidence_expected":  "Evidence of field-level encryption",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  35
+                      },
+                      {
+                          "question_number":  26,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Does the application support data masking for PII as required under the DPDP Act 2023 and GDPR? Provide evidence.",
+                          "evidence_expected":  "Data masking evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  36
+                      },
+                      {
+                          "question_number":  27,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Is tokenization or irreversible anonymization used when personal data is used for analytics, reporting, or testing?",
+                          "evidence_expected":  "Brief description",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  37
+                      },
+                      {
+                          "question_number":  28,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Are production, analytics/reporting, and test environments logically segregated to prevent exposure of real personal data?",
+                          "evidence_expected":  "Evidence of environment segregation",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  38
+                      },
+                      {
+                          "question_number":  29,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Are backup copies of personal data encrypted using the same standards as production data?",
+                          "evidence_expected":  "Backup encryption evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  39
+                      },
+                      {
+                          "question_number":  30,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Is key rotation, revocation, and lifecycle management enforced for all encryption keys?",
+                          "evidence_expected":  "Key management policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  40
+                      },
+                      {
+                          "question_number":  31,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Are plaintext or weakly-encrypted PII fields (e.g., email, phone, ID numbers) explicitly prohibited in databases and logs?",
+                          "evidence_expected":  "Policy/technical control evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  41
+                      },
+                      {
+                          "question_number":  32,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "How will PrayogBharti\u0027s information be securely segregated from data belonging to the vendor\u0027s other customers?",
+                          "evidence_expected":  "Evidence of multi-tenant data segregation",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  42
+                      },
+                      {
+                          "question_number":  33,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Is a Data Loss Prevention (DLP) solution implemented at web and email gateways to prevent unauthorized transfer of sensitive/personal data?",
+                          "evidence_expected":  "DLP policy / configuration evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  43
+                      },
+                      {
+                          "question_number":  34,
+                          "section_order":  5,
+                          "section_title":  "Data Security \u0026 Encryption Controls",
+                          "question_text":  "Does the vendor maintain documented security baselines/hardening standards for infrastructure components (operating systems, routers, DNS servers, databases, etc.)?",
+                          "evidence_expected":  "Security baseline/hardening standard documents",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  44
+                      },
+                      {
+                          "question_number":  35,
+                          "section_order":  6,
+                          "section_title":  "Access Management \u0026 Authentication",
+                          "question_text":  "Does the application enforce Multi-Factor Authentication (MFA) for all users accessing personal/sensitive data?",
+                          "evidence_expected":  "MFA evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  46
+                      },
+                      {
+                          "question_number":  36,
+                          "section_order":  6,
+                          "section_title":  "Access Management \u0026 Authentication",
+                          "question_text":  "Are password policies and account lockout controls (minimum length, complexity, failed attempts, lockout duration) enforced? Provide evidence.",
+                          "evidence_expected":  "Password policy \u0026 evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  47
+                      },
+                      {
+                          "question_number":  37,
+                          "section_order":  6,
+                          "section_title":  "Access Management \u0026 Authentication",
+                          "question_text":  "Is Role-Based Access Control (RBAC) maintained for users accessing PrayogBharti data?",
+                          "evidence_expected":  "Access Control Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  48
+                      },
+                      {
+                          "question_number":  38,
+                          "section_order":  6,
+                          "section_title":  "Access Management \u0026 Authentication",
+                          "question_text":  "Are DPDP-restricted personal data fields accessible only to need-to-know roles based on least-privilege principles?",
+                          "evidence_expected":  "Access matrix / policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  49
+                      },
+                      {
+                          "question_number":  39,
+                          "section_order":  6,
+                          "section_title":  "Access Management \u0026 Authentication",
+                          "question_text":  "Is privileged user activity (admin, DBA, support, system operators) fully logged, monitored, and periodically reviewed?",
+                          "evidence_expected":  "Privileged access review report",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  50
+                      },
+                      {
+                          "question_number":  40,
+                          "section_order":  6,
+                          "section_title":  "Access Management \u0026 Authentication",
+                          "question_text":  "Is remote support or vendor access to production systems containing PII formally approved, time-bound, and logged?",
+                          "evidence_expected":  "Remote access approval process",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  51
+                      },
+                      {
+                          "question_number":  41,
+                          "section_order":  6,
+                          "section_title":  "Access Management \u0026 Authentication",
+                          "question_text":  "Is segregation of duties enforced between application admins, database admins, and support users?",
+                          "evidence_expected":  "Segregation of duties document",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  52
+                      },
+                      {
+                          "question_number":  42,
+                          "section_order":  6,
+                          "section_title":  "Access Management \u0026 Authentication",
+                          "question_text":  "What is the frequency of user access reviews, including reviews of privileged access?",
+                          "evidence_expected":  "Latest access review report",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  53
+                      },
+                      {
+                          "question_number":  43,
+                          "section_order":  6,
+                          "section_title":  "Access Management \u0026 Authentication",
+                          "question_text":  "Are access rights to applications/servers revoked immediately upon employee or contractor termination, or updated upon role change?",
+                          "evidence_expected":  "Access revocation process document",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  54
+                      },
+                      {
+                          "question_number":  44,
+                          "section_order":  6,
+                          "section_title":  "Access Management \u0026 Authentication",
+                          "question_text":  "Does the vendor support identity federation/SSO standards (e.g., SAML, OAuth/OIDC, WS-Federation) for authenticating and authorizing users?",
+                          "evidence_expected":  "SSO/identity federation configuration details",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  55
+                      },
+                      {
+                          "question_number":  45,
+                          "section_order":  7,
+                          "section_title":  "Physical \u0026 Environmental Security",
+                          "question_text":  "Describe the physical security mechanisms in place to prevent unauthorized access to office space and server rooms/data centers where PrayogBharti data is processed.",
+                          "evidence_expected":  "Physical Security Policy / description of controls",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  57
+                      },
+                      {
+                          "question_number":  46,
+                          "section_order":  7,
+                          "section_title":  "Physical \u0026 Environmental Security",
+                          "question_text":  "How are office spaces and data centers protected from environmental hazards such as fire, smoke, water, and power interruptions?",
+                          "evidence_expected":  "Physical Security Policy / description of controls",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  58
+                      },
+                      {
+                          "question_number":  47,
+                          "section_order":  7,
+                          "section_title":  "Physical \u0026 Environmental Security",
+                          "question_text":  "Is there a visitor management process to record and track individuals entering and exiting secure areas such as offices and data centers?",
+                          "evidence_expected":  "Visitor management logs / policy document",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  59
+                      },
+                      {
+                          "question_number":  48,
+                          "section_order":  8,
+                          "section_title":  "Network Security",
+                          "question_text":  "Does the vendor have a management-approved Network Security Policy?",
+                          "evidence_expected":  "Network Security Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  61
+                      },
+                      {
+                          "question_number":  49,
+                          "section_order":  8,
+                          "section_title":  "Network Security",
+                          "question_text":  "Is regular network vulnerability scanning performed? If yes, state the frequency.",
+                          "evidence_expected":  "Network scanning reports",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  62
+                      },
+                      {
+                          "question_number":  50,
+                          "section_order":  8,
+                          "section_title":  "Network Security",
+                          "question_text":  "How often are firewall rules and configurations reviewed and updated? Provide the firewall name and version.",
+                          "evidence_expected":  "Firewall policy \u0026 latest rule-review report",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  63
+                      },
+                      {
+                          "question_number":  51,
+                          "section_order":  8,
+                          "section_title":  "Network Security",
+                          "question_text":  "Are personnel required to use a VPN when accessing PrayogBharti information from remote locations?",
+                          "evidence_expected":  "Remote Access Policy / VPN details",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  64
+                      },
+                      {
+                          "question_number":  52,
+                          "section_order":  8,
+                          "section_title":  "Network Security",
+                          "question_text":  "Does the vendor maintain a documented Cloud Security Policy governing the secure configuration and management of cloud infrastructure?",
+                          "evidence_expected":  "Cloud Security Policy document",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  65
+                      },
+                      {
+                          "question_number":  53,
+                          "section_order":  8,
+                          "section_title":  "Network Security",
+                          "question_text":  "Does the vendor implement email anti-spoofing controls (e.g., SPF, DKIM, DMARC) to prevent phishing and business email compromise?",
+                          "evidence_expected":  "Email security configuration / DNS records (SPF, DKIM, DMARC)",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  66
+                      },
+                      {
+                          "question_number":  54,
+                          "section_order":  8,
+                          "section_title":  "Network Security",
+                          "question_text":  "Are security patches regularly reviewed and applied to network devices (routers, switches, firewalls)? Specify the frequency.",
+                          "evidence_expected":  "Network device patch management records",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  67
+                      },
+                      {
+                          "question_number":  55,
+                          "section_order":  9,
+                          "section_title":  "Intrusion Detection \u0026 Prevention Systems (IDS/IPS)",
+                          "question_text":  "Does the vendor have Intrusion Detection / Intrusion Prevention Systems (IDS/IPS) deployed to monitor and block unauthorized network intrusions on PrayogBharti-scoped systems?",
+                          "evidence_expected":  "IDS/IPS deployment architecture diagram / configuration screenshot",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  69
+                      },
+                      {
+                          "question_number":  56,
+                          "section_order":  9,
+                          "section_title":  "Intrusion Detection \u0026 Prevention Systems (IDS/IPS)",
+                          "question_text":  "Are IDS/IPS alerts monitored on a 24x7 basis (e.g., via SOC/SIEM), and is there a defined process for responding to detected intrusions?",
+                          "evidence_expected":  "SOC monitoring evidence / alert-to-response SOP",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  70
+                      },
+                      {
+                          "question_number":  57,
+                          "section_order":  9,
+                          "section_title":  "Intrusion Detection \u0026 Prevention Systems (IDS/IPS)",
+                          "question_text":  "How frequently are IDS/IPS signatures, rules, and threat intelligence feeds updated to address emerging threats?",
+                          "evidence_expected":  "Patch/signature update log or policy document",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  71
+                      },
+                      {
+                          "question_number":  58,
+                          "section_order":  10,
+                          "section_title":  "Logging, Monitoring \u0026 Backup",
+                          "question_text":  "Does the application capture audit logs (login, logout, source IP, invalid attempts, configuration changes)? Please share evidence.",
+                          "evidence_expected":  "Audit log evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  73
+                      },
+                      {
+                          "question_number":  59,
+                          "section_order":  10,
+                          "section_title":  "Logging, Monitoring \u0026 Backup",
+                          "question_text":  "Does the application maintain transactional logs? Please share evidence.",
+                          "evidence_expected":  "Transactional log evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  74
+                      },
+                      {
+                          "question_number":  60,
+                          "section_order":  10,
+                          "section_title":  "Logging, Monitoring \u0026 Backup",
+                          "question_text":  "Are passwords hashed in the database? Specify the hashing algorithm used and share evidence.",
+                          "evidence_expected":  "Hashing algorithm evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  75
+                      },
+                      {
+                          "question_number":  61,
+                          "section_order":  10,
+                          "section_title":  "Logging, Monitoring \u0026 Backup",
+                          "question_text":  "Are data access logs for PII retained for a legally defined period? Specify the retention period.",
+                          "evidence_expected":  "Log retention configuration",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  76
+                      },
+                      {
+                          "question_number":  62,
+                          "section_order":  10,
+                          "section_title":  "Logging, Monitoring \u0026 Backup",
+                          "question_text":  "Are logs tamper-proof and immutable (WORM / SIEM)?",
+                          "evidence_expected":  "SIEM/WORM configuration evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  77
+                      },
+                      {
+                          "question_number":  63,
+                          "section_order":  10,
+                          "section_title":  "Logging, Monitoring \u0026 Backup",
+                          "question_text":  "Are logs encrypted (e.g., AES-256) while in storage, and is access to logs restricted to authorized security, compliance, and legal personnel only?",
+                          "evidence_expected":  "Log encryption \u0026 access control evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  78
+                      },
+                      {
+                          "question_number":  64,
+                          "section_order":  10,
+                          "section_title":  "Logging, Monitoring \u0026 Backup",
+                          "question_text":  "Are logs automatically deleted or anonymized after retention expiry, with a legal-hold mechanism to suspend deletion during disputes or investigations?",
+                          "evidence_expected":  "Log deletion / legal hold process description",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  79
+                      },
+                      {
+                          "question_number":  65,
+                          "section_order":  10,
+                          "section_title":  "Logging, Monitoring \u0026 Backup",
+                          "question_text":  "Are debug, application, and support logs automatically sanitized to remove PII?",
+                          "evidence_expected":  "Log sanitization evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  80
+                      },
+                      {
+                          "question_number":  66,
+                          "section_order":  10,
+                          "section_title":  "Logging, Monitoring \u0026 Backup",
+                          "question_text":  "What is the backup policy for PrayogBharti data (frequency, storage location, and retention)? Please explain in detail.",
+                          "evidence_expected":  "Backup Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  81
+                      },
+                      {
+                          "question_number":  67,
+                          "section_order":  10,
+                          "section_title":  "Logging, Monitoring \u0026 Backup",
+                          "question_text":  "Is the backup data encrypted? Please provide evidence/configuration screenshot.",
+                          "evidence_expected":  "Screenshot of configuration",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  82
+                      },
+                      {
+                          "question_number":  68,
+                          "section_order":  11,
+                          "section_title":  "Business Continuity \u0026 Disaster Recovery",
+                          "question_text":  "Does the vendor have a Business Continuity / Disaster Recovery plan covering PrayogBharti-scoped services?",
+                          "evidence_expected":  "BCP / DR plan",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  84
+                      },
+                      {
+                          "question_number":  69,
+                          "section_order":  11,
+                          "section_title":  "Business Continuity \u0026 Disaster Recovery",
+                          "question_text":  "Have RTO and RPO been defined for PrayogBharti-scoped services? If yes, please specify.",
+                          "evidence_expected":  "Evidence of RTO and RPO",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  85
+                      },
+                      {
+                          "question_number":  70,
+                          "section_order":  11,
+                          "section_title":  "Business Continuity \u0026 Disaster Recovery",
+                          "question_text":  "Is the Business Continuity plan tested on a regular basis? If yes, describe the frequency and provide evidence of the latest drill.",
+                          "evidence_expected":  "Evidence of latest drill conducted",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  86
+                      },
+                      {
+                          "question_number":  71,
+                          "section_order":  11,
+                          "section_title":  "Business Continuity \u0026 Disaster Recovery",
+                          "question_text":  "Can data be exported easily and securely (e.g., CSV/XLSX) upon request, with encryption/cryptographic protection applied by default?",
+                          "evidence_expected":  "Data export process description",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  87
+                      },
+                      {
+                          "question_number":  72,
+                          "section_order":  12,
+                          "section_title":  "Incident Response",
+                          "question_text":  "Is there a formal security incident handling / Incident Management process?",
+                          "evidence_expected":  "Incident Response Plan",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  89
+                      },
+                      {
+                          "question_number":  73,
+                          "section_order":  12,
+                          "section_title":  "Incident Response",
+                          "question_text":  "Has the vendor experienced an information security breach in the last 12 months? If yes, how was the breach contained?",
+                          "evidence_expected":  "Summary of security incident handling",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  90
+                      },
+                      {
+                          "question_number":  74,
+                          "section_order":  12,
+                          "section_title":  "Incident Response",
+                          "question_text":  "Is there a defined process for employees to report suspected security incidents?",
+                          "evidence_expected":  "Confirmation from respondent",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  91
+                      },
+                      {
+                          "question_number":  75,
+                          "section_order":  12,
+                          "section_title":  "Incident Response",
+                          "question_text":  "In case a security incident/breach involves PrayogBharti data, how soon will the vendor report it to PrayogBharti? (Note: PrayogBharti expects notification within 24 hours of confirmation, consistent with the DPDP Act\u0027s breach-reporting requirements.)",
+                          "evidence_expected":  "SLA / breach notification clause \u0026 escalation contact",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  92
+                      },
+                      {
+                          "question_number":  76,
+                          "section_order":  12,
+                          "section_title":  "Incident Response",
+                          "question_text":  "How often does the vendor review its Incident Response Plan, and how is the Incident Response team trained on new/emerging threats?",
+                          "evidence_expected":  "Security incident/breach management policy \u0026 training evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  93
+                      },
+                      {
+                          "question_number":  77,
+                          "section_order":  13,
+                          "section_title":  "Application Security \u0026 Secure Development",
+                          "question_text":  "Is the application built following Secure SDLC principles, with security integrated across all development phases? Please explain.",
+                          "evidence_expected":  "SDLC/Security policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  95
+                      },
+                      {
+                          "question_number":  78,
+                          "section_order":  13,
+                          "section_title":  "Application Security \u0026 Secure Development",
+                          "question_text":  "Is the application designed with \u0027Privacy by Design\u0027 and \u0027Security by Design\u0027 principles? Please explain.",
+                          "evidence_expected":  "Design documentation / confirmation",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  96
+                      },
+                      {
+                          "question_number":  79,
+                          "section_order":  13,
+                          "section_title":  "Application Security \u0026 Secure Development",
+                          "question_text":  "Is the application tested against the OWASP Top 10 vulnerabilities? Please share the latest report.",
+                          "evidence_expected":  "OWASP Top 10 test report",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  97
+                      },
+                      {
+                          "question_number":  80,
+                          "section_order":  13,
+                          "section_title":  "Application Security \u0026 Secure Development",
+                          "question_text":  "Is the application/API subjected to periodic penetration testing? Specify the frequency and share the latest VAPT/pentest report (web, mobile, and API, as applicable).",
+                          "evidence_expected":  "Pentest / VAPT report",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  98
+                      },
+                      {
+                          "question_number":  81,
+                          "section_order":  13,
+                          "section_title":  "Application Security \u0026 Secure Development",
+                          "question_text":  "Does the vendor have a formal Software Patch Management process? How frequently are updates and security patches applied?",
+                          "evidence_expected":  "Patch Management Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  99
+                      },
+                      {
+                          "question_number":  82,
+                          "section_order":  13,
+                          "section_title":  "Application Security \u0026 Secure Development",
+                          "question_text":  "Can the vendor provide a detailed Service Level Agreement (SLA) outlining security commitments and performance guarantees?",
+                          "evidence_expected":  "Valid legal contract covering SLA",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  100
+                      },
+                      {
+                          "question_number":  83,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "Does the vendor have a written Data Security / Data Privacy Policy?",
+                          "evidence_expected":  "Data Protection Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  102
+                      },
+                      {
+                          "question_number":  84,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "Who from the vendor\u0027s organization will have access to PrayogBharti\u0027s data? (List teams/roles.)",
+                          "evidence_expected":  "List of teams having access",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  103
+                      },
+                      {
+                          "question_number":  85,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "How long is PrayogBharti\u0027s data retained, and what is the retention period for each category of personal data?",
+                          "evidence_expected":  "Data Retention Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  104
+                      },
+                      {
+                          "question_number":  86,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "Is data automatically deleted after purpose completion, and can data principals request early deletion (Right to Erasure)?",
+                          "evidence_expected":  "Confirmation / process description",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  105
+                      },
+                      {
+                          "question_number":  87,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "Is personal data also deleted from backups after retention expiry, and is a data destruction certificate generated?",
+                          "evidence_expected":  "Data destruction certificate / process description",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  106
+                      },
+                      {
+                          "question_number":  88,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "What data will PrayogBharti be sharing with the vendor? (List categories.)",
+                          "evidence_expected":  "List of data shared by TravelPlus",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  107
+                      },
+                      {
+                          "question_number":  89,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "Are cross-border data transfers permitted? If yes, describe the requirements/safeguards for transferring data outside India.",
+                          "evidence_expected":  "Confirmation from respondent",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  108
+                      },
+                      {
+                          "question_number":  90,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "Does the vendor ensure that only the minimum personal information necessary to fulfil the business purpose is collected (data minimization)?",
+                          "evidence_expected":  "Confirmation from respondent",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  109
+                      },
+                      {
+                          "question_number":  91,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "How is data managed and returned or destroyed upon termination of services?",
+                          "evidence_expected":  "Data management policy \u0026 legal contract terms",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  110
+                      },
+                      {
+                          "question_number":  92,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "When a data principal requests deletion of their data, does the vendor provide a mechanism for PrayogBharti to trigger and confirm execution of that deletion?",
+                          "evidence_expected":  "Brief description of the process to be followed",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  111
+                      },
+                      {
+                          "question_number":  93,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "Is consent (where applicable) captured before data collection, without pre-ticked boxes, and is it purpose-specific and revocable?",
+                          "evidence_expected":  "Consent capture evidence",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  112
+                      },
+                      {
+                          "question_number":  94,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "Does the vendor provide a DPDP-specific Privacy Notice to end users, and is there a Consent Management Policy aligned with DPDP?",
+                          "evidence_expected":  "Privacy Notice / Consent Management Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  113
+                      },
+                      {
+                          "question_number":  95,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "Is there a documented Data Principal Rights handling procedure and a Breach Notification Policy (including applicable regulatory timelines)?",
+                          "evidence_expected":  "Policy documents",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  114
+                      },
+                      {
+                          "question_number":  96,
+                          "section_order":  14,
+                          "section_title":  "Data Privacy \u0026 DPDP Compliance",
+                          "question_text":  "Does the vendor maintain a documented process for handling Data Subject/Principal Access Requests (DSAR), allowing individuals to request access to their own personal data? Can evidence of a fulfilled request be provided?",
+                          "evidence_expected":  "DSAR process document / sample audit trail",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  115
+                      },
+                      {
+                          "question_number":  97,
+                          "section_order":  15,
+                          "section_title":  "Human Resource Security",
+                          "question_text":  "Are background checks performed for all employees accessing or handling PrayogBharti data?",
+                          "evidence_expected":  "HR policy / confirmation from respondent",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  117
+                      },
+                      {
+                          "question_number":  98,
+                          "section_order":  15,
+                          "section_title":  "Human Resource Security",
+                          "question_text":  "Are resources deployed on PrayogBharti-related work provided periodic information security awareness training? Specify the frequency.",
+                          "evidence_expected":  "Frequency of training",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  118
+                      },
+                      {
+                          "question_number":  99,
+                          "section_order":  15,
+                          "section_title":  "Human Resource Security",
+                          "question_text":  "Do resources deployed on PrayogBharti-related work sign a Non-Disclosure Agreement (NDA) with the vendor?",
+                          "evidence_expected":  "Sample NDA signed by employee",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  119
+                      },
+                      {
+                          "question_number":  100,
+                          "section_order":  15,
+                          "section_title":  "Human Resource Security",
+                          "question_text":  "Does the vendor document and enforce a Code of Conduct covering ethical behaviour, confidentiality, and acceptable use of company resources?",
+                          "evidence_expected":  "Code of Conduct policy document",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  120
+                      },
+                      {
+                          "question_number":  101,
+                          "section_order":  16,
+                          "section_title":  "Change Management",
+                          "question_text":  "Does the vendor have a formal change management process for changes made to systems supporting PrayogBharti?",
+                          "evidence_expected":  "Change Management Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  122
+                      },
+                      {
+                          "question_number":  102,
+                          "section_order":  16,
+                          "section_title":  "Change Management",
+                          "question_text":  "Are changes tested before implementation? If so, describe the process, including rollback procedures for failed changes.",
+                          "evidence_expected":  "Change Management Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  123
+                      },
+                      {
+                          "question_number":  103,
+                          "section_order":  17,
+                          "section_title":  "Endpoint \u0026 Mobile Security",
+                          "question_text":  "Is antivirus/endpoint protection software installed on all PrayogBharti in-scope servers, laptops, and desktops?",
+                          "evidence_expected":  "Evidence of antivirus/EDR installation",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  125
+                      },
+                      {
+                          "question_number":  104,
+                          "section_order":  17,
+                          "section_title":  "Endpoint \u0026 Mobile Security",
+                          "question_text":  "Are USB/removable media ports restricted or controlled on PrayogBharti-scoped laptops/desktops?",
+                          "evidence_expected":  "Evidence showing USB port control",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  126
+                      },
+                      {
+                          "question_number":  105,
+                          "section_order":  18,
+                          "section_title":  "Third-Party / Sub-Processor Management",
+                          "question_text":  "Has the vendor engaged subcontractors/sub-processors to support the services provided to PrayogBharti? Please list them.",
+                          "evidence_expected":  "List of all subcontractors \u0026 Third-Party Risk Management Policy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  128
+                      },
+                      {
+                          "question_number":  106,
+                          "section_order":  18,
+                          "section_title":  "Third-Party / Sub-Processor Management",
+                          "question_text":  "Is application/personal data shared with any third parties or sub-processors? Please specify their names and business purposes.",
+                          "evidence_expected":  "List of third parties/sub-processors and purposes",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  129
+                      },
+                      {
+                          "question_number":  107,
+                          "section_order":  18,
+                          "section_title":  "Third-Party / Sub-Processor Management",
+                          "question_text":  "Is there a formal Data Processing Agreement (DPA) / contract in place with all third parties and sub-processors handling PrayogBharti data? Please attach the document.",
+                          "evidence_expected":  "DPA / contract copy",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  130
+                      },
+                      {
+                          "question_number":  108,
+                          "section_order":  18,
+                          "section_title":  "Third-Party / Sub-Processor Management",
+                          "question_text":  "Does the vendor permit PrayogBharti to audit its application, infrastructure, and security/privacy practices? Please confirm.",
+                          "evidence_expected":  "Confirmation from respondent",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  131
+                      },
+                      {
+                          "question_number":  109,
+                          "section_order":  18,
+                          "section_title":  "Third-Party / Sub-Processor Management",
+                          "question_text":  "Are the vendor\u0027s sub-processors DPDP-compliant Data Processors, and do the contracts with them include DPDP clauses (breach, deletion, audit, return of data)?",
+                          "evidence_expected":  "Contract clauses / confirmation",
+                          "status_options":  [
+                                                 "Yes",
+                                                 "No",
+                                                 "Partial",
+                                                 "Not Applicable"
+                                             ],
+                          "risk_rating_options":  [
+                                                      "High",
+                                                      "Medium",
+                                                      "Low",
+                                                      "No Risk"
+                                                  ],
+                          "is_required":  true,
+                          "excel_row":  132
+                      }
+                  ]
+}

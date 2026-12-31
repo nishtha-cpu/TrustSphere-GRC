@@ -25,6 +25,7 @@ qa/test-results/
 qa/results/
 playwright-report/
 test-results/
+backend/storage/
 
 # Logs and System Files
 *.log
