@@ -205,7 +205,9 @@ export default function ConsentDetailsPage({ consentId, onNavigate, onBack }) {
                     <div className="detail-item">
                       <span className="detail-label">Subject Type</span>
                       <span className="detail-value">
-                        {consent.data_subject_type === 'APPLICATION_USER' ? 'Application User' : 'External Data Principal'}
+                        {(consent.data_subject_type === 'APPLICATION_USER' || Boolean(consent.user_id))
+                          ? `Application User${consent.user_id ? ` (ID #${consent.user_id})` : ''}`
+                          : 'External Data Principal'}
                       </span>
                     </div>
                     {consent.user_id && (

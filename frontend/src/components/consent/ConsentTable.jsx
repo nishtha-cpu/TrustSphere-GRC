@@ -85,7 +85,7 @@ export default function ConsentTable({
                   {consent.data_subject_identifier}
                 </div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                  {consent.data_subject_type === 'APPLICATION_USER'
+                  {(consent.data_subject_type === 'APPLICATION_USER' || Boolean(consent.user_id))
                     ? `App User (ID #${consent.user_id || 'N/A'})`
                     : 'External Subject'}
                 </div>

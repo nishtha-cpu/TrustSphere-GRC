@@ -256,7 +256,9 @@ async function checkAndMarkExpiredConsents(tenantId) {
 async function getConsentById(tenantId, consentId) {
   await checkAndMarkExpiredConsents(tenantId);
   const [rows] = await pool.query(
-    `SELECT c.id, c.tenant_id, c.purpose_id, c.user_id, c.data_subject_identifier, c.status, c.status AS consent_status,
+    `SELECT c.id, c.tenant_id, c.purpose_id, c.user_id,
+            CASE WHEN c.user_id IS NOT NULL THEN 'APPLICATION_USER' ELSE 'EXTERNAL_DATA_SUBJECT' END AS data_subject_type,
+            c.data_subject_identifier, c.status, c.status AS consent_status,
             c.consent_version, c.source, c.ip_address, c.user_agent, c.collected_at,
             c.withdrawn_at, c.expires_at, c.metadata, c.created_at, c.updated_at,
             p.name AS purpose_name, p.purpose_code, p.legal_basis
@@ -274,7 +276,9 @@ async function getConsentById(tenantId, consentId) {
 async function getConsents(tenantId, filters = {}) {
   await checkAndMarkExpiredConsents(tenantId);
   let query = `
-    SELECT c.id, c.tenant_id, c.purpose_id, c.user_id, c.data_subject_identifier, c.status, c.status AS consent_status,
+    SELECT c.id, c.tenant_id, c.purpose_id, c.user_id,
+            CASE WHEN c.user_id IS NOT NULL THEN 'APPLICATION_USER' ELSE 'EXTERNAL_DATA_SUBJECT' END AS data_subject_type,
+            c.data_subject_identifier, c.status, c.status AS consent_status,
             c.consent_version, c.source, c.collected_at, c.withdrawn_at, c.expires_at,
             p.name AS purpose_name, p.purpose_code
      FROM consent_records c

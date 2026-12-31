@@ -13,11 +13,16 @@ test.describe('E2E 02: Dashboard & Full Module Navigation', () => {
     await cleanupQaFixtures(fx);
   });
 
-  test('navigates across all 13 header views without uncaught runtime errors', async ({ page }) => {
+  test('navigates across all 13 header views without uncaught runtime errors and shows No data on empty tenant KPIs (BUG-UAT-02)', async ({ page }) => {
     const pageErrors = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
     await loginViaUI(page, fx.usersA.sysAdmin.email, fx.password, fx.tenantAId);
+
+    // BUG-UAT-02: Fresh empty tenant must show explicit "No data available" instead of fabricated 85%/90%/80 defaults
+    await expect(page.getByTestId('kpi-privacy-score')).toContainText('No data');
+    await expect(page.getByTestId('kpi-dpdp-score')).toContainText('No data');
+    await expect(page.getByTestId('kpi-vendor-score')).toContainText('No data');
 
     const navChecks = [
       { label: 'Dashboard', expectedHeading: 'Executive Privacy & Compliance Dashboard' },
@@ -41,5 +46,21 @@ test.describe('E2E 02: Dashboard & Full Module Navigation', () => {
     }
 
     expect(pageErrors).toEqual([]);
+  });
+
+  test('standard USER lands on Preference Center, sees only Preference Center & TPRM nav items, and triggers zero 403 dashboard requests (BUG-UAT-01)', async ({ page }) => {
+    const forbiddenResponses = [];
+    page.on('response', (res) => {
+      if (res.status() === 403) forbiddenResponses.push(res.url());
+    });
+
+    await loginViaUI(page, fx.usersA.standardUser.email, fx.password, fx.tenantAId);
+
+    await expect(page.locator('h1.page-title')).toContainText('Privacy Preference Center');
+    const navTexts = (await page.locator('aside nav button').allInnerTexts()).map((t) =>
+      t.replace(/\s+/g, ' ').trim()
+    );
+    expect(navTexts).toEqual(['Preference Center', 'TPRM']);
+    expect(forbiddenResponses).toEqual([]);
   });
 });

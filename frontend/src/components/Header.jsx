@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { extractRoleCodes } from '../utils/roleUtils';
+import { extractRoleCodes, canAccessView } from '../utils/roleUtils';
 import { getNotifications, markAllNotificationsRead, markNotificationRead } from '../services/complianceService';
 
 const NAV_GROUPS = [
@@ -274,28 +274,32 @@ export default function Header({ activeTab = 'dashboard', onNavigate }) {
         </div>
 
         <nav className="sidebar-nav" aria-label="Module Navigation">
-          {NAV_GROUPS.map((group) => (
-            <div key={group.title} className="sidebar-group">
-              <div className="sidebar-group-title">{group.title}</div>
-              {group.items.map((item) => {
-                const isActive =
-                  activeTab === item.id ||
-                  (item.matchTabs && item.matchTabs.includes(activeTab));
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`nav-link ${isActive ? 'active' : ''}`}
-                    onClick={() => handleNavClick(item.id)}
-                    aria-current={isActive ? 'page' : undefined}
-                  >
-                    <NavIcon name={item.icon} />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          ))}
+          {NAV_GROUPS.map((group) => {
+            const visibleItems = group.items.filter((item) => canAccessView(user, item.id));
+            if (visibleItems.length === 0) return null;
+            return (
+              <div key={group.title} className="sidebar-group">
+                <div className="sidebar-group-title">{group.title}</div>
+                {visibleItems.map((item) => {
+                  const isActive =
+                    activeTab === item.id ||
+                    (item.matchTabs && item.matchTabs.includes(activeTab));
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`nav-link ${isActive ? 'active' : ''}`}
+                      onClick={() => handleNavClick(item.id)}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      <NavIcon name={item.icon} />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            );
+          })}
         </nav>
 
         <div className="sidebar-footer">

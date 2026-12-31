@@ -27,8 +27,8 @@ export default function PreferenceCenterPage({ onNavigate }) {
         getMyPreferences(),
         getMyConsentHistory()
       ]);
-      setPreferences(prefData);
-      setHistory(histData);
+      setPreferences(Array.isArray(prefData) ? prefData : []);
+      setHistory(Array.isArray(histData) ? histData : []);
     } catch (err) {
       console.error('Failed to load preference center data:', err);
       setError(err.message || 'Failed to load privacy preferences');

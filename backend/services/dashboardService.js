@@ -95,22 +95,52 @@ async function getComplianceDashboard(tenantId) {
   );
   const evStats = evRows[0] || {};
 
-  // Calculate Real Dynamic Scores
-  const privacyScore = Math.min(100, Math.max(0, Math.round(
-    85 - (Number(inc.active_incidents || 0) * 10) - (Number(dp.high_risk_dpias || 0) * 5) + (Number(c.active_consents || 0) > 0 ? 5 : 0)
-  )));
+  // Calculate Real Dynamic Scores (return null instead of fabricated defaults when no underlying records exist)
+  const hasPrivacyRecords =
+    Number(c.total_consents || 0) +
+      Number(dp.total_dpias || 0) +
+      Number(inc.total_incidents || 0) +
+      Number(ctrl.total_controls || 0) +
+      Number(pStats.total_policies || 0) +
+      Number(ropaRows[0]?.count || 0) +
+      Number(assetRows[0]?.count || 0) >
+    0;
 
-  const dpdpScore = Math.min(100, Math.max(0, Math.round(
-    90 - (Number(d.pending_dsrs || 0) * 4) - (Number(inc.active_incidents || 0) * 8)
-  )));
+  const hasDpdpRecords =
+    Number(c.total_consents || 0) +
+      Number(d.total_dsrs || 0) +
+      Number(pStats.total_policies || 0) +
+      Number(ctrl.total_controls || 0) +
+      Number(inc.total_incidents || 0) >
+    0;
 
-  const vendorScore = Math.round(Number(v.avg_vendor_score || 80));
+  const hasEvaluatedVendors =
+    Number(v.total_vendors || 0) > 0 &&
+    v.avg_vendor_score !== null &&
+    v.avg_vendor_score !== undefined;
+
+  const privacyScore = hasPrivacyRecords
+    ? Math.min(100, Math.max(0, Math.round(
+        85 - (Number(inc.active_incidents || 0) * 10) - (Number(dp.high_risk_dpias || 0) * 5) + (Number(c.active_consents || 0) > 0 ? 5 : 0)
+      )))
+    : null;
+
+  const dpdpScore = hasDpdpRecords
+    ? Math.min(100, Math.max(0, Math.round(
+        90 - (Number(d.pending_dsrs || 0) * 4) - (Number(inc.active_incidents || 0) * 8)
+      )))
+    : null;
+
+  const vendorScore = hasEvaluatedVendors ? Math.round(Number(v.avg_vendor_score)) : null;
 
   return {
     kpi: {
       privacy_compliance_score: privacyScore,
       dpdp_compliance_score: dpdpScore,
       vendor_risk_score: vendorScore,
+      has_privacy_data: hasPrivacyRecords,
+      has_dpdp_data: hasDpdpRecords,
+      has_vendor_data: hasEvaluatedVendors,
       open_assessments: Number(dp.open_dpias || 0),
       pending_dsrs: Number(d.pending_dsrs || 0),
       active_incidents: Number(inc.active_incidents || 0),
