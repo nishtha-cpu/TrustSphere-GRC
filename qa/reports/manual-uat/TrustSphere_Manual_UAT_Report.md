@@ -1,28 +1,25 @@
 # TrustSphere-GRC — Complete Manual UAT Execution Report
 
 - **Project Path:** `C:\Users\CloudWire\Desktop\TrustSphere-GRC`
-- **Git Branch Verified:** `qa/integration-pre-deployment` (`7f655fa`)
+- **Git Branch Verified:** `qa/integration-pre-deployment` (Post-remediation merge of `fix/post-manual-uat-defects` `6b90208`)
 - **Frontend Tested:** `http://localhost:5173/` (Vite React app on port `5173`)
 - **Backend Tested:** `http://127.0.0.1:5000/` (Express + MySQL 8 on port `5000`)
 - **Browser Engine:** Google Chrome via DevTools/Playwright interactive session
 - **Execution Date:** 2026-12-31
-- **Test Data Policy:** Isolated QA tenants (`Tenant A #673`, `Tenant B #674`, `Suspended Tenant #675`) provisioned cleanly and torn down post-UAT; **zero** production systems modified and **zero** existing Tenant 1 business records altered.
+- **Test Data Policy:** Isolated QA tenants (`Tenant A #673`, `Tenant B #674`, `Suspended Tenant #675`, and post-fix `Tenant #718`) provisioned cleanly and torn down post-UAT; **zero** production systems modified and **zero** existing Tenant 1 business records altered.
 
 ---
 
 ## 1. Executive Summary
 
-| Metric | Value |
-|---|---|
-| **Total UAT Scenarios Executed** | **38** |
-| **Passed** | **37** |
-| **Failed** | **1** (`UAT-02.02` — Standard `USER` dashboard landing `403` / unfiltered sidebar links) |
-| **Blocked** | **0** |
-| **Critical Bugs** | **0** |
-| **High Bugs** | **0** |
-| **Medium Bugs** | **2** (`BUG-UAT-01`, `BUG-UAT-02`) |
-| **Low Bugs** | **1** (`BUG-UAT-03`) |
-| **Final UAT Decision** | **UAT ACCEPTED WITH MINOR ISSUES** |
+| Metric | Initial UAT (`7f655fa`) | Post-Remediation Re-Verification (`fix/post-manual-uat-defects`) |
+|---|---|---|
+| **Total UAT Scenarios Executed** | **38** | **38** |
+| **Passed** | **37** | **38** |
+| **Failed** | **1** (`UAT-02.02`) | **0** |
+| **Blocked** | **0** | **0** |
+| **Open Bugs (Critical / High / Medium / Low)** | `0 / 0 / 2 / 1` | **`0 / 0 / 0 / 0`** (`BUG-UAT-01`, `BUG-UAT-02`, `BUG-UAT-03` closed) |
+| **Final UAT Decision** | `UAT ACCEPTED WITH MINOR ISSUES` | **`UAT ACCEPTED`** |
 
 ---
 
@@ -35,7 +32,7 @@
 | `POLICY_MGR` | PASS (0 `403`/console errors) | Consent Purpose Create & Edit, Policy governance workflows | **Archive Purpose** hidden in UI & blocked (`403`) on backend |
 | `RISK_MANAGER` | PASS (0 `403`/console errors) | Risk Register, Dashboard, Compliance controls, TPRM evaluation | Purpose Archive restricted |
 | `AUDITOR` | PASS (0 `403`/console errors) | Read-only views across Consent Purposes, Policies, and TPRM V2.0 assessments (`200`) | Cannot see Create/Edit/Archive on Purposes, Policy mutate controls, or evaluate/finalize TPRM V2.0 (`403` enforced) |
-| `USER` (Standard / Vendor / Data Principal) | PASS login; **FAIL default route UX (`BUG-UAT-01`)** | Self-service Privacy Preference Center (grant/withdraw/save/history), assigned TPRM V2.0 Vendor Portal (109Q draft/upload/submit) | Blocked (`403`) from `/api/dashboard/compliance-overview` and `/api/tprm/assessments/:id/evaluate`; evaluator Risk Rating/Conclusion controls hidden from DOM |
+| `USER` (Standard / Vendor / Data Principal) | **PASS** (Post-fix `6b90208`) | Lands cleanly on Privacy Preference Center; sidebar shows only `Preference Center` and `TPRM`; TPRM V2.0 Vendor Portal (109Q draft/upload/submit) | Blocked (`403`) from `/api/dashboard/compliance-overview` and `/api/tprm/assessments/:id/evaluate`; evaluator Risk Rating/Conclusion controls hidden from DOM |
 
 ---
 
@@ -126,33 +123,31 @@
 
 ---
 
-## 4. Defect Register (Recorded During Manual UAT — Not Modified During UAT)
+## 4. Defect Register & Post-Remediation Closure (`fix/post-manual-uat-defects` `6b90208`)
 
-| Bug ID | Severity | Module | Summary | Root Cause / Technical Evidence | Impact |
+| Bug ID | Severity | Status | Module | Summary & Resolution | Verification Evidence |
 |---|---|---|---|---|---|
-| **`BUG-UAT-01`** | **Medium** | Dashboard / Navigation (`App.jsx`, `Header.jsx`) | Standard `USER` lands on Executive Dashboard (`403` + red error banner + 4 console errors) and sees all 14 navigation links in sidebar | `App.jsx` defaults initial route to `'dashboard'` for all roles, triggering `GET /api/dashboard/compliance-overview` (`403` for `USER`). `Header.jsx` renders static `NAV_GROUPS` without role filtering | Poor UX & noisy console/network `403`s for vendor respondents and data principals (no security leak since backend returns `403`) |
-| **`BUG-UAT-02`** | **Medium** | Executive Dashboard (`backend/services/dashboardService.js`) | Empty new tenant displays `Privacy Compliance Score: 85%`, `DPDP Compliance Readiness: 90%`, `Vendor Risk Rating: 80/100` instead of `0%` / `"N/A"` | `dashboardService.js` initializes base score constants (`85`, `90`, `80`) before subtracting incidents/DPIA/vendor adjustments when row counts equal `0` | Misleading executive readiness numbers for newly onboarded or unpopulated tenants (scores do recalculate dynamically once records exist) |
-| **`BUG-UAT-03`** | **Low** | TPRM Workspace (`TPRMQuestionnaireWorkspace.jsx`) & Consent UI | (a) Long auto-generated vendor emails slightly clip horizontally inside metadata grid cells at `1366x768` & `768x1024`; (b) Consent created with `APPLICATION_USER` displayed `"External Subject"` in `ConsentTable` row text during `UAT-04.01` | (a) Missing `overflow-wrap: anywhere` on TPRM metadata grid cells; (b) `ConsentForm` / backend payload mapping on `APPLICATION_USER` selection worth inspecting in a follow-up fix branch | Minor cosmetic clipping on intermediate breakpoints; Preference Center still matched email accurately |
+| **`BUG-UAT-01`** | **Medium** | **CLOSED** | Dashboard / Navigation (`roleUtils.js`, `App.jsx`, `Header.jsx`) | Implemented `GOVERNANCE_NAV_ROLES`, `canAccessView`, and `getDefaultViewForUser` so standard `USER` lands on `Preference Center`, sees only `Preference Center` & `TPRM`, and triggers `0` `403` dashboard requests (backend `403` preserved) | Before: [phase2-dashboard-user-403.png](screenshots/phase2-dashboard-user-403.png) / After: [after-bug-uat-01-user-landing.png](screenshots/after-bug-uat-01-user-landing.png) |
+| **`BUG-UAT-02`** | **Medium** | **CLOSED** | Executive Dashboard (`dashboardService.js`, `ComplianceDashboardPage.jsx`) | Replaced empty-tenant fallback defaults (`85%`, `90%`, `80 / 100`) with `null` + `has_*_data` flags and explicit `"No data available"` KPI state while preserving real dynamic calculations for populated tenants | Before: [phase2-dashboard-empty-tenant-kpi.png](screenshots/phase2-dashboard-empty-tenant-kpi.png) / After: [after-bug-uat-02-empty-tenant-no-data.png](screenshots/after-bug-uat-02-empty-tenant-no-data.png) |
+| **`BUG-UAT-03`** | **Low** | **CLOSED** | TPRM Workspace (`App.css`, `TPRMQuestionnaireWorkspace.jsx`) & Consent (`consentService.js`, `ConsentTable.jsx`, `ConsentDetailsPage.jsx`) | Added `.tprm-meta-grid`/`.tprm-meta-item` wrapping (`anyClip: false`, `rectsOverlap: false` across Desktop/Laptop/Tablet/Mobile); projected derived `data_subject_type` so `APPLICATION_USER` consents display `App User (ID #<id>)` | [after-bug-uat-03a-tprm-wrap-tablet.png](screenshots/after-bug-uat-03a-tprm-wrap-tablet.png), [after-bug-uat-03b-consent-app-user-table.png](screenshots/after-bug-uat-03b-consent-app-user-table.png) |
 
 ---
 
 ## 5. Browser Console, Network & Persistence Findings
 
-- **Uncaught Runtime / Page Errors (`pageerror`):** **`0`** across all 38 UAT scenarios and all 14 modules (confirming `BUG-011` `AuthContext` HMR singleton fix resolved dev-mode instability cleanly).
-- **Network Errors:** Only expected negative-test security validations (`401` invalid login/unauthenticated check, `400` malformed/invalid upload checks, `403` cross-role checks) PLUS the 2 unintended `403` calls from `BUG-UAT-01` when `USER` landed on Dashboard. Zero `500` server errors occurred during the entire manual UAT.
+- **Uncaught Runtime / Page Errors (`pageerror`):** **`0`** across all 38 UAT scenarios and post-remediation checks across all 14 modules (confirming `BUG-011` `AuthContext` HMR singleton stability).
+- **Network Errors:** Post-remediation, only expected negative-test security validations (`401` invalid login/unauthenticated check, `400` malformed/invalid upload checks, `403` cross-role checks) occur. Unintended `USER` dashboard `403` calls are eliminated (`0` errors on login). Zero `500` server errors occurred.
 - **Data Persistence:** Confirmed via hard browser reloads (`page.reload()`) across Sessions, Processing Purposes, Consent & Preference Center, Compliance Controls/Evidence/Tasks, Policy Versions/Workflow/Documents, PrayogBharti TPRM V2.0 (109Q drafts, evidence, evaluator ratings & final outcome), Risk Register, Audits, Cookies, and RoPA.
 
 ---
 
 ## 6. Production-Readiness Observations & Final Recommendation
 
-1. **Before Staging Promotion / Pre-Production:**
-   - Fix `BUG-UAT-01` (route `USER`/vendor respondents to `Preference Center` or `TPRM` on login, and hide/disable unauthorized sidebar links per role while keeping backend RBAC authoritative) on a dedicated branch.
-   - Address `BUG-UAT-02` so empty tenants show `"Not Assessed"` / `0%` instead of `85%`/`90%`/`80` baseline scores.
-   - Replace local disk file storage (`backend/storage/`) with durable encrypted object storage (S3/Azure Blob/GCS) + malware scanning before production rollout.
+1. **Before Production Rollout (Staging / Infra Prerequisites):**
+   - Replace local disk file storage (`backend/storage/`) with durable encrypted object storage (S3/Azure Blob/GCS) + malware scanning.
    - Confirm automated TPRM V2.0 scoring rules (if desired later) with stakeholders, as PrayogBharti V2.0 currently relies strictly on manual evaluator ratings/conclusions.
    - Execute infrastructure verification in staging (HTTPS/TLS, managed KMS/secrets vault, automated DB backup/restore drills, outbound notification email service, and load/stress testing).
 
-### Final UAT Verdict: **UAT ACCEPTED WITH MINOR ISSUES**
+### Final UAT Verdict: **UAT ACCEPTED** (`READY FOR STAGING`)
 
-All business-critical GRC, Privacy/DPDP, Policy Lifecycle Governance, Automated Compliance & Evidence Vault, and Official 109-question PrayogBharti TPRM V2.0 workflows executed cleanly end-to-end against live Chrome, backend APIs, and MySQL with zero blockers or critical/high defects.
+All 38 UAT scenarios and all 3 post-UAT defect fixes (`BUG-UAT-01`, `BUG-UAT-02`, `BUG-UAT-03`) are verified passing end-to-end against live Chrome, Express APIs, and MySQL on `qa/integration-pre-deployment`, with zero open application blockers.
