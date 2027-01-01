@@ -39,3 +39,57 @@ export function hasAnyRole(userOrRoles, allowedRoles = []) {
     return false;
   });
 }
+
+export const GOVERNANCE_NAV_ROLES = [
+  'SYSTEM_ADMIN',
+  'TENANT_ADMIN',
+  'RISK_MANAGER',
+  'AUDITOR',
+  'POLICY_MGR',
+  'SEC_OFFICER',
+];
+
+const VIEW_ROLE_POLICY = {
+  preferences: null, // Accessible to all authenticated users (Data Principals & staff)
+  tprm: null, // Internal GRC roles see management portal; Vendor Respondents see assigned questionnaires
+  dashboard: GOVERNANCE_NAV_ROLES,
+  register: GOVERNANCE_NAV_ROLES,
+  matrix: GOVERNANCE_NAV_ROLES,
+  audits: GOVERNANCE_NAV_ROLES,
+  'audit-details': GOVERNANCE_NAV_ROLES,
+  policies: GOVERNANCE_NAV_ROLES,
+  'policy-details': GOVERNANCE_NAV_ROLES,
+  compliance: GOVERNANCE_NAV_ROLES,
+  consent: GOVERNANCE_NAV_ROLES,
+  'consent-details': GOVERNANCE_NAV_ROLES,
+  dsr: GOVERNANCE_NAV_ROLES,
+  dprm: GOVERNANCE_NAV_ROLES,
+  dpia: GOVERNANCE_NAV_ROLES,
+  cookie: GOVERNANCE_NAV_ROLES,
+  ropa: GOVERNANCE_NAV_ROLES,
+  datainventory: GOVERNANCE_NAV_ROLES,
+  incident: GOVERNANCE_NAV_ROLES,
+};
+
+/**
+ * Determine whether the current user is permitted to navigate to a frontend view.
+ * Backend RBAC middleware remains the authoritative enforcement boundary.
+ */
+export function canAccessView(user, viewId) {
+  if (!user) return false;
+  const requiredRoles = Object.prototype.hasOwnProperty.call(VIEW_ROLE_POLICY, viewId)
+    ? VIEW_ROLE_POLICY[viewId]
+    : GOVERNANCE_NAV_ROLES;
+  if (!requiredRoles || requiredRoles.length === 0) return true;
+  return hasAnyRole(user, requiredRoles);
+}
+
+/**
+ * Determine the safe initial landing view for an authenticated user based on role.
+ */
+export function getDefaultViewForUser(user) {
+  if (hasAnyRole(user, GOVERNANCE_NAV_ROLES)) {
+    return 'dashboard';
+  }
+  return 'preferences';
+}

@@ -46,11 +46,17 @@ export default function ComplianceDashboardPage({ onNavigate }) {
           <div>
             {/* Top Score KPI Cards (Blue, Green, Purple, Rose) */}
             <div className="kpi-grid">
-              <div className="kpi-card kpi-card-blue">
+              <div className="kpi-card kpi-card-blue" data-testid="kpi-privacy-score">
                 <div>
                   <div className="kpi-label">Privacy Compliance Score</div>
-                  <div className="kpi-value kpi-value-blue">{data.kpi?.privacy_compliance_score || 0}%</div>
-                  <div className="kpi-caption">Real-time database audit status</div>
+                  <div className="kpi-value kpi-value-blue" style={data.kpi?.privacy_compliance_score == null ? { fontSize: '1.25rem' } : undefined}>
+                    {data.kpi?.privacy_compliance_score == null ? 'No data' : `${data.kpi.privacy_compliance_score}%`}
+                  </div>
+                  <div className="kpi-caption">
+                    {data.kpi?.privacy_compliance_score == null
+                      ? 'No data available — awaiting records'
+                      : 'Real-time database audit status'}
+                  </div>
                 </div>
                 <div className="kpi-icon-box kpi-icon-blue" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -60,11 +66,17 @@ export default function ComplianceDashboardPage({ onNavigate }) {
                 </div>
               </div>
 
-              <div className="kpi-card kpi-card-green">
+              <div className="kpi-card kpi-card-green" data-testid="kpi-dpdp-score">
                 <div>
                   <div className="kpi-label">DPDP Compliance Readiness</div>
-                  <div className="kpi-value kpi-value-green">{data.kpi?.dpdp_compliance_score || 0}%</div>
-                  <div className="kpi-caption">Rights &amp; Lawful basis compliance</div>
+                  <div className="kpi-value kpi-value-green" style={data.kpi?.dpdp_compliance_score == null ? { fontSize: '1.25rem' } : undefined}>
+                    {data.kpi?.dpdp_compliance_score == null ? 'No data' : `${data.kpi.dpdp_compliance_score}%`}
+                  </div>
+                  <div className="kpi-caption">
+                    {data.kpi?.dpdp_compliance_score == null
+                      ? 'No data available — awaiting DPDP activity'
+                      : 'Rights & Lawful basis compliance'}
+                  </div>
                 </div>
                 <div className="kpi-icon-box kpi-icon-green" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -74,11 +86,17 @@ export default function ComplianceDashboardPage({ onNavigate }) {
                 </div>
               </div>
 
-              <div className="kpi-card kpi-card-purple">
+              <div className="kpi-card kpi-card-purple" data-testid="kpi-vendor-score">
                 <div>
                   <div className="kpi-label">Vendor Risk Rating</div>
-                  <div className="kpi-value kpi-value-purple">{data.kpi?.vendor_risk_score || 0} / 100</div>
-                  <div className="kpi-caption">Weighted TPRM assessment score</div>
+                  <div className="kpi-value kpi-value-purple" style={data.kpi?.vendor_risk_score == null ? { fontSize: '1.25rem' } : undefined}>
+                    {data.kpi?.vendor_risk_score == null ? 'No data' : `${data.kpi.vendor_risk_score} / 100`}
+                  </div>
+                  <div className="kpi-caption">
+                    {data.kpi?.vendor_risk_score == null
+                      ? 'No data available — no vendors assessed'
+                      : 'Weighted TPRM assessment score'}
+                  </div>
                 </div>
                 <div className="kpi-icon-box kpi-icon-purple" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

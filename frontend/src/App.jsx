@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuth } from './context/AuthContext';
+import { canAccessView, getDefaultViewForUser } from './utils/roleUtils';
 import LoginPage from './pages/LoginPage';
 import ComplianceDashboardPage from './pages/ComplianceDashboardPage';
 import RiskRegister from './pages/RiskRegister';
@@ -22,11 +23,23 @@ import IncidentManagementPage from './pages/IncidentManagementPage';
 import './App.css';
 
 export default function App() {
-  const { isAuthenticated, isLoading } = useAuth();
-  const [currentView, setCurrentView] = useState('dashboard');
+  const { user, isAuthenticated, isLoading } = useAuth();
+  const defaultView = getDefaultViewForUser(user);
+  const [currentView, setCurrentView] = useState(defaultView);
   const [selectedAuditId, setSelectedAuditId] = useState(null);
   const [selectedPolicyId, setSelectedPolicyId] = useState(null);
   const [selectedConsentId, setSelectedConsentId] = useState(null);
+
+  const authUserKey = user
+    ? `${user.userId || user.id || user.email || ''}:${(user.roles || []).map((r) => r?.code || r).join(',')}`
+    : '';
+
+  useEffect(() => {
+    setCurrentView(getDefaultViewForUser(user));
+    setSelectedAuditId(null);
+    setSelectedPolicyId(null);
+    setSelectedConsentId(null);
+  }, [authUserKey]);
 
   const handleViewAudit = (auditId) => {
     setSelectedAuditId(auditId);
@@ -55,15 +68,17 @@ export default function App() {
     return <LoginPage />;
   }
 
-  if (currentView === 'dashboard') {
+  const activeView = canAccessView(user, currentView) ? currentView : defaultView;
+
+  if (activeView === 'dashboard') {
     return <ComplianceDashboardPage onNavigate={setCurrentView} />;
   }
 
-  if (currentView === 'matrix') {
+  if (activeView === 'matrix') {
     return <RiskMatrixPage onNavigate={setCurrentView} />;
   }
 
-  if (currentView === 'audits') {
+  if (activeView === 'audits') {
     return (
       <AuditManagementPage
         onNavigate={setCurrentView}
@@ -72,7 +87,7 @@ export default function App() {
     );
   }
 
-  if (currentView === 'audit-details') {
+  if (activeView === 'audit-details') {
     return (
       <AuditDetailsPage
         auditId={selectedAuditId}
@@ -82,7 +97,7 @@ export default function App() {
     );
   }
 
-  if (currentView === 'policies') {
+  if (activeView === 'policies') {
     return (
       <PolicyManagementPage
         onNavigate={setCurrentView}
@@ -91,7 +106,7 @@ export default function App() {
     );
   }
 
-  if (currentView === 'policy-details') {
+  if (activeView === 'policy-details') {
     return (
       <PolicyDetailsPage
         policyId={selectedPolicyId}
@@ -101,11 +116,11 @@ export default function App() {
     );
   }
 
-  if (currentView === 'compliance') {
+  if (activeView === 'compliance') {
     return <ComplianceAutomationPage onNavigate={setCurrentView} />;
   }
 
-  if (currentView === 'consent') {
+  if (activeView === 'consent') {
     return (
       <ConsentManagementPage
         onNavigate={setCurrentView}
@@ -114,7 +129,7 @@ export default function App() {
     );
   }
 
-  if (currentView === 'consent-details') {
+  if (activeView === 'consent-details') {
     return (
       <ConsentDetailsPage
         consentId={selectedConsentId}
@@ -124,37 +139,41 @@ export default function App() {
     );
   }
 
-  if (currentView === 'dsr' || currentView === 'dprm') {
+  if (activeView === 'dsr' || activeView === 'dprm') {
     return <DSRManagementPage onNavigate={setCurrentView} />;
   }
 
-  if (currentView === 'preferences') {
+  if (activeView === 'preferences') {
     return <PreferenceCenterPage onNavigate={setCurrentView} />;
   }
 
-  if (currentView === 'dpia') {
+  if (activeView === 'dpia') {
     return <DPIAManagementPage onNavigate={setCurrentView} />;
   }
 
-  if (currentView === 'cookie') {
+  if (activeView === 'cookie') {
     return <CookieManagementPage onNavigate={setCurrentView} />;
   }
 
-  if (currentView === 'ropa') {
+  if (activeView === 'ropa') {
     return <RoPAManagementPage onNavigate={setCurrentView} />;
   }
 
-  if (currentView === 'datainventory') {
+  if (activeView === 'datainventory') {
     return <DataInventoryPage onNavigate={setCurrentView} />;
   }
 
-  if (currentView === 'tprm') {
+  if (activeView === 'tprm') {
     return <TPRMManagementPage onNavigate={setCurrentView} />;
   }
 
-  if (currentView === 'incident') {
+  if (activeView === 'incident') {
     return <IncidentManagementPage onNavigate={setCurrentView} />;
   }
 
-  return <RiskRegister onNavigate={setCurrentView} />;
+  if (activeView === 'register') {
+    return <RiskRegister onNavigate={setCurrentView} />;
+  }
+
+  return <PreferenceCenterPage onNavigate={setCurrentView} />;
 }

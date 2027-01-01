@@ -455,11 +455,11 @@ export default function TPRMQuestionnaireWorkspace({ assessmentId, onBack }) {
           </div>
 
           {/* Vendor & PrayogBharti SPOC Summary */}
-          <div className="form-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-            <div><strong>Vendor Respondent:</strong> {assessment.vendor_respondent_name || '—'} ({assessment.vendor_respondent_email || '—'})</div>
-            <div><strong>PrayogBharti SPOC:</strong> {assessment.evaluator_spoc_name || '—'} ({assessment.evaluator_spoc_department || 'GRC / InfoSec'})</div>
-            <div><strong>Contract Period:</strong> {assessment.contract_period || '—'}</div>
-            <div><strong>Data Sensitivity:</strong> {assessment.data_sensitivity || 'Pending Evaluation'}</div>
+          <div className="tprm-meta-grid">
+            <div className="tprm-meta-item"><strong>Vendor Respondent:</strong> {assessment.vendor_respondent_name || '—'} ({assessment.vendor_respondent_email || '—'})</div>
+            <div className="tprm-meta-item"><strong>PrayogBharti SPOC:</strong> {assessment.evaluator_spoc_name || '—'} ({assessment.evaluator_spoc_department || 'GRC / InfoSec'})</div>
+            <div className="tprm-meta-item"><strong>Contract Period:</strong> {assessment.contract_period || '—'}</div>
+            <div className="tprm-meta-item"><strong>Data Sensitivity:</strong> {assessment.data_sensitivity || 'Pending Evaluation'}</div>
           </div>
 
           {assessment.status === 'REJECTED' && assessment.evaluator_conclusion && (
